@@ -1,3 +1,4 @@
+//Test
 const ARR_ALLIANCE = [
   {
     id: "syrcus-tower",
