@@ -30,6 +30,7 @@ const fieldDuties = duties.filter((duty) => duty.type === "field");
 const sbFieldDuties = fieldDuties.filter((duty) => duty.expansion === "SB");
 const shbFieldDuties = fieldDuties.filter((duty) => duty.expansion === "SHB");
 const ewDuties = duties.filter((duty) => duty.expansion === "EW");
+const dtDuties = duties.filter((duty) => duty.expansion === "DT");
 
 const ARR_RELEASE_GROUPS = [
   [
@@ -209,6 +210,30 @@ const EW_RELEASE_GROUPS = [
   ["the-gilded-araya"]
 ];
 
+const DT_RELEASE_GROUPS = [
+  [
+    "ihuykatumu", "worqor-zormor", "worqor-lar-dor", "the-skydeep-cenote", "vanguard",
+    "origenics", "everkeep", "alexandria", "the-interphos", "tender-valley",
+    "the-strayborough-deadwalk"
+  ],
+  [
+    "aac-light-heavyweight-m1", "aac-light-heavyweight-m2",
+    "aac-light-heavyweight-m3", "aac-light-heavyweight-m4"
+  ],
+  ["yuweyawata-field-station", "jeuno-the-first-walk"],
+  [
+    "the-underkeep", "recollection", "aac-cruiserweight-m1", "aac-cruiserweight-m2",
+    "aac-cruiserweight-m3", "aac-cruiserweight-m4"
+  ],
+  ["the-meso-terminal", "the-ageless-necropolis", "san-doria-the-second-walk"],
+  ["the-windward-wilds"],
+  [
+    "mistwake", "hell-on-rails", "aac-heavyweight-m1", "aac-heavyweight-m2",
+    "aac-heavyweight-m3", "aac-heavyweight-m4"
+  ],
+  ["the-clyteum", "the-unmaking", "windurst-the-third-walk"]
+];
+
 function idsByType(entries, type) {
   return entries.filter((duty) => duty.type === type).map((duty) => duty.id).sort();
 }
@@ -220,8 +245,8 @@ function countTypes(entries) {
   ]));
 }
 
-test("the catalog contains 315 entries with the approved ARR through EW totals", () => {
-  assert.equal(duties.length, 315);
+test("the catalog contains 351 entries with the approved ARR through DT totals", () => {
+  assert.equal(duties.length, 351);
   assert.equal(arrDuties.length, 60);
   assert.equal(hwDuties.length, 40);
   assert.equal(sbStandardDuties.length, 39);
@@ -229,6 +254,7 @@ test("the catalog contains 315 entries with the approved ARR through EW totals",
   assert.equal(shbStandardDuties.length, 35);
   assert.equal(shbDuties.length, 68);
   assert.equal(ewDuties.length, 36);
+  assert.equal(dtDuties.length, 36);
   assert.equal(fieldDuties.length, 105);
   assert.equal(sbFieldDuties.length, 72);
   assert.equal(shbFieldDuties.length, 33);
@@ -237,6 +263,7 @@ test("the catalog contains 315 entries with the approved ARR through EW totals",
   assert.deepEqual(countTypes(sbStandardDuties), { dungeon: 15, trial: 9, raid: 12, alliance: 3 });
   assert.deepEqual(countTypes(shbStandardDuties), { dungeon: 13, trial: 7, raid: 12, alliance: 3 });
   assert.deepEqual(countTypes(ewDuties), { dungeon: 13, trial: 8, raid: 12, alliance: 3 });
+  assert.deepEqual(countTypes(dtDuties), { dungeon: 13, trial: 8, raid: 12, alliance: 3 });
   assert.equal(arrDuties.filter((duty) => duty.level < 50).length, 12);
   assert.equal(arrDuties.filter((duty) => duty.level === 50).length, 48);
   assert.equal(hwDuties.filter((duty) => duty.level < 60).length, 7);
@@ -247,6 +274,8 @@ test("the catalog contains 315 entries with the approved ARR through EW totals",
   assert.equal(shbStandardDuties.filter((duty) => duty.level === 80).length, 28);
   assert.equal(ewDuties.filter((duty) => duty.level < 90).length, 7);
   assert.equal(ewDuties.filter((duty) => duty.level === 90).length, 29);
+  assert.equal(dtDuties.filter((duty) => duty.level < 100).length, 7);
+  assert.equal(dtDuties.filter((duty) => duty.level === 100).length, 29);
   assert.equal(fieldDuties.filter((duty) => duty.region === "Anemos").length, 20);
   assert.equal(fieldDuties.filter((duty) => duty.region === "Pagos").length, 18);
   assert.equal(fieldDuties.filter((duty) => duty.region === "Pyros").length, 17);
@@ -410,6 +439,36 @@ test("EW catalog IDs exactly match the approved standard scope", () => {
   assert.equal(ewDuties.some((duty) => duty.type === "field"), false);
 });
 
+test("DT catalog IDs exactly match the approved standard scope through patch 7.5", () => {
+  const expected = {
+    dungeon: [
+      "ihuykatumu", "worqor-zormor", "the-skydeep-cenote", "vanguard", "origenics",
+      "alexandria", "tender-valley", "the-strayborough-deadwalk", "yuweyawata-field-station",
+      "the-underkeep", "the-meso-terminal", "mistwake", "the-clyteum"
+    ],
+    trial: [
+      "worqor-lar-dor", "everkeep", "the-interphos", "recollection", "the-ageless-necropolis",
+      "the-windward-wilds", "hell-on-rails", "the-unmaking"
+    ],
+    raid: [
+      "aac-light-heavyweight-m1", "aac-light-heavyweight-m2", "aac-light-heavyweight-m3",
+      "aac-light-heavyweight-m4", "aac-cruiserweight-m1", "aac-cruiserweight-m2",
+      "aac-cruiserweight-m3", "aac-cruiserweight-m4", "aac-heavyweight-m1",
+      "aac-heavyweight-m2", "aac-heavyweight-m3", "aac-heavyweight-m4"
+    ],
+    alliance: ["jeuno-the-first-walk", "san-doria-the-second-walk", "windurst-the-third-walk"]
+  };
+
+  for (const [type, ids] of Object.entries(expected)) {
+    assert.deepEqual(idsByType(dtDuties, type), [...ids].sort(), `Unexpected DT ${type} catalog`);
+  }
+  assert.equal(dtDuties.some((duty) => duty.type === "field"), false);
+  assert.deepEqual(
+    dtDuties.find((duty) => duty.id === "aac-heavyweight-m2").bosses,
+    ["Daring Devils: Red Hot", "Daring Devils: Deep Blue"]
+  );
+});
+
 test("ARR follows leveling order and patch 2.0 through 2.5 release order", () => {
   const expectedOrder = ARR_RELEASE_GROUPS.flat();
   assert.equal(expectedOrder.length, 60);
@@ -491,7 +550,7 @@ test("EW follows main-story order and patches 6.0 through 6.55", () => {
   assert.equal(expectedOrder.length, 36);
   assert.equal(new Set(expectedOrder).size, 36);
   assert.deepEqual(ewDuties.map((duty) => duty.id), expectedOrder);
-  assert.deepEqual(duties.map((duty) => duty.id), [
+  assert.deepEqual(duties.slice(0, 315).map((duty) => duty.id), [
     ...ARR_RELEASE_GROUPS.flat(),
     ...HW_RELEASE_GROUPS.flat(),
     ...SB_RELEASE_GROUPS.flat(),
@@ -515,6 +574,40 @@ test("EW follows main-story order and patches 6.0 through 6.55", () => {
   );
 });
 
+test("DT follows quest-verified main-story order and patches 7.0 through 7.5", () => {
+  const expectedOrder = DT_RELEASE_GROUPS.flat();
+  assert.equal(expectedOrder.length, 36);
+  assert.equal(new Set(expectedOrder).size, 36);
+  assert.deepEqual(dtDuties.map((duty) => duty.id), expectedOrder);
+  assert.deepEqual(duties.map((duty) => duty.id), [
+    ...ARR_RELEASE_GROUPS.flat(),
+    ...HW_RELEASE_GROUPS.flat(),
+    ...SB_RELEASE_GROUPS.flat(),
+    ...SHB_RELEASE_GROUPS.flat(),
+    ...EW_RELEASE_GROUPS.flat(),
+    ...expectedOrder
+  ]);
+  for (let index = 1; index < dtDuties.length; index += 1) {
+    assert.ok(dtDuties[index].level >= dtDuties[index - 1].level, `DT level order breaks at ${dtDuties[index].id}`);
+  }
+  assert.deepEqual(
+    dtDuties.filter((duty) => duty.type === "alliance").map((duty) => duty.id),
+    ["jeuno-the-first-walk", "san-doria-the-second-walk", "windurst-the-third-walk"]
+  );
+  assert.deepEqual(
+    dtDuties.filter((duty) => duty.type === "raid").map((duty) => duty.patch),
+    ["7.01", "7.01", "7.01", "7.01", "7.2", "7.2", "7.2", "7.2", "7.4", "7.4", "7.4", "7.4"]
+  );
+  assert.deepEqual(
+    dtDuties.filter((duty) => duty.type === "trial").map((duty) => duty.patch),
+    ["7.0", "7.0", "7.0", "7.2", "7.3", "7.35", "7.4", "7.5"]
+  );
+  assert.deepEqual(
+    dtDuties.filter((duty) => duty.type === "dungeon").map((duty) => duty.patch),
+    ["7.0", "7.0", "7.0", "7.0", "7.0", "7.0", "7.0", "7.0", "7.1", "7.2", "7.3", "7.4", "7.5"]
+  );
+});
+
 test("every duty has unique metadata, sources, and complete role guidance", () => {
   const ids = new Set();
   for (const duty of duties) {
@@ -522,8 +615,8 @@ test("every duty has unique metadata, sources, and complete role guidance", () =
     assert.ok(!ids.has(duty.id), `Duplicate duty id: ${duty.id}`);
     ids.add(duty.id);
     assert.ok(duty.name);
-    assert.ok(["ARR", "HW", "SB", "SHB", "EW"].includes(duty.expansion));
-    assert.ok(duty.level >= 15 && duty.level <= 90);
+    assert.ok(["ARR", "HW", "SB", "SHB", "EW", "DT"].includes(duty.expansion));
+    assert.ok(duty.level >= 15 && duty.level <= 100);
     assert.ok(duty.mode);
     assert.ok(duty.roulette);
     assert.ok(duty.bosses.length > 0 || duty.format, `${duty.id} needs a boss or format`);
@@ -536,7 +629,7 @@ test("every duty has unique metadata, sources, and complete role guidance", () =
       assert.ok(duty.roles[role].length > 0, `${duty.id} has empty ${role} guidance`);
     }
     assert.ok(Array.isArray(duty.tankFlags));
-    if (["SB", "SHB", "EW"].includes(duty.expansion)) {
+    if (["SB", "SHB", "EW", "DT"].includes(duty.expansion)) {
       assert.ok(duty.patch, `${duty.id} is missing its patch`);
     }
     if (duty.type === "field") {
@@ -591,6 +684,9 @@ test("party sizes, raid modes, and excluded content match the agreed scope", () 
   assert.ok(ewDuties.filter((duty) => duty.type === "raid").every((duty) => (
     duty.mode === "Normal" && duty.roulette === "Normal Raids" && !duty.challenge
   )));
+  assert.ok(dtDuties.filter((duty) => duty.type === "raid").every((duty) => (
+    duty.mode === "Normal" && duty.roulette === "Normal Raids" && !duty.challenge
+  )));
   assert.ok(fieldDuties.every((duty) => duty.partySize === null));
   assert.ok(sbFieldDuties.filter((duty) => duty.region !== "Baldesion Arsenal" || duty.id === "baldesion-tristitia")
     .every((duty) => duty.partyLabel === "Flexible · 1–144 players"));
@@ -605,14 +701,14 @@ test("default filters return the complete ARR catalog", () => {
   assert.ok(result.every((duty) => duty.expansion === "ARR"));
 });
 
-test("expansion filters return ordinary duties and future empty states without field entries", () => {
+test("expansion filters return ordinary duties without field entries", () => {
   assert.equal(filterDuties(duties, { expansion: "ARR" }).length, 60);
   assert.equal(filterDuties(duties, { expansion: "HW" }).length, 40);
   assert.equal(filterDuties(duties, { expansion: "SB" }).length, 39);
   assert.equal(filterDuties(duties, { expansion: "SHB" }).length, 35);
   assert.equal(filterDuties(duties, { expansion: "EW" }).length, 36);
-  assert.equal(filterDuties(duties, { expansion: "DT" }).length, 0);
-  assert.equal(filterDuties(duties, { expansion: "all" }).length, 210);
+  assert.equal(filterDuties(duties, { expansion: "DT" }).length, 36);
+  assert.equal(filterDuties(duties, { expansion: "all" }).length, 246);
   assert.ok(filterDuties(duties, { expansion: "all" }).every((duty) => duty.type !== "field"));
 });
 
@@ -622,7 +718,8 @@ test("duty type filters return the correct categories in each expansion", () => 
     ["HW", { dungeon: 18, trial: 7, raid: 12, alliance: 3 }],
     ["SB", { dungeon: 15, trial: 9, raid: 12, alliance: 3 }],
     ["SHB", { dungeon: 13, trial: 7, raid: 12, alliance: 3 }],
-    ["EW", { dungeon: 13, trial: 8, raid: 12, alliance: 3 }]
+    ["EW", { dungeon: 13, trial: 8, raid: 12, alliance: 3 }],
+    ["DT", { dungeon: 13, trial: 8, raid: 12, alliance: 3 }]
   ]) {
     for (const [type, count] of Object.entries(expected)) {
       const result = filterDuties(duties, { expansion, type });
@@ -646,6 +743,7 @@ test("Field Operation is opt-in and region filters return the exact encounter to
   assert.equal(filterDuties(duties, { expansion: "ARR", type: "field" }).length, 0);
   assert.equal(filterDuties(duties, { expansion: "HW", type: "field" }).length, 0);
   assert.equal(filterDuties(duties, { expansion: "EW", type: "field" }).length, 0);
+  assert.equal(filterDuties(duties, { expansion: "DT", type: "field" }).length, 0);
   assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Bozja" }).length, 0);
   assert.equal(filterDuties(duties, { expansion: "SHB", type: "field", region: "Anemos" }).length, 0);
   assert.equal(filterDuties(duties, { expansion: "all", type: "field" }).length, 105);
@@ -802,13 +900,14 @@ test("role selection changes guidance without hiding duties", () => {
     assert.equal(filterDuties(duties, { expansion: "SHB", role }).length, 35);
     assert.equal(filterDuties(duties, { expansion: "SHB", type: "field", role }).length, 33);
     assert.equal(filterDuties(duties, { expansion: "EW", role }).length, 36);
+    assert.equal(filterDuties(duties, { expansion: "DT", role }).length, 36);
   }
   assert.deepEqual(getVisibleRoles("all"), ["tank", "healer", "dps"]);
   assert.equal(getPreview(duties[0], "all"), duties[0].summary);
 });
 
 test("search is case-insensitive and matches bosses, mechanics, formats, and floor tags", () => {
-  assert.deepEqual(filterDuties(duties, { query: "tItAn" }).map((duty) => duty.id), ["navel-hard"]);
+  assert.deepEqual(filterDuties(duties, { expansion: "ARR", query: "tItAn" }).map((duty) => duty.id), ["navel-hard"]);
   assert.deepEqual(filterDuties(duties, { query: "granite gaol" }).map((duty) => duty.id), ["navel-hard"]);
   assert.deepEqual(filterDuties(duties, { query: "aerial blast" }).map((duty) => duty.id), ["howling-eye-hard"]);
   assert.deepEqual(filterDuties(duties, { query: "null-gravity" }).map((duty) => duty.id), ["syrcus-tower"]);
@@ -818,6 +917,8 @@ test("search is case-insensitive and matches bosses, mechanics, formats, and flo
   assert.deepEqual(filterDuties(duties, { expansion: "HW", query: "the creator · a12" }).map((duty) => duty.id), ["alexander-soul-of-the-creator"]);
   assert.deepEqual(filterDuties(duties, { expansion: "EW", query: "polyominoid sigma" }).map((duty) => duty.id), ["abyssos-the-sixth-circle"]);
   assert.deepEqual(filterDuties(duties, { expansion: "EW", query: "tipped scales" }).map((duty) => duty.id), ["aglaia"]);
+  assert.deepEqual(filterDuties(duties, { expansion: "DT", query: "grooviness" }).map((duty) => duty.id), ["aac-cruiserweight-m1"]);
+  assert.deepEqual(filterDuties(duties, { expansion: "DT", query: "celestial trail" }).map((duty) => duty.id), ["windurst-the-third-walk"]);
   assert.ok(filterDuties(duties, { query: "tank swap" }).length >= 3);
 });
 
@@ -831,7 +932,7 @@ test("combined filters and no-result searches behave correctly", () => {
     ["weeping-city-of-mhach"]
   );
   assert.equal(filterDuties(duties, { type: "alliance", query: "ifrit" }).length, 0);
-  assert.equal(filterDuties(duties, { expansion: "DT", type: "dungeon" }).length, 0);
+  assert.equal(filterDuties(duties, { expansion: "DT", type: "dungeon", query: "no such duty" }).length, 0);
 });
 
 test("text helpers normalize input, escape markup, and format party sizes", () => {
@@ -858,20 +959,21 @@ test("the page includes all interactive controls and local assets", () => {
     "hw-raids", "hw-alliance", "sb-dungeons", "sb-trials", "sb-raids", "sb-alliance",
     "sb-field-operations", "shb-dungeons", "shb-trials", "shb-raids", "shb-alliance",
     "shb-field-operations", "ew-dungeons", "ew-trials", "ew-raids", "ew-alliance",
-    "catalog-order", "data", "app"
+    "dt-dungeons", "dt-trials", "dt-raids", "dt-alliance", "catalog-order", "data", "app"
   ]) {
     assert.match(html, new RegExp(`src="${script}\\.js"`));
   }
   assert.match(html, /href="styles\.css"/);
   assert.match(html, /role="tablist"/);
-  assert.match(html, /Prototype · ARR \+ HW \+ SB \+ SHB \+ EW/);
+  assert.match(html, /Prototype · ARR \+ HW \+ SB \+ SHB \+ EW \+ DT/);
   assert.match(html, /<option value="HW">Heavensward \(HW\)<\/option>/);
   assert.match(html, /<option value="SB">Stormblood \(SB\)<\/option>/);
   assert.match(html, /<option value="SHB">Shadowbringers \(ShB\)<\/option>/);
   assert.match(html, /<option value="EW">Endwalker \(EW\)<\/option>/);
+  assert.match(html, /<option value="DT">Dawntrail \(DT\)<\/option>/);
   assert.match(html, /<option value="field" id="field-operation-option" hidden disabled>Field Operation<\/option>/);
   assert.match(html, /<div class="field" id="region-field" hidden>/);
-  assert.doesNotMatch(html, /Eorzea Duty Deck|Walk into any duty prepared|Find your duty|hero-copy|Heavensward \(HW\) — no entries yet|Stormblood \(SB\) — no entries yet|Endwalker \(EW\) — no entries yet/);
+  assert.doesNotMatch(html, /Eorzea Duty Deck|Walk into any duty prepared|Find your duty|hero-copy|Heavensward \(HW\) — no entries yet|Stormblood \(SB\) — no entries yet|Endwalker \(EW\) — no entries yet|Dawntrail \(DT\) — no entries yet/);
   const css = fs.readFileSync(path.join(projectRoot, "styles.css"), "utf8");
   assert.match(css, /@media \(max-width: 860px\)/);
   assert.match(css, /@media \(max-width: 600px\)/);
@@ -885,12 +987,12 @@ test("classic browser scripts assemble and filter the combined catalog", () => {
     "hw-raids", "hw-alliance", "sb-dungeons", "sb-trials", "sb-raids", "sb-alliance",
     "sb-field-operations", "shb-dungeons", "shb-trials", "shb-raids", "shb-alliance",
     "shb-field-operations", "ew-dungeons", "ew-trials", "ew-raids", "ew-alliance",
-    "catalog-order", "data", "app"
+    "dt-dungeons", "dt-trials", "dt-raids", "dt-alliance", "catalog-order", "data", "app"
   ]) {
     const filename = `${script}.js`;
     vm.runInContext(fs.readFileSync(path.join(projectRoot, filename), "utf8"), context, { filename });
   }
-  assert.equal(vm.runInContext("DUTIES.length", context), 315);
+  assert.equal(vm.runInContext("DUTIES.length", context), 351);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "ARR" }).length', context), 60);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "HW" }).length', context), 40);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB" }).length', context), 39);
@@ -905,6 +1007,9 @@ test("classic browser scripts assemble and filter the combined catalog", () => {
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "EW" }).length', context), 36);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "EW", type: "raid" }).length', context), 12);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "EW", type: "field" }).length', context), 0);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "DT" }).length', context), 36);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "DT", type: "raid" }).length', context), 12);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "DT", type: "field" }).length', context), 0);
 });
 
 test("card and detail templates render selection, roles, and expansion-appropriate raid alerts", () => {

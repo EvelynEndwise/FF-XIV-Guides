@@ -20,6 +20,10 @@ const ewDungeons = typeof EW_DUNGEONS !== "undefined" ? EW_DUNGEONS : require(".
 const ewTrials = typeof EW_TRIALS !== "undefined" ? EW_TRIALS : require("./ew-trials.js");
 const ewRaids = typeof EW_RAIDS !== "undefined" ? EW_RAIDS : require("./ew-raids.js");
 const ewAlliance = typeof EW_ALLIANCE !== "undefined" ? EW_ALLIANCE : require("./ew-alliance.js");
+const dtDungeons = typeof DT_DUNGEONS !== "undefined" ? DT_DUNGEONS : require("./dt-dungeons.js");
+const dtTrials = typeof DT_TRIALS !== "undefined" ? DT_TRIALS : require("./dt-trials.js");
+const dtRaids = typeof DT_RAIDS !== "undefined" ? DT_RAIDS : require("./dt-raids.js");
+const dtAlliance = typeof DT_ALLIANCE !== "undefined" ? DT_ALLIANCE : require("./dt-alliance.js");
 const catalogOrder = typeof CATALOG_ORDER !== "undefined" ? CATALOG_ORDER : require("./catalog-order.js");
 const catalogRank = new Map(catalogOrder.map((id, index) => [id, index]));
 
@@ -379,7 +383,11 @@ const DUTIES = [
   ...ewDungeons,
   ...ewTrials,
   ...ewRaids,
-  ...ewAlliance
+  ...ewAlliance,
+  ...dtDungeons,
+  ...dtTrials,
+  ...dtRaids,
+  ...dtAlliance
 ].sort((first, second) => {
   const firstRank = catalogRank.get(first.id);
   const secondRank = catalogRank.get(second.id);

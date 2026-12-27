@@ -44,6 +44,10 @@ jobs:
           node --check ew-trials.js
           node --check ew-raids.js
           node --check ew-alliance.js
+          node --check dt-dungeons.js
+          node --check dt-trials.js
+          node --check dt-raids.js
+          node --check dt-alliance.js
           node --check catalog-order.js
           node --check data.js
           node --check app.js

@@ -368,7 +368,53 @@ const EW_CATALOG_ORDER = [
   "the-gilded-araya"
 ];
 
-const CATALOG_ORDER = [...ARR_CATALOG_ORDER, ...HW_CATALOG_ORDER, ...SB_CATALOG_ORDER, ...SHB_CATALOG_ORDER, ...EW_CATALOG_ORDER];
+const DT_CATALOG_ORDER = [
+  "ihuykatumu",
+  "worqor-zormor",
+  "worqor-lar-dor",
+  "the-skydeep-cenote",
+  "vanguard",
+  "origenics",
+  "everkeep",
+  "alexandria",
+  "the-interphos",
+  "tender-valley",
+  "the-strayborough-deadwalk",
+
+  "aac-light-heavyweight-m1",
+  "aac-light-heavyweight-m2",
+  "aac-light-heavyweight-m3",
+  "aac-light-heavyweight-m4",
+
+  "yuweyawata-field-station",
+  "jeuno-the-first-walk",
+
+  "the-underkeep",
+  "recollection",
+  "aac-cruiserweight-m1",
+  "aac-cruiserweight-m2",
+  "aac-cruiserweight-m3",
+  "aac-cruiserweight-m4",
+
+  "the-meso-terminal",
+  "the-ageless-necropolis",
+  "san-doria-the-second-walk",
+
+  "the-windward-wilds",
+
+  "mistwake",
+  "hell-on-rails",
+  "aac-heavyweight-m1",
+  "aac-heavyweight-m2",
+  "aac-heavyweight-m3",
+  "aac-heavyweight-m4",
+
+  "the-clyteum",
+  "the-unmaking",
+  "windurst-the-third-walk"
+];
+
+const CATALOG_ORDER = [...ARR_CATALOG_ORDER, ...HW_CATALOG_ORDER, ...SB_CATALOG_ORDER, ...SHB_CATALOG_ORDER, ...EW_CATALOG_ORDER, ...DT_CATALOG_ORDER];
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = CATALOG_ORDER;
