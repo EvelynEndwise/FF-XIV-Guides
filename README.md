@@ -30,8 +30,11 @@ Then visit `http://127.0.0.1:8000`.
 ```sh
 node --check data.js
 node --check app.js
+node --check tests/app.test.js
 node --test tests/app.test.js
 ```
+
+GitHub Actions runs these checks on pull requests targeting `main` and on pushes to `main`.
 
 ## Project files
 
@@ -40,3 +43,4 @@ node --test tests/app.test.js
 - `data.js` — duty metadata and role-specific mechanics
 - `app.js` — filtering, search, rendering, and interactions
 - `tests/app.test.js` — data, behavior, and interface smoke tests
+- `.github/workflows/test.yml` — automated CI checks
