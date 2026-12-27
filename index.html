@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A quick-reference prototype for Final Fantasy XIV duty mechanics in A Realm Reborn and Heavensward.">
+    <meta name="description" content="A quick-reference prototype for Final Fantasy XIV duty mechanics in A Realm Reborn, Heavensward, and Stormblood, including opt-in Field Operation NM guides.">
     <title>FFXIV Duty Reference</title>
     <link rel="stylesheet" href="styles.css">
     <script src="arr-dungeons.js" defer></script>
@@ -14,6 +14,11 @@
     <script src="hw-trials.js" defer></script>
     <script src="hw-raids.js" defer></script>
     <script src="hw-alliance.js" defer></script>
+    <script src="sb-dungeons.js" defer></script>
+    <script src="sb-trials.js" defer></script>
+    <script src="sb-raids.js" defer></script>
+    <script src="sb-alliance.js" defer></script>
+    <script src="sb-field-operations.js" defer></script>
     <script src="catalog-order.js" defer></script>
     <script src="data.js" defer></script>
     <script src="app.js" defer></script>
@@ -21,7 +26,7 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to duty guide</a>
     <header class="site-header">
-      <span class="prototype-badge">Prototype · ARR + HW</span>
+      <span class="prototype-badge">Prototype · ARR + HW + SB</span>
     </header>
 
     <main id="main-content">
@@ -39,7 +44,7 @@
             <select id="expansion" name="expansion">
               <option value="ARR">A Realm Reborn (ARR)</option>
               <option value="HW">Heavensward (HW)</option>
-              <option value="SB">Stormblood (SB) — no entries yet</option>
+              <option value="SB">Stormblood (SB)</option>
               <option value="SHB">Shadowbringers (ShB) — no entries yet</option>
               <option value="EW">Endwalker (EW) — no entries yet</option>
               <option value="DT">Dawntrail (DT) — no entries yet</option>
@@ -53,6 +58,7 @@
               <option value="trial">Trials</option>
               <option value="raid">8-player raids</option>
               <option value="alliance">Alliance raids</option>
+              <option value="field" id="field-operation-option" hidden disabled>Field Operation</option>
             </select>
           </div>
           <div class="field">
@@ -62,6 +68,12 @@
               <option value="tank">Tank</option>
               <option value="healer">Healer</option>
               <option value="dps">DPS</option>
+            </select>
+          </div>
+          <div class="field" id="region-field" hidden>
+            <label for="region">Field Operation region</label>
+            <select id="region" name="region" disabled>
+              <option value="all">All regions</option>
             </select>
           </div>
           <div class="field field-search">

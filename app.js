@@ -13,7 +13,13 @@ const DUTY_TYPES = {
   dungeon: "Dungeon",
   trial: "Trial",
   raid: "8-player raid",
-  alliance: "Alliance raid"
+  alliance: "Alliance raid",
+  field: "Field Operation"
+};
+
+const FIELD_OPERATION_REGIONS = {
+  SB: ["Anemos", "Pagos", "Pyros"],
+  SHB: ["Bozja", "Zadnor"]
 };
 
 const ROLE_LABELS = {
@@ -27,11 +33,16 @@ const DEFAULT_STATE = Object.freeze({
   expansion: "ARR",
   type: "all",
   role: "all",
+  region: "all",
   query: ""
 });
 
 function createDefaultState() {
   return { ...DEFAULT_STATE };
+}
+
+function getFieldOperationRegions(expansion) {
+  return [...(FIELD_OPERATION_REGIONS[expansion] || [])];
 }
 
 function normalizeText(value) {
@@ -49,13 +60,21 @@ function getSearchText(duty) {
     DUTY_TYPES[duty.type],
     duty.mode,
     duty.roulette,
+    duty.patch,
+    duty.region,
+    duty.regionSync,
+    duty.fate,
+    duty.spawnMob,
+    duty.partyLabel,
     duty.bosses.join(" "),
     duty.format || "",
     duty.summary,
     duty.general.join(" "),
     Object.values(duty.roles).flat().join(" "),
     duty.tags.join(" "),
-    (duty.tankFlags || []).join(" ")
+    (duty.tankFlags || []).join(" "),
+    (duty.spawnConditions || []).join(" "),
+    (duty.elementalNotes || []).join(" ")
   ].join(" ");
 }
 
@@ -65,9 +84,10 @@ function filterDuties(duties, filters) {
 
   return duties.filter((duty) => {
     const matchesExpansion = state.expansion === "all" || duty.expansion === state.expansion;
-    const matchesType = state.type === "all" || duty.type === state.type;
+    const matchesType = state.type === "all" ? duty.type !== "field" : duty.type === state.type;
+    const matchesRegion = duty.type !== "field" || state.region === "all" || duty.region === state.region;
     const matchesQuery = !query || normalizeText(getSearchText(duty)).includes(query);
-    return matchesExpansion && matchesType && matchesQuery;
+    return matchesExpansion && matchesType && matchesRegion && matchesQuery;
   });
 }
 
@@ -82,7 +102,14 @@ function getVisibleRoles(role) {
   return role === "all" ? ["tank", "healer", "dps"] : [role];
 }
 
+function getLevelLabel(duty) {
+  return duty.elementalLevel ? `Lv. ${duty.level} · EL ${duty.elementalLevel}` : `Lv. ${duty.level}`;
+}
+
 function getPartyLabel(duty) {
+  if (duty.partyLabel) {
+    return duty.partyLabel;
+  }
   if (duty.partySize === 24) {
     return "24 players · 3 parties";
   }
@@ -128,7 +155,7 @@ function renderCard(duty, state, selectedId) {
       </span>
       <span class="card-title">${escapeHtml(duty.name)}</span>
       <span class="card-meta">
-        <span>Lv. ${duty.level}</span>
+        <span>${escapeHtml(getLevelLabel(duty))}</span>
         <span>${escapeHtml(getPartyLabel(duty))}</span>
         <span>${escapeHtml(duty.roulette)}</span>
       </span>
@@ -154,6 +181,32 @@ function renderRoleSection(duty, role) {
   `;
 }
 
+function renderFieldSections(duty) {
+  const conditions = duty.spawnConditions.length
+    ? duty.spawnConditions
+    : ["No additional weather or time condition."];
+
+  return `
+    <section class="guide-section field-note-section" aria-labelledby="spawn-title">
+      <h3 id="spawn-title">Spawn conditions</h3>
+      <dl class="field-facts">
+        <div><dt>Spawn mob</dt><dd>${escapeHtml(duty.spawnMob)}</dd></div>
+        <div><dt>FATE</dt><dd>${escapeHtml(duty.fate)}</dd></div>
+      </dl>
+      <ul class="guide-list">
+        <li>Defeat enough of the spawn mob near the FATE; each requisite kill has a low spawn chance.</li>
+        <li>The NM has a 2 real-life hour, instance-specific cooldown. Its health scales with party size; sync if you are more than three elemental levels above it.</li>
+        ${renderListItems(conditions)}
+      </ul>
+    </section>
+    <section class="guide-section field-note-section" aria-labelledby="elemental-title">
+      <h3 id="elemental-title">Elemental attunement</h3>
+      <ul class="guide-list">${renderListItems(duty.elementalNotes)}</ul>
+      <p class="field-hint">Use the listed weakness offensively and match the NM’s own element defensively.</p>
+    </section>
+  `;
+}
+
 function renderDetail(duty, state) {
   if (!duty) {
     return `
@@ -165,25 +218,33 @@ function renderDetail(duty, state) {
   }
 
   const roles = getVisibleRoles(state.role).map((role) => renderRoleSection(duty, role)).join("");
+  const isField = duty.type === "field";
+  const fieldSections = isField ? renderFieldSections(duty) : "";
+  const regionEyebrow = isField ? ` · ${duty.region}` : "";
 
   return `
     <article>
       <header class="detail-header">
-        <p class="eyebrow">${escapeHtml(DUTY_TYPES[duty.type])} · ${escapeHtml(duty.expansion)}</p>
+        <p class="eyebrow">${escapeHtml(DUTY_TYPES[duty.type])} · ${escapeHtml(duty.expansion)}${escapeHtml(regionEyebrow)}</p>
         <h2 id="detail-title">${escapeHtml(duty.name)}</h2>
         <div class="detail-badges">
           <span class="badge">Lv. ${duty.level}</span>
+          ${duty.elementalLevel ? `<span class="badge">EL ${duty.elementalLevel}</span>` : ""}
           <span class="badge">${escapeHtml(duty.mode)}</span>
+          ${duty.patch ? `<span class="badge">Patch ${escapeHtml(duty.patch)}</span>` : ""}
           ${duty.challenge ? '<span class="badge challenge">Challenge · not roulette</span>' : ""}
         </div>
         <p class="detail-summary">${escapeHtml(duty.summary)}</p>
         <dl class="detail-meta">
           <div><dt>Party</dt><dd>${escapeHtml(getPartyLabel(duty))}</dd></div>
-          <div><dt>Roulette</dt><dd>${escapeHtml(duty.roulette)}</dd></div>
+          <div><dt>${isField ? "Activity" : "Roulette"}</dt><dd>${escapeHtml(duty.roulette)}</dd></div>
           <div><dt>${getEncounterLabel(duty)}</dt><dd>${escapeHtml(getEncounterName(duty))}</dd></div>
           <div><dt>Expansion</dt><dd>${escapeHtml(EXPANSIONS[duty.expansion])}</dd></div>
+          ${isField ? `<div><dt>Region</dt><dd>${escapeHtml(duty.region)}</dd></div>
+          <div><dt>Region sync</dt><dd>${escapeHtml(duty.regionSync)}</dd></div>` : ""}
         </dl>
       </header>
+      ${fieldSections}
       <section class="guide-section" aria-labelledby="glance-title">
         <h3 id="glance-title">At a glance</h3>
         <ul class="guide-list">${renderListItems(duty.general)}</ul>
@@ -202,6 +263,9 @@ function initApp() {
     form: document.getElementById("filters"),
     expansion: document.getElementById("expansion"),
     type: document.getElementById("duty-type"),
+    fieldOption: document.getElementById("field-operation-option"),
+    regionField: document.getElementById("region-field"),
+    region: document.getElementById("region"),
     role: document.getElementById("role"),
     search: document.getElementById("search"),
     reset: document.getElementById("reset-filters"),
@@ -214,9 +278,37 @@ function initApp() {
   };
   const tabs = Array.from(elements.tabList.querySelectorAll("[data-role]"));
 
+  function validateFieldState() {
+    const regions = getFieldOperationRegions(state.expansion);
+    if (state.type === "field" && regions.length === 0) {
+      state.type = "all";
+    }
+    if (state.type !== "field" || !regions.includes(state.region)) {
+      state.region = "all";
+    }
+  }
+
   function syncControls() {
+    validateFieldState();
+    const regions = getFieldOperationRegions(state.expansion);
+    const showRegions = state.type === "field" && regions.length > 0;
+    const regionKey = regions.join("|");
+
+    if (elements.region.dataset.regions !== regionKey) {
+      elements.region.innerHTML = '<option value="all">All regions</option>' + regions
+        .map((region) => `<option value="${region}">${region}</option>`)
+        .join("");
+      elements.region.dataset.regions = regionKey;
+    }
+
+    elements.fieldOption.hidden = regions.length === 0;
+    elements.fieldOption.disabled = regions.length === 0;
+    elements.regionField.hidden = !showRegions;
+    elements.region.disabled = !showRegions;
+    elements.form.classList.toggle("has-region", showRegions);
     elements.expansion.value = state.expansion;
     elements.type.value = state.type;
+    elements.region.value = state.region;
     elements.role.value = state.role;
     elements.search.value = state.query;
   }
@@ -231,10 +323,13 @@ function initApp() {
   }
 
   function renderToolbar(filtered) {
-    elements.resultCount.textContent = `${filtered.length} of ${dutyData.length} duties`;
+    elements.resultCount.textContent = `${filtered.length} ${state.type === "field" ? "field encounters" : "duties"} shown`;
     const active = [`Expansion: ${state.expansion}`];
     if (state.type !== "all") {
       active.push(DUTY_TYPES[state.type]);
+    }
+    if (state.type === "field" && state.region !== "all") {
+      active.push(`Region: ${state.region}`);
     }
     if (state.role !== "all") {
       active.push(ROLE_LABELS[state.role]);
@@ -279,6 +374,7 @@ function initApp() {
       return;
     }
     state[input.name] = input.value;
+    syncControls();
     render();
   }
 
@@ -339,16 +435,20 @@ function initApp() {
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
+    FIELD_OPERATION_REGIONS,
     createDefaultState,
     escapeHtml,
     filterDuties,
+    getFieldOperationRegions,
+    getLevelLabel,
     getPartyLabel,
     getPreview,
     getSearchText,
     getVisibleRoles,
     normalizeText,
     renderCard,
-    renderDetail
+    renderDetail,
+    renderFieldSections
   };
 }
 

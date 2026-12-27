@@ -116,7 +116,114 @@ const HW_CATALOG_ORDER = [
   "dun-scaith"
 ];
 
-const CATALOG_ORDER = [...ARR_CATALOG_ORDER, ...HW_CATALOG_ORDER];
+const SB_CATALOG_ORDER = [
+  "the-sirensong-sea",
+  "shisui-of-the-violet-tides",
+  "the-pool-of-tribute",
+  "bardams-mettle",
+  "doma-castle",
+  "emanation",
+  "castrum-abania",
+  "ala-mhigo",
+  "kugane-castle",
+  "the-temple-of-the-fist",
+  "the-royal-menagerie",
+
+  "deltascape-v10",
+  "deltascape-v20",
+  "deltascape-v30",
+  "deltascape-v40",
+
+  "the-drowned-city-of-skalla",
+  "the-royal-city-of-rabanastre",
+
+  "hells-lid",
+  "the-fractal-continuum-hard",
+  "the-jade-stoa",
+  "sigmascape-v10",
+  "sigmascape-v20",
+  "sigmascape-v30",
+  "sigmascape-v40",
+
+  "anemos-sabotender-corrido",
+  "anemos-lord-of-anemos",
+  "anemos-teles",
+  "anemos-emperor-of-anemos",
+  "anemos-callisto",
+  "anemos-number",
+  "anemos-jahannam",
+  "anemos-amemet",
+  "anemos-caym",
+  "anemos-bombadeel",
+  "anemos-serket",
+  "anemos-judgmental-julika",
+  "anemos-the-white-rider",
+  "anemos-polyphemus",
+  "anemos-simurghs-strider",
+  "anemos-king-hazmat",
+  "anemos-fafnir",
+  "anemos-amarok",
+  "anemos-lamashtu",
+  "anemos-pazuzu",
+
+  "the-swallows-compass",
+  "castrum-fluminis",
+  "the-ridorana-lighthouse",
+
+  "the-great-hunt",
+  "pagos-the-snow-queen",
+  "pagos-taxim",
+  "pagos-ash-dragon",
+  "pagos-glavoid",
+  "pagos-anapos",
+  "pagos-hakutaku",
+  "pagos-king-igloo",
+  "pagos-asag",
+  "pagos-surabhi",
+  "pagos-king-arthro",
+  "pagos-mindertaur",
+  "pagos-eldertaur",
+  "pagos-holy-cow",
+  "pagos-hadhayosh",
+  "pagos-horus",
+  "pagos-arch-angra-mainyu",
+  "pagos-copycat-cassie",
+  "pagos-louhi",
+
+  "the-burn",
+  "saint-mociannes-arboretum-hard",
+  "hells-kier",
+  "alphascape-v10",
+  "alphascape-v20",
+  "alphascape-v30",
+  "alphascape-v40",
+
+  "pyros-leucosia",
+  "pyros-flauros",
+  "pyros-the-sophist",
+  "pyros-graffiacane",
+  "pyros-askalaphos",
+  "pyros-grand-duke-batym",
+  "pyros-aetolus",
+  "pyros-lesath",
+  "pyros-eldthurs",
+  "pyros-iris",
+  "pyros-lamebrix-strikebocks",
+  "pyros-dux",
+  "pyros-weeping-willow-lumber-jack",
+  "pyros-glaukopis",
+  "pyros-ying-yang",
+  "pyros-skoll",
+  "pyros-penthesilea",
+
+  "the-ghimlyt-dark",
+  "the-wreath-of-snakes",
+  "the-orbonne-monastery",
+
+  "kugane-ohashi"
+];
+
+const CATALOG_ORDER = [...ARR_CATALOG_ORDER, ...HW_CATALOG_ORDER, ...SB_CATALOG_ORDER];
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = CATALOG_ORDER;

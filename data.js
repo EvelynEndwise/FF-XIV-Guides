@@ -6,6 +6,11 @@ const hwDungeons = typeof HW_DUNGEONS !== "undefined" ? HW_DUNGEONS : require(".
 const hwTrials = typeof HW_TRIALS !== "undefined" ? HW_TRIALS : require("./hw-trials.js");
 const hwRaids = typeof HW_RAIDS !== "undefined" ? HW_RAIDS : require("./hw-raids.js");
 const hwAlliance = typeof HW_ALLIANCE !== "undefined" ? HW_ALLIANCE : require("./hw-alliance.js");
+const sbDungeons = typeof SB_DUNGEONS !== "undefined" ? SB_DUNGEONS : require("./sb-dungeons.js");
+const sbTrials = typeof SB_TRIALS !== "undefined" ? SB_TRIALS : require("./sb-trials.js");
+const sbRaids = typeof SB_RAIDS !== "undefined" ? SB_RAIDS : require("./sb-raids.js");
+const sbAlliance = typeof SB_ALLIANCE !== "undefined" ? SB_ALLIANCE : require("./sb-alliance.js");
+const sbFieldOperations = typeof SB_FIELD_OPERATIONS !== "undefined" ? SB_FIELD_OPERATIONS : require("./sb-field-operations.js");
 const catalogOrder = typeof CATALOG_ORDER !== "undefined" ? CATALOG_ORDER : require("./catalog-order.js");
 const catalogRank = new Map(catalogOrder.map((id, index) => [id, index]));
 
@@ -348,7 +353,12 @@ const DUTIES = [
   ...hwDungeons,
   ...hwTrials,
   ...hwRaids,
-  ...hwAlliance
+  ...hwAlliance,
+  ...sbDungeons,
+  ...sbTrials,
+  ...sbRaids,
+  ...sbAlliance,
+  ...sbFieldOperations
 ].sort((first, second) => {
   const firstRank = catalogRank.get(first.id);
   const secondRank = catalogRank.get(second.id);

@@ -8,17 +8,23 @@ const {
   createDefaultState,
   escapeHtml,
   filterDuties,
+  getFieldOperationRegions,
+  getLevelLabel,
   getPartyLabel,
   getPreview,
   getVisibleRoles,
   normalizeText,
   renderCard,
-  renderDetail
+  renderDetail,
+  renderFieldSections
 } = require("../app.js");
 
 const projectRoot = path.join(__dirname, "..");
 const arrDuties = duties.filter((duty) => duty.expansion === "ARR");
 const hwDuties = duties.filter((duty) => duty.expansion === "HW");
+const sbDuties = duties.filter((duty) => duty.expansion === "SB");
+const sbStandardDuties = sbDuties.filter((duty) => duty.type !== "field");
+const fieldDuties = duties.filter((duty) => duty.type === "field");
 
 const ARR_RELEASE_GROUPS = [
   [
@@ -71,6 +77,52 @@ const HW_RELEASE_GROUPS = [
   ["baelsars-wall", "sohm-al-hard", "containment-bay-z1t9", "dun-scaith"]
 ];
 
+const ANEMOS_IDS = [
+  "anemos-sabotender-corrido", "anemos-lord-of-anemos", "anemos-teles", "anemos-emperor-of-anemos",
+  "anemos-callisto", "anemos-number", "anemos-jahannam", "anemos-amemet", "anemos-caym",
+  "anemos-bombadeel", "anemos-serket", "anemos-judgmental-julika", "anemos-the-white-rider",
+  "anemos-polyphemus", "anemos-simurghs-strider", "anemos-king-hazmat", "anemos-fafnir",
+  "anemos-amarok", "anemos-lamashtu", "anemos-pazuzu"
+];
+
+const PAGOS_IDS = [
+  "pagos-the-snow-queen", "pagos-taxim", "pagos-ash-dragon", "pagos-glavoid", "pagos-anapos",
+  "pagos-hakutaku", "pagos-king-igloo", "pagos-asag", "pagos-surabhi", "pagos-king-arthro",
+  "pagos-mindertaur", "pagos-eldertaur", "pagos-holy-cow", "pagos-hadhayosh", "pagos-horus",
+  "pagos-arch-angra-mainyu", "pagos-copycat-cassie", "pagos-louhi"
+];
+
+const PYROS_IDS = [
+  "pyros-leucosia", "pyros-flauros", "pyros-the-sophist", "pyros-graffiacane", "pyros-askalaphos",
+  "pyros-grand-duke-batym", "pyros-aetolus", "pyros-lesath", "pyros-eldthurs", "pyros-iris",
+  "pyros-lamebrix-strikebocks", "pyros-dux", "pyros-weeping-willow-lumber-jack", "pyros-glaukopis",
+  "pyros-ying-yang", "pyros-skoll", "pyros-penthesilea"
+];
+
+const SB_RELEASE_GROUPS = [
+  [
+    "the-sirensong-sea", "shisui-of-the-violet-tides", "the-pool-of-tribute", "bardams-mettle",
+    "doma-castle", "emanation", "castrum-abania", "ala-mhigo", "kugane-castle",
+    "the-temple-of-the-fist", "the-royal-menagerie"
+  ],
+  ["deltascape-v10", "deltascape-v20", "deltascape-v30", "deltascape-v40"],
+  ["the-drowned-city-of-skalla", "the-royal-city-of-rabanastre"],
+  [
+    "hells-lid", "the-fractal-continuum-hard", "the-jade-stoa", "sigmascape-v10",
+    "sigmascape-v20", "sigmascape-v30", "sigmascape-v40"
+  ],
+  ANEMOS_IDS,
+  ["the-swallows-compass", "castrum-fluminis", "the-ridorana-lighthouse"],
+  ["the-great-hunt", ...PAGOS_IDS],
+  [
+    "the-burn", "saint-mociannes-arboretum-hard", "hells-kier", "alphascape-v10",
+    "alphascape-v20", "alphascape-v30", "alphascape-v40"
+  ],
+  PYROS_IDS,
+  ["the-ghimlyt-dark", "the-wreath-of-snakes", "the-orbonne-monastery"],
+  ["kugane-ohashi"]
+];
+
 function idsByType(entries, type) {
   return entries.filter((duty) => duty.type === type).map((duty) => duty.id).sort();
 }
@@ -82,16 +134,24 @@ function countTypes(entries) {
   ]));
 }
 
-test("the catalog contains 100 duties with the approved ARR and HW category totals", () => {
-  assert.equal(duties.length, 100);
+test("the catalog contains 194 entries with the approved ARR, HW, and SB totals", () => {
+  assert.equal(duties.length, 194);
   assert.equal(arrDuties.length, 60);
   assert.equal(hwDuties.length, 40);
+  assert.equal(sbStandardDuties.length, 39);
+  assert.equal(fieldDuties.length, 55);
   assert.deepEqual(countTypes(arrDuties), { dungeon: 31, trial: 13, raid: 13, alliance: 3 });
   assert.deepEqual(countTypes(hwDuties), { dungeon: 18, trial: 7, raid: 12, alliance: 3 });
+  assert.deepEqual(countTypes(sbStandardDuties), { dungeon: 15, trial: 9, raid: 12, alliance: 3 });
   assert.equal(arrDuties.filter((duty) => duty.level < 50).length, 12);
   assert.equal(arrDuties.filter((duty) => duty.level === 50).length, 48);
   assert.equal(hwDuties.filter((duty) => duty.level < 60).length, 7);
   assert.equal(hwDuties.filter((duty) => duty.level === 60).length, 33);
+  assert.equal(sbStandardDuties.filter((duty) => duty.level < 70).length, 7);
+  assert.equal(sbStandardDuties.filter((duty) => duty.level === 70).length, 32);
+  assert.equal(fieldDuties.filter((duty) => duty.region === "Anemos").length, 20);
+  assert.equal(fieldDuties.filter((duty) => duty.region === "Pagos").length, 18);
+  assert.equal(fieldDuties.filter((duty) => duty.region === "Pyros").length, 17);
 });
 
 test("ARR catalog IDs exactly match the approved scope", () => {
@@ -149,6 +209,41 @@ test("HW catalog IDs exactly match the approved scope", () => {
   }
 });
 
+test("SB standard duties and Field Operation NMs exactly match the approved scope", () => {
+  const expected = {
+    dungeon: [
+      "the-sirensong-sea", "shisui-of-the-violet-tides", "bardams-mettle", "doma-castle",
+      "castrum-abania", "ala-mhigo", "kugane-castle", "the-temple-of-the-fist",
+      "the-drowned-city-of-skalla", "hells-lid", "the-fractal-continuum-hard",
+      "the-swallows-compass", "the-burn", "saint-mociannes-arboretum-hard", "the-ghimlyt-dark"
+    ],
+    trial: [
+      "the-pool-of-tribute", "emanation", "the-royal-menagerie", "the-jade-stoa",
+      "castrum-fluminis", "the-great-hunt", "hells-kier", "the-wreath-of-snakes", "kugane-ohashi"
+    ],
+    raid: [
+      "deltascape-v10", "deltascape-v20", "deltascape-v30", "deltascape-v40",
+      "sigmascape-v10", "sigmascape-v20", "sigmascape-v30", "sigmascape-v40",
+      "alphascape-v10", "alphascape-v20", "alphascape-v30", "alphascape-v40"
+    ],
+    alliance: ["the-royal-city-of-rabanastre", "the-ridorana-lighthouse", "the-orbonne-monastery"]
+  };
+
+  for (const [type, ids] of Object.entries(expected)) {
+    assert.deepEqual(idsByType(sbStandardDuties, type), [...ids].sort(), `Unexpected SB ${type} catalog`);
+  }
+  for (const [region, ids] of [["Anemos", ANEMOS_IDS], ["Pagos", PAGOS_IDS], ["Pyros", PYROS_IDS]]) {
+    assert.deepEqual(
+      fieldDuties.filter((duty) => duty.region === region).map((duty) => duty.id).sort(),
+      [...ids].sort(),
+      `Unexpected ${region} NM catalog`
+    );
+  }
+  assert.ok(fieldDuties.some((duty) => duty.id === "pagos-mindertaur"));
+  assert.ok(fieldDuties.some((duty) => duty.id === "pagos-eldertaur"));
+  assert.equal(fieldDuties.filter((duty) => duty.id === "pyros-weeping-willow-lumber-jack").length, 1);
+});
+
 test("ARR follows leveling order and patch 2.0 through 2.5 release order", () => {
   const expectedOrder = ARR_RELEASE_GROUPS.flat();
   assert.equal(expectedOrder.length, 60);
@@ -168,13 +263,36 @@ test("HW follows main-story leveling order and patch 3.0 through 3.5 release ord
   assert.equal(expectedOrder.length, 40);
   assert.equal(new Set(expectedOrder).size, 40);
   assert.deepEqual(hwDuties.map((duty) => duty.id), expectedOrder);
-  assert.deepEqual(duties.map((duty) => duty.id), [...ARR_RELEASE_GROUPS.flat(), ...expectedOrder]);
+  assert.deepEqual(duties.slice(0, 100).map((duty) => duty.id), [...ARR_RELEASE_GROUPS.flat(), ...expectedOrder]);
   for (let index = 1; index < hwDuties.length; index += 1) {
     assert.ok(hwDuties[index].level >= hwDuties[index - 1].level, `HW level order breaks at ${hwDuties[index].id}`);
   }
   assert.deepEqual(
     hwDuties.filter((duty) => duty.type === "alliance").map((duty) => duty.id),
     ["void-ark", "weeping-city-of-mhach", "dun-scaith"]
+  );
+});
+
+test("SB follows main-story order, patches 4.0 through 4.56, and region release order", () => {
+  const expectedOrder = SB_RELEASE_GROUPS.flat();
+  assert.equal(expectedOrder.length, 94);
+  assert.equal(new Set(expectedOrder).size, 94);
+  assert.deepEqual(sbDuties.map((duty) => duty.id), expectedOrder);
+  assert.deepEqual(duties.map((duty) => duty.id), [
+    ...ARR_RELEASE_GROUPS.flat(),
+    ...HW_RELEASE_GROUPS.flat(),
+    ...expectedOrder
+  ]);
+  for (let index = 1; index < sbDuties.length; index += 1) {
+    assert.ok(sbDuties[index].level >= sbDuties[index - 1].level, `SB level order breaks at ${sbDuties[index].id}`);
+  }
+  assert.deepEqual(
+    sbStandardDuties.filter((duty) => duty.type === "alliance").map((duty) => duty.id),
+    ["the-royal-city-of-rabanastre", "the-ridorana-lighthouse", "the-orbonne-monastery"]
+  );
+  assert.deepEqual(
+    sbStandardDuties.filter((duty) => duty.type === "raid").map((duty) => duty.patch),
+    ["4.01", "4.01", "4.01", "4.01", "4.2", "4.2", "4.2", "4.2", "4.4", "4.4", "4.4", "4.4"]
   );
 });
 
@@ -185,8 +303,8 @@ test("every duty has unique metadata, sources, and complete role guidance", () =
     assert.ok(!ids.has(duty.id), `Duplicate duty id: ${duty.id}`);
     ids.add(duty.id);
     assert.ok(duty.name);
-    assert.ok(["ARR", "HW"].includes(duty.expansion));
-    assert.ok(duty.level >= 15 && duty.level <= 60);
+    assert.ok(["ARR", "HW", "SB"].includes(duty.expansion));
+    assert.ok(duty.level >= 15 && duty.level <= 70);
     assert.ok(duty.mode);
     assert.ok(duty.roulette);
     assert.ok(duty.bosses.length > 0 || duty.format, `${duty.id} needs a boss or format`);
@@ -199,6 +317,18 @@ test("every duty has unique metadata, sources, and complete role guidance", () =
       assert.ok(duty.roles[role].length > 0, `${duty.id} has empty ${role} guidance`);
     }
     assert.ok(Array.isArray(duty.tankFlags));
+    if (duty.expansion === "SB") {
+      assert.ok(duty.patch, `${duty.id} is missing its patch`);
+    }
+    if (duty.type === "field") {
+      assert.ok(["Anemos", "Pagos", "Pyros"].includes(duty.region));
+      assert.ok(duty.elementalLevel >= 1 && duty.elementalLevel <= 50);
+      assert.ok(duty.fate && duty.spawnMob && duty.regionSync);
+      assert.ok(Array.isArray(duty.spawnConditions));
+      assert.ok(duty.elementalNotes.length > 0);
+      assert.equal(duty.partyLabel, "Flexible · 1–144 players");
+      assert.equal(duty.roulette, "Field Operation · opt-in");
+    }
   }
   assert.equal(ids.size, duties.length);
 });
@@ -214,32 +344,118 @@ test("party sizes, raid modes, and excluded content match the agreed scope", () 
   assert.ok(hwDuties.filter((duty) => duty.type === "raid").every((duty) => (
     duty.mode === "Normal" && duty.roulette === "Normal Raids" && !duty.challenge
   )));
+  assert.ok(sbStandardDuties.filter((duty) => duty.type === "raid").every((duty) => (
+    duty.mode === "Normal" && duty.roulette === "Normal Raids" && !duty.challenge
+  )));
+  assert.ok(fieldDuties.every((duty) => duty.partySize === null && duty.partyLabel === "Flexible · 1–144 players"));
+  const fieldText = fieldDuties.map((duty) => [duty.name, duty.fate, duty.region].join(" ").toLowerCase()).join(" ");
+  assert.doesNotMatch(fieldText, /hydatos|elemental conflict|down the rabbit hole|curiouser and curiouser|we're all mad here|uncommon nonsense/);
 });
 
 test("default filters return the complete ARR catalog", () => {
-  assert.deepEqual(createDefaultState(), { expansion: "ARR", type: "all", role: "all", query: "" });
+  assert.deepEqual(createDefaultState(), { expansion: "ARR", type: "all", role: "all", region: "all", query: "" });
   const result = filterDuties(duties, createDefaultState());
   assert.equal(result.length, 60);
   assert.ok(result.every((duty) => duty.expansion === "ARR"));
 });
 
-test("expansion filters return ARR, HW, all, and future empty states", () => {
+test("expansion filters return ordinary duties and future empty states without field entries", () => {
   assert.equal(filterDuties(duties, { expansion: "ARR" }).length, 60);
   assert.equal(filterDuties(duties, { expansion: "HW" }).length, 40);
+  assert.equal(filterDuties(duties, { expansion: "SB" }).length, 39);
   assert.equal(filterDuties(duties, { expansion: "DT" }).length, 0);
-  assert.equal(filterDuties(duties, { expansion: "all" }).length, 100);
+  assert.equal(filterDuties(duties, { expansion: "all" }).length, 139);
+  assert.ok(filterDuties(duties, { expansion: "all" }).every((duty) => duty.type !== "field"));
 });
 
 test("duty type filters return the correct categories in each expansion", () => {
   for (const [expansion, expected] of [
     ["ARR", { dungeon: 31, trial: 13, raid: 13, alliance: 3 }],
-    ["HW", { dungeon: 18, trial: 7, raid: 12, alliance: 3 }]
+    ["HW", { dungeon: 18, trial: 7, raid: 12, alliance: 3 }],
+    ["SB", { dungeon: 15, trial: 9, raid: 12, alliance: 3 }]
   ]) {
     for (const [type, count] of Object.entries(expected)) {
       const result = filterDuties(duties, { expansion, type });
       assert.equal(result.length, count);
       assert.ok(result.every((duty) => duty.expansion === expansion && duty.type === type));
     }
+  }
+});
+
+test("Field Operation is opt-in and region filters return 20, 18, and 17 encounters", () => {
+  assert.equal(filterDuties(duties, { expansion: "SB", type: "field" }).length, 55);
+  assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "all" }).length, 55);
+  assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Anemos" }).length, 20);
+  assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Pagos" }).length, 18);
+  assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Pyros" }).length, 17);
+  assert.equal(filterDuties(duties, { expansion: "ARR", type: "field" }).length, 0);
+  assert.equal(filterDuties(duties, { expansion: "HW", type: "field" }).length, 0);
+  assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Bozja" }).length, 0);
+  assert.equal(filterDuties(duties, { expansion: "all", type: "field" }).length, 55);
+});
+
+test("search alone cannot reveal field encounters but explicit field search includes NM metadata", () => {
+  assert.equal(filterDuties(duties, { expansion: "SB", query: "Pazuzu" }).length, 0);
+  assert.equal(filterDuties(duties, { expansion: "SB", query: "Shadow Wraith" }).length, 0);
+  assert.equal(filterDuties(duties, { expansion: "SB", query: "Wail in the Willows" }).length, 0);
+  assert.deepEqual(
+    filterDuties(duties, { expansion: "SB", type: "field", query: "Pazuzu" }).map((duty) => duty.id),
+    ["anemos-pazuzu"]
+  );
+  assert.deepEqual(
+    filterDuties(duties, { expansion: "SB", type: "field", query: "Shadow Wraith" }).map((duty) => duty.id),
+    ["anemos-pazuzu"]
+  );
+  assert.deepEqual(
+    filterDuties(duties, { expansion: "SB", type: "field", query: "Wail in the Willows" }).map((duty) => duty.id),
+    ["anemos-pazuzu"]
+  );
+  assert.ok(filterDuties(duties, { expansion: "SB", type: "field", query: "weak to Water" }).length > 0);
+});
+
+test("Field Operation region choices are expansion-specific", () => {
+  assert.deepEqual(getFieldOperationRegions("ARR"), []);
+  assert.deepEqual(getFieldOperationRegions("HW"), []);
+  assert.deepEqual(getFieldOperationRegions("SB"), ["Anemos", "Pagos", "Pyros"]);
+  assert.deepEqual(getFieldOperationRegions("SHB"), ["Bozja", "Zadnor"]);
+  assert.deepEqual(getFieldOperationRegions("EW"), []);
+  assert.deepEqual(getFieldOperationRegions("DT"), []);
+});
+
+test("spawn notes distinguish spawn-mob conditions from NM weather and time requirements", () => {
+  const byId = (id) => duties.find((duty) => duty.id === id);
+  assert.match(byId("anemos-jahannam").spawnConditions.join(" "), /Typhoon Sprites spawn only during Gales/);
+  assert.match(byId("anemos-jahannam").spawnConditions.join(" "), /not Jahannam itself/);
+  assert.match(byId("pagos-anapos").spawnConditions.join(" "), /Snowmelt Sprites spawn only during Fog/);
+  assert.match(byId("pagos-anapos").spawnConditions.join(" "), /no additional Blizzard requirement/);
+  assert.equal(byId("anemos-pazuzu").spawnConditions.length, 2);
+  assert.match(byId("anemos-pazuzu").spawnConditions.join(" "), /do not need to be simultaneous/);
+  assert.match(byId("pagos-copycat-cassie").spawnConditions.join(" "), /Copycat Cassie itself spawns only during Blizzards/);
+  assert.match(byId("pagos-copycat-cassie").spawnConditions.join(" "), /unindicated frontal cone/);
+  assert.match(byId("pagos-louhi").spawnConditions.join(" "), /Louhi itself can spawn at any time/);
+  assert.match(byId("pyros-flauros").spawnConditions.join(" "), /Thunderstorm Sprites spawn only during Thunder/);
+  assert.match(byId("pyros-dux").spawnConditions.join(" "), /Dux itself spawns only during Thunder/);
+  assert.match(byId("pyros-penthesilea").spawnConditions.join(" "), /Penthesilea itself spawns only during Heat Waves/);
+});
+
+test("elemental notes use the NM element and preserve multi-boss and transformation differences", () => {
+  const byId = (id) => duties.find((duty) => duty.id === id);
+  assert.match(byId("pyros-lamebrix-strikebocks").elementalNotes[0], /^Lamebrix Strikebocks: Earth · weak to Water · resists Lightning/);
+  assert.match(byId("pyros-the-sophist").elementalNotes[0], /^The Sophist: Wind · weak to Ice · resists Fire/);
+  assert.equal(byId("pagos-holy-cow").elementalNotes.length, 2);
+  assert.match(byId("pagos-holy-cow").elementalNotes[0], /Initial form: Wind/);
+  assert.match(byId("pagos-holy-cow").elementalNotes[1], /After Apotheosis: Water/);
+  for (const id of ["pagos-mindertaur", "pagos-eldertaur"]) {
+    assert.equal(byId(id).elementalNotes.length, 2);
+    assert.match(byId(id).elementalNotes.join(" "), /Mindertaur.*Earth/);
+    assert.match(byId(id).elementalNotes.join(" "), /Eldertaur.*Wind/);
+  }
+  assert.match(byId("pyros-weeping-willow-lumber-jack").elementalNotes.join(" "), /The Weeping Willow: Earth/);
+  assert.match(byId("pyros-weeping-willow-lumber-jack").elementalNotes.join(" "), /Lumber Jack: Earth/);
+  for (const duty of fieldDuties) {
+    assert.match(duty.elementalNotes[0], /weak to/);
+    assert.match(duty.elementalNotes[0], /resists/);
+    assert.match(duty.elementalNotes[0], /match .* defensively/);
   }
 });
 
@@ -250,6 +466,8 @@ test("role selection changes guidance without hiding duties", () => {
     assert.deepEqual(getVisibleRoles(role), [role]);
     assert.equal(getPreview(result[0], role), result[0].roles[role][0]);
     assert.equal(filterDuties(duties, { expansion: "HW", role }).length, 40);
+    assert.equal(filterDuties(duties, { expansion: "SB", role }).length, 39);
+    assert.equal(filterDuties(duties, { expansion: "SB", type: "field", role }).length, 55);
   }
   assert.deepEqual(getVisibleRoles("all"), ["tank", "healer", "dps"]);
   assert.equal(getPreview(duties[0], "all"), duties[0].summary);
@@ -286,24 +504,34 @@ test("text helpers normalize input, escape markup, and format party sizes", () =
   assert.equal(getPartyLabel({ partySize: 4 }), "4 players");
   assert.equal(getPartyLabel({ partySize: 8 }), "8 players");
   assert.equal(getPartyLabel({ partySize: 24 }), "24 players · 3 parties");
+  assert.equal(getPartyLabel({ partySize: null, partyLabel: "Flexible · 1–144 players" }), "Flexible · 1–144 players");
+  assert.equal(getLevelLabel({ level: 70 }), "Lv. 70");
+  assert.equal(getLevelLabel({ level: 70, elementalLevel: 20 }), "Lv. 70 · EL 20");
 });
 
 test("the page includes all interactive controls and local assets", () => {
   const html = fs.readFileSync(path.join(projectRoot, "index.html"), "utf8");
-  for (const id of ["filters", "expansion", "duty-type", "role", "search", "reset-filters", "results", "result-count", "detail-content"]) {
+  for (const id of [
+    "filters", "expansion", "duty-type", "field-operation-option", "region-field", "region",
+    "role", "search", "reset-filters", "results", "result-count", "detail-content"
+  ]) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
   for (const script of [
     "arr-dungeons", "arr-trials", "arr-raids", "arr-alliance", "hw-dungeons", "hw-trials",
-    "hw-raids", "hw-alliance", "catalog-order", "data", "app"
+    "hw-raids", "hw-alliance", "sb-dungeons", "sb-trials", "sb-raids", "sb-alliance",
+    "sb-field-operations", "catalog-order", "data", "app"
   ]) {
     assert.match(html, new RegExp(`src="${script}\\.js"`));
   }
   assert.match(html, /href="styles\.css"/);
   assert.match(html, /role="tablist"/);
-  assert.match(html, /Prototype · ARR \+ HW/);
+  assert.match(html, /Prototype · ARR \+ HW \+ SB/);
   assert.match(html, /<option value="HW">Heavensward \(HW\)<\/option>/);
-  assert.doesNotMatch(html, /Eorzea Duty Deck|Walk into any duty prepared|Find your duty|hero-copy|Heavensward \(HW\) — no entries yet/);
+  assert.match(html, /<option value="SB">Stormblood \(SB\)<\/option>/);
+  assert.match(html, /<option value="field" id="field-operation-option" hidden disabled>Field Operation<\/option>/);
+  assert.match(html, /<div class="field" id="region-field" hidden>/);
+  assert.doesNotMatch(html, /Eorzea Duty Deck|Walk into any duty prepared|Find your duty|hero-copy|Heavensward \(HW\) — no entries yet|Stormblood \(SB\) — no entries yet/);
   const css = fs.readFileSync(path.join(projectRoot, "styles.css"), "utf8");
   assert.match(css, /@media \(max-width: 860px\)/);
   assert.match(css, /@media \(max-width: 600px\)/);
@@ -314,14 +542,18 @@ test("classic browser scripts assemble and filter the combined catalog", () => {
   const context = vm.createContext({});
   for (const script of [
     "arr-dungeons", "arr-trials", "arr-raids", "arr-alliance", "hw-dungeons", "hw-trials",
-    "hw-raids", "hw-alliance", "catalog-order", "data", "app"
+    "hw-raids", "hw-alliance", "sb-dungeons", "sb-trials", "sb-raids", "sb-alliance",
+    "sb-field-operations", "catalog-order", "data", "app"
   ]) {
     const filename = `${script}.js`;
     vm.runInContext(fs.readFileSync(path.join(projectRoot, filename), "utf8"), context, { filename });
   }
-  assert.equal(vm.runInContext("DUTIES.length", context), 100);
+  assert.equal(vm.runInContext("DUTIES.length", context), 194);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "ARR" }).length', context), 60);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "HW" }).length', context), 40);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB" }).length', context), 39);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB", type: "field" }).length', context), 55);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB", type: "field", region: "Pagos" }).length', context), 18);
 });
 
 test("card and detail templates render selection, roles, and expansion-appropriate raid alerts", () => {
@@ -351,6 +583,39 @@ test("card and detail templates render selection, roles, and expansion-appropria
   assert.match(allRoles, /Healer guidance/);
   assert.match(allRoles, /DPS guidance/);
   assert.match(renderDetail(null, tankState), /No duty selected/);
+});
+
+test("field cards and details render spawn, attunement, flexible party, and escaped metadata", () => {
+  const pazuzu = duties.find((duty) => duty.id === "anemos-pazuzu");
+  const state = { ...createDefaultState(), expansion: "SB", type: "field", region: "Anemos", role: "tank" };
+  const card = renderCard(pazuzu, state, pazuzu.id);
+  const detail = renderDetail(pazuzu, state);
+  assert.match(card, /Field Operation/);
+  assert.match(card, /Lv\. 70 · EL 20/);
+  assert.match(card, /Flexible · 1–144 players/);
+  assert.match(detail, /Spawn conditions/);
+  assert.match(detail, /Shadow Wraith/);
+  assert.match(detail, /Wail in the Willows/);
+  assert.match(detail, /Night \(18:00–06:00 Eorzea time\)/);
+  assert.match(detail, /Pazuzu itself spawns only during Gales/);
+  assert.match(detail, /Elemental attunement/);
+  assert.match(detail, /weak to Ice · resists Fire · match Wind defensively/);
+  assert.match(detail, /Tank guidance/);
+  assert.doesNotMatch(detail, /Healer guidance/);
+  assert.doesNotMatch(detail, /DPS guidance/);
+
+  const escaped = renderFieldSections({
+    spawnMob: '<img src=x onerror="alert(1)">',
+    fate: "FATE & <script>alert(1)</script>",
+    spawnConditions: ["<b>unsafe</b>"],
+    elementalNotes: ["Wind <script>alert(1)</script>"]
+  });
+  assert.doesNotMatch(escaped, /<img src=x/);
+  assert.doesNotMatch(escaped, /<script>alert\(1\)<\/script>/);
+  assert.doesNotMatch(escaped, /<b>unsafe<\/b>/);
+  assert.match(escaped, /&lt;img src=x onerror=&quot;alert\(1\)&quot;&gt;/);
+  assert.match(escaped, /FATE &amp; &lt;script&gt;/);
+  assert.match(escaped, /&lt;b&gt;unsafe&lt;\/b&gt;/);
 });
 
 test("the no-boss jumping maze uses a format label instead of a boss label", () => {
