@@ -220,6 +220,25 @@ const SB_CATALOG_ORDER = [
   "the-wreath-of-snakes",
   "the-orbonne-monastery",
 
+  "hydatos-khalamari",
+  "hydatos-stegodon",
+  "hydatos-molech",
+  "hydatos-piasa",
+  "hydatos-frostmane",
+  "hydatos-daphne",
+  "hydatos-king-goldemar",
+  "hydatos-leuke",
+  "hydatos-barong",
+  "hydatos-ceto",
+  "hydatos-ovni",
+  "hydatos-provenance-watcher",
+
+  "baldesion-art-owain",
+  "baldesion-raiden",
+  "baldesion-tristitia",
+  "baldesion-absolute-virtue",
+  "baldesion-proto-ozma",
+
   "kugane-ohashi"
 ];
 

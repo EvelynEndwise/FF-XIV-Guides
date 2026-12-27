@@ -2798,6 +2798,933 @@ const SB_FIELD_OPERATIONS = [
       "Pyros"
     ],
     "source": "https://ffxiv.consolegameswiki.com/wiki/Lost_Epic"
+  },
+  {
+    "id": "hydatos-khalamari",
+    "name": "Khalamari",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 50,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Hydatos",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 50–60 · 180 min",
+    "fate": "I Ink, Therefore I Am",
+    "spawnMob": "Level 55 Xzomit",
+    "spawnConditions": [],
+    "elementalNotes": [
+      "Khalamari: Water · weak to Lightning · resists Earth · match Water defensively"
+    ],
+    "bosses": [
+      "Khalamari"
+    ],
+    "summary": "Read Waterga III and Mantle Drill, avoid their AoEs, and mitigate Khalamari’s heavy hits.",
+    "general": [
+      "Waterga III and Mantle Drill are the named AoE attacks; use their cast bars and ground indicators to reposition before impact.",
+      "Keep called AoEs from overlapping and watch for heavy single-target pressure between casts."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate heavy single-target hits and face frontal attacks away from the group; keep called AoEs clear of allies."
+      ],
+      "healer": [
+        "Heal through Waterga III and Mantle Drill and prioritize players caught by overlapping AoEs."
+      ],
+      "dps": [
+        "Move out of called Waterga III and Mantle Drill areas and maintain uptime between casts."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Positioning"
+    ],
+    "tags": [
+      "Water AoEs",
+      "Positioning",
+      "Hydatos"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/I_Ink,_Therefore_I_Am"
+  },
+  {
+    "id": "hydatos-stegodon",
+    "name": "Stegodon",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 51,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Hydatos",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 50–60 · 180 min",
+    "fate": "From Tusk till Dawn",
+    "spawnMob": "Level 56 Hydatos Primelephas",
+    "spawnConditions": [],
+    "elementalNotes": [
+      "Stegodon: Earth · weak to Water · resists Lightning · match Earth defensively"
+    ],
+    "bosses": [
+      "Stegodon"
+    ],
+    "summary": "Move out of Siphon before Trunk Butt and avoid Tusk Charge, Rear, and frontal cones.",
+    "general": [
+      "Siphon is a long frontal cone that drags caught players into melee, then Trunk Butt deals extreme damage in a short frontal cone; leave Siphon’s path immediately.",
+      "Tusk Charge targets a random player’s current location with knockback; Trunk Tawse is a front cone, Rock of Ages a targeted circle, and Rear a large circle around Stegodon."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate Trunk Butt and other heavy frontal hits; keep Siphon and Trunk Tawse pointed away from the group."
+      ],
+      "healer": [
+        "Heal through Rear and Rock of Ages and top players hit by Siphon and Trunk Butt."
+      ],
+      "dps": [
+        "Move out of Siphon before Trunk Butt, sidestep Tusk Charge, and avoid Rear and the frontal cones."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Positioning"
+    ],
+    "tags": [
+      "Siphon combo",
+      "Charge",
+      "Hydatos"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/From_Tusk_till_Dawn"
+  },
+  {
+    "id": "hydatos-molech",
+    "name": "Molech",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 52,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Hydatos",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 50–60 · 180 min",
+    "fate": "Bullheaded Berserker",
+    "spawnMob": "Level 57 Val Nullchu",
+    "spawnConditions": [],
+    "elementalNotes": [
+      "Molech: Ice · weak to Fire · resists Wind · match Ice defensively"
+    ],
+    "bosses": [
+      "Molech"
+    ],
+    "summary": "Control the Adulator adds and mitigate 111-tonze Swing before Down for the Count enables 1111-tonze Swing.",
+    "general": [
+      "Three Adulators use 11-tonze Swipe. Order to Assault makes them charge in lines with Zoom In; Order to Stand Fast makes them use circular 111-tonze Swing. Both inflict Down for the Count.",
+      "Molech uses 111-tonze Swing around itself; 1111-tonze Swing is a much larger, likely lethal AoE used after someone has Down for the Count, preceded by moving to the downed player."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate 111-tonze and 1111-tonze Swing and position away from players with Down for the Count."
+      ],
+      "healer": [
+        "Top the party before the large Swings and prioritize players about to be targeted while Down for the Count."
+      ],
+      "dps": [
+        "Avoid the Adulators’ charge lines and circles, then move out of 1111-tonze Swing immediately."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Positioning"
+    ],
+    "tags": [
+      "Add orders",
+      "Down for the Count",
+      "Hydatos"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/Bullheaded_Berserker"
+  },
+  {
+    "id": "hydatos-piasa",
+    "name": "Piasa",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 53,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Hydatos",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 50–60 · 180 min",
+    "fate": "Mad, Bad, and Fabulous to Know",
+    "spawnMob": "Level 58 Vivid Gastornis",
+    "spawnConditions": [],
+    "elementalNotes": [
+      "Piasa: Wind · weak to Ice · resists Fire · match Wind defensively"
+    ],
+    "bosses": [
+      "Piasa"
+    ],
+    "summary": "Avoid Feathercut and Wingbeat, and do not detonate Molt’s feathery orbs near the group.",
+    "general": [
+      "Feathercut is a short line and Wingbeat a short cone; Wind Unbound is unavoidable medium AoE damage.",
+      "Molt creates four feathery orbs. Hitting one with Feathercut or Wingbeat causes a large-radius Sleep explosion, so check your position before using those attacks near an orb."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate close-range hits and keep Feathercut and Wingbeat pointed away from allies."
+      ],
+      "healer": [
+        "Heal through Wind Unbound and prioritize anyone caught in Molt’s Sleep explosion."
+      ],
+      "dps": [
+        "Avoid the line and cone, and do not strike Molt orbs with Feathercut or Wingbeat near the group."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Positioning"
+    ],
+    "tags": [
+      "Molt orbs",
+      "Sleep",
+      "Hydatos"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/Mad,_Bad,_and_Fabulous_to_Know"
+  },
+  {
+    "id": "hydatos-frostmane",
+    "name": "Frostmane",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 54,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Hydatos",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 50–60 · 180 min",
+    "fate": "Fearful Symmetry",
+    "spawnMob": "Level 59 Northern Tiger",
+    "spawnConditions": [],
+    "elementalNotes": [
+      "Frostmane: Fire · weak to Wind · resists Ice · match Fire defensively"
+    ],
+    "bosses": [
+      "Frostmane"
+    ],
+    "summary": "Read Build Up: enlarged Frostmane hits harder, loses some telegraphs, and gains a Dispelable Damage Up.",
+    "general": [
+      "Tail Swing and Tail Smash become Heavy variants; Ripper Claw becomes Big Ripper Claw; Head Down becomes Brutal Beast Charge. Build Up increases size, damage, and AoE ranges.",
+      "Tail Swing is circular, Tail Smash a rear cone, Ripper Claw a front cone, Head Down a charge line, and Stool Pelt a targeted circle. Watch cast names because the tail-lift animation is ambiguous."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate the enlarged cleaves and charge, and preserve a safe route between frontal and rear attacks."
+      ],
+      "healer": [
+        "Heal through the Heavy variants and coordinate Dispel for Build Up’s recurring Damage Up."
+      ],
+      "dps": [
+        "Read each cast name, dodge the charge line and cones, and coordinate Dispel rather than relying only on orange markers."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Positioning"
+    ],
+    "tags": [
+      "Build Up",
+      "Dispel",
+      "Hydatos"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/Fearful_Symmetry"
+  },
+  {
+    "id": "hydatos-daphne",
+    "name": "Daphne",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 55,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Hydatos",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 50–60 · 180 min",
+    "fate": "Crawling Chaos",
+    "spawnMob": "Level 60 Dark Void Monk",
+    "spawnConditions": [],
+    "elementalNotes": [
+      "Daphne: Water · weak to Lightning · resists Earth · match Water defensively"
+    ],
+    "bosses": [
+      "Daphne"
+    ],
+    "summary": "Avoid Chilling Glare, Spellwind, and Roiling Reach while managing Daphne’s Hysteria and single-target pressure.",
+    "general": [
+      "Chilling Glare, Spellwind, and Roiling Reach are AoE attacks; read their indicators and avoid overlapping safe routes.",
+      "Netherwater and Tentacle add single-target pressure. Hysteria removes free control of actions, so avoid stacking additional mechanics on affected players."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate heavy single-target hits and keep frontal pressure away from the group."
+      ],
+      "healer": [
+        "Heal through Chilling Glare, Spellwind, and Roiling Reach; prioritize players affected by Hysteria or Vulnerability Up."
+      ],
+      "dps": [
+        "Avoid the named AoEs and maintain uptime between Netherwater and Tentacle casts."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Positioning"
+    ],
+    "tags": [
+      "Hysteria",
+      "AoE positioning",
+      "Hydatos"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/Crawling_Chaos"
+  },
+  {
+    "id": "hydatos-king-goldemar",
+    "name": "King Goldemar",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 56,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Hydatos",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 50–60 · 180 min",
+    "fate": "Duty-free",
+    "spawnMob": "Level 61 Hydatos Wraith",
+    "spawnConditions": [
+      "Only level 61 Hydatos Wraiths count; level 60 Wraiths cannot spawn King Goldemar.",
+      "Level 61 Hydatos Wraiths spawn only at Night (18:00–06:00 Eorzea time); eight are scattered north of the FATE, so split up to find them."
+    ],
+    "elementalNotes": [
+      "King Goldemar: Lightning · weak to Earth · resists Water · match Lightning defensively"
+    ],
+    "bosses": [
+      "King Goldemar"
+    ],
+    "summary": "Spawn only with level-61 Wraiths at Night; avoid Thundris Shriek, Dunur Strike, and Hellclap.",
+    "general": [
+      "Thundris Shriek, Dunur Strike, and Hellclap are AoE attacks; read the active Dunur Strike variation and move out of called areas.",
+      "Necromancy adds single-target pressure. Mitigate heavy hits and heal through the lightning AoEs rather than standing in overlapping casts."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate heavy single-target hits and keep the boss clear of the party’s AoE safe routes."
+      ],
+      "healer": [
+        "Heal through Thundris Shriek, Dunur Strike, and Hellclap and prioritize targets under Necromancy pressure."
+      ],
+      "dps": [
+        "Read the Dunur Strike variation and move out of all three named AoEs without overlapping them."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Positioning"
+    ],
+    "tags": [
+      "Night spawn",
+      "Lightning AoEs",
+      "Hydatos"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/Duty-free"
+  },
+  {
+    "id": "hydatos-leuke",
+    "name": "Leuke",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 57,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Hydatos",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 50–60 · 180 min",
+    "fate": "Leukewarm Reception",
+    "spawnMob": "Level 62 Tigerhawk",
+    "spawnConditions": [],
+    "elementalNotes": [
+      "Leuke: Earth · weak to Water · resists Lightning · match Earth defensively"
+    ],
+    "bosses": [
+      "Leuke"
+    ],
+    "summary": "Read Fermata and Nectar Refill variations and mitigate Leuke’s single-target attacks.",
+    "general": [
+      "Fermata and Nectar Refill have AoE variations; use the active cast and indicator rather than assuming one fixed shape.",
+      "Sweet Nectar, Mean Thrash, Shockwave, and Dissever add single-target pressure. Keep the group healthy through Vulnerability Up and avoid overlapping AoEs."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate Dissever, Mean Thrash, and other heavy single-target hits while preserving space for AoE movement."
+      ],
+      "healer": [
+        "Heal through Fermata and Nectar Refill and prioritize players under heavy single-target pressure or Vulnerability Up."
+      ],
+      "dps": [
+        "Read the active Fermata and Nectar Refill variation and move out of their marked areas."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Positioning"
+    ],
+    "tags": [
+      "Cast variations",
+      "Single-target pressure",
+      "Hydatos"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/Leukewarm_Reception"
+  },
+  {
+    "id": "hydatos-barong",
+    "name": "Barong",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 58,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Hydatos",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 50–60 · 180 min",
+    "fate": "Robber Barong",
+    "spawnMob": "Level 63 Laboratory Lion",
+    "spawnConditions": [],
+    "elementalNotes": [
+      "Barong: Fire · weak to Wind · resists Ice · match Fire defensively"
+    ],
+    "bosses": [
+      "Barong"
+    ],
+    "summary": "Avoid Barong’s fire AoEs, respect Blaze Spikes, and cleanse Burns.",
+    "general": [
+      "Firespit, Encinder, Lava Dome, and Pyroclastic Surge are AoE attacks; Magma Chamber and Volcanic Glow have variations, so read the active cast and marker.",
+      "Blaze Spikes damages attackers for 60 seconds. Burns is a fire damage-over-time effect; pause attacks when the raid calls for it and cleanse Burns when safe."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate heavy single-target hits and pause attacks during Blaze Spikes when assigned."
+      ],
+      "healer": [
+        "Heal through the fire AoEs and cleanse Burns when safe; coordinate attack pauses for Blaze Spikes."
+      ],
+      "dps": [
+        "Read the fire AoE variations and pause attacks during Blaze Spikes instead of taking reflect damage."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Positioning"
+    ],
+    "tags": [
+      "Blaze Spikes",
+      "Burns",
+      "Hydatos"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/Robber_Barong"
+  },
+  {
+    "id": "hydatos-ceto",
+    "name": "Ceto",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 59,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Hydatos",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 50–60 · 180 min",
+    "fate": "Stone-cold Killer",
+    "spawnMob": "Level 64 Hydatos Delphine",
+    "spawnConditions": [],
+    "elementalNotes": [
+      "Ceto: Water · weak to Lightning · resists Earth · match Water defensively"
+    ],
+    "bosses": [
+      "Ceto"
+    ],
+    "summary": "Track the rotating Lifeless Slaves, look away from every Petrifaction, and prevent Abyssal Reaper deaths.",
+    "general": [
+      "Three untargetable Lifeless Slaves rotate 90° around Ceto and cast Petrifaction alongside her. Look away from all gaze indicators; Petrification increases damage taken and enables lethal Abyssal Reaper.",
+      "Sickle Strike is a light tankbuster. Faithless Guard uses Circle of Flames, Tail Slap, and Circle Blade; its Petrattraction draws players in before more gazes, so use Arm’s Length or Surecast when called."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate Sickle Strike and Abyssal Reaper, track the rotating slaves, and keep clear of Faithless Guard."
+      ],
+      "healer": [
+        "Prioritize anyone petrified before Abyssal Reaper and heal through Faithless Guard’s AoEs."
+      ],
+      "dps": [
+        "Look away from every gaze, avoid Faithless Guard’s circles and cone, and use Arm’s Length or Surecast for Petrattraction."
+      ]
+    },
+    "tankFlags": [
+      "Gaze",
+      "Mitigation"
+    ],
+    "tags": [
+      "Gaze",
+      "Petrification",
+      "Hydatos"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/Stone-cold_Killer"
+  },
+  {
+    "id": "hydatos-ovni",
+    "name": "Ovni",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 60,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Hydatos",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 50–60 · 180 min",
+    "fate": "I Don't Want to Believe",
+    "spawnMob": "Timed overworld event",
+    "spawnConditions": [
+      "Spawns during Umbral Turbulence with a notification, usually every 20–30 minutes.",
+      "Cannot spawn while players are inside Baldesion Arsenal or while the instance is locked, except the first spawn in a new instance.",
+      "Earn Gold at EL 60 to receive 10-minute Aetherically Primed; 48 Aetherial Nodes appear 3 minutes later for Baldesion Arsenal entry."
+    ],
+    "elementalNotes": [
+      "Ovni: Ice · weak to Fire · resists Wind · match Ice defensively"
+    ],
+    "bosses": [
+      "Ovni"
+    ],
+    "summary": "Dispel Fluorescence, move far from Ion Shower’s target, and read Pull of the Void into close or donut AoEs.",
+    "general": [
+      "Pull of the Void drags players inward before Concussive Oscillation (close circle) or Megastorm (outer ring with the center safe). Arm’s Length or Surecast can prevent the pull.",
+      "Fluorescence stacks a drastic Damage Up and requires Dispel L. Ion Shower stuns a marked player, then three huge untelegraphed circles target their area; everyone else must move far away.",
+      "Rock Hard is a targeted circle, Torrential Torment a long cone with Heavy, and Vitriolic Barrage unavoidable moderate raid damage."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate close-range hits and use Arm’s Length or Surecast for Pull of the Void when assigned."
+      ],
+      "healer": [
+        "Heal through Vitriolic Barrage and Megastorm, cleanse Windburn and Heavy when called, and prioritize the Ion Shower target."
+      ],
+      "dps": [
+        "Dispel Fluorescence when assigned, move far from the Ion Shower target, and react quickly to Pull of the Void’s follow-up."
+      ]
+    },
+    "tankFlags": [
+      "Dispel L",
+      "Positioning"
+    ],
+    "tags": [
+      "Dispel L",
+      "Ion Shower",
+      "Hydatos"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/I_Don't_Want_to_Believe",
+    "spawnRules": [
+      "Requires at least 8 players at EL 60 with Baldesion Arsenal unlocked in the same Hydatos instance.",
+      "No spawn-mob kills or standard 2-hour NM cooldown: respawn is 20 minutes after a timeout or raid exit, and 30 minutes after a completed Ovni."
+    ],
+    "spawnLabel": "Format"
+  },
+  {
+    "id": "hydatos-provenance-watcher",
+    "name": "Provenance Watcher",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 60,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Hydatos",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 50–60 · 180 min",
+    "fate": "Crystalline Provenance",
+    "spawnMob": "Level 65 Crystal Claw",
+    "spawnConditions": [],
+    "elementalNotes": [
+      "Initial form: Fire · weak to Wind · resists Ice · match Fire defensively",
+      "After Reforge: Ice · weak to Fire · resists Wind · match Ice defensively. Switch both offensive and defensive attunement when the element changes."
+    ],
+    "bosses": [
+      "Provenance Watcher"
+    ],
+    "summary": "Mitigate The Scarlet Price and switch from Fire to Ice attunement when Reforge changes the boss.",
+    "general": [
+      "The Scarlet Price is a small unavoidable tankbuster; The Scarlet Whisper is a short cone, Diffractive Break unavoidable raid damage, Hot Tail two line AoEs, and Akh Morn a four-hit stack marker.",
+      "Reforge changes Provenance Watcher to Ice for the rest of the FATE. Cauterize sends three copies across the arena in lines; Touchdown follows with raid damage, six icicle circles, then line AoEs.",
+      "Ice and Levin combines an outer ring (get close) with targeted circles; Ice and Wind combines persistent tornadoes with icicle circles and lines."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate The Scarlet Price, share Akh Morn when targeted, and move out of Cauterize’s charge lines."
+      ],
+      "healer": [
+        "Heal through Diffractive Break, Touchdown, and the icicle sequences; prioritize players sharing Akh Morn."
+      ],
+      "dps": [
+        "Stack Akh Morn, dodge Hot Tail and Cauterize, get close for Ice and Levin, avoid tornadoes and icicle lines, and switch attunement after Reforge."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Element shift"
+    ],
+    "tags": [
+      "Element transformation",
+      "Cauterize",
+      "Hydatos"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/Crystalline_Provenance"
+  },
+  {
+    "id": "baldesion-art-owain",
+    "name": "Art & Owain",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 60,
+    "partySize": null,
+    "partyLabel": "Up to 56 players · HP scales from 24",
+    "mode": "High-end raid boss",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Baldesion Arsenal",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 60 · 25 min + extensions",
+    "fate": "West and east Basement containment units",
+    "spawnMob": "Raid boss encounter",
+    "spawnConditions": [
+      "Enter through Aetherial Nodes after a Gold-rated Ovni. Clear the west and east Basement packs to spawn Art and Owain in separate arenas."
+    ],
+    "elementalNotes": [
+      "Art: Earth · weak to Water · resists Lightning · match Earth defensively",
+      "Owain · Fire form: Fire · weak to Wind · resists Ice · match Fire defensively",
+      "Owain · Ice form: Ice · weak to Fire · resists Wind · match Ice defensively",
+      "Elemental Shift can switch Owain between Fire and Ice; read the orb color and change attunement with the raid call."
+    ],
+    "bosses": [
+      "Art",
+      "Owain"
+    ],
+    "summary": "Engage the twins together, mitigate Thricecull, and dodge both the original spear AoEs and their repeats.",
+    "general": [
+      "Art (west) and Owain (east) must be engaged together; if only one is pulled, the other teleports in and enrages. Both remain at 1 HP until both are defeated.",
+      "Art: mitigate Thricecull; dodge Legendcarver point-blank and Legendspinner donut AoEs, then move again for the spear repeats. Stack Spiritcall markers, move away from Gravity Ball, and do not move while the floor is black during Legendary Geas.",
+      "Owain: mitigate Thricecull; during Elemental Magicks stand at an opposite-element spear. Stack marked players, and look at tethered Hands while approaching carefully to remove their Damage Resistance before killing them."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate Thricecull on both twins, position for the spear AoEs, and allow time to establish enmity before heavy damage."
+      ],
+      "healer": [
+        "Heal through Acallam na Senorach and the spear mechanics; keep both tanks topped and cleanse called movement debuffs."
+      ],
+      "dps": [
+        "Avoid original and spear-repeated AoEs, stack Spiritcall markers, move mobile markers away, and follow Owain’s element calls."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Dual bosses"
+    ],
+    "tags": [
+      "Twin bosses",
+      "Element shift",
+      "Baldesion Arsenal"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/The_Baldesion_Arsenal",
+    "spawnRules": [
+      "Requires EL 60, the completed Hydatos storyline, and Baldesion Arsenal unlocked at the Expedition Scholar.",
+      "Follow the raid leader’s Logos Action assignments. Standard raises are restricted inside; keep Spirit of the Remembered active. HP scales from 24 players, up to 56."
+    ],
+    "spawnLabel": "Format",
+    "fateLabel": "Location",
+    "elementalHint": "Use the raid leader’s Logos Action and magia assignments; switch attunement when the enemy’s current element changes.",
+    "challenge": true
+  },
+  {
+    "id": "baldesion-raiden",
+    "name": "Raiden",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 60,
+    "partySize": null,
+    "partyLabel": "Up to 56 players · HP scales from 24",
+    "mode": "High-end raid boss",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Baldesion Arsenal",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 60 · 25 min + extensions",
+    "fate": "Shin-Zantetsuken Containment Unit",
+    "spawnMob": "Raid boss encounter",
+    "spawnConditions": [
+      "After Art & Owain, cross the Belly and its trapped corridors to reach the second boss."
+    ],
+    "elementalNotes": [
+      "Raiden: Lightning · weak to Earth · resists Water · match Lightning defensively"
+    ],
+    "bosses": [
+      "Raiden"
+    ],
+    "summary": "Respect Raiden’s arena-edge and half-room cleaves, and kill every spectral sword before Ultimate Zantetsuken.",
+    "general": [
+      "Shingan is a light tankbuster; Spirits of the Fallen and Levinwhorl deal raid damage. Thundercall electrifies the outer edge for the rest of the fight.",
+      "Move away for Ame-no-Sakahoko, get inside the hitbox for Whirling Zantetsuken, and leave the front for For Honor. For Lateral Zantetsuken, dodge the targeted circles first, then move to the safe half.",
+      "Lancing Bolt creates spectral swords that must all die before Ultimate Zantetsuken. During Cloud to Ground, move behind traveling exaflares; break Bitter Barbs chains while continuing to dodge."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate Shingan and position Raiden with space for his backflip and half-room charges."
+      ],
+      "healer": [
+        "Heal through Spirits of the Fallen and Levinwhorl and keep players topped while they break chains and dodge exaflares."
+      ],
+      "dps": [
+        "Kill every spectral sword, move behind traveling exaflares, break Bitter Barbs chains, and read each sword animation before moving."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Positioning"
+    ],
+    "tags": [
+      "Line AoEs",
+      "Add check",
+      "Baldesion Arsenal"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/The_Baldesion_Arsenal",
+    "spawnRules": [
+      "Requires EL 60, the completed Hydatos storyline, and Baldesion Arsenal unlocked at the Expedition Scholar.",
+      "Follow the raid leader’s Logos Action assignments. Standard raises are restricted inside; keep Spirit of the Remembered active. HP scales from 24 players, up to 56."
+    ],
+    "spawnLabel": "Format",
+    "fateLabel": "Location",
+    "elementalHint": "Use the raid leader’s Logos Action and magia assignments; switch attunement when the enemy’s current element changes.",
+    "challenge": true
+  },
+  {
+    "id": "baldesion-tristitia",
+    "name": "Tristitia — Expedition Support",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 60,
+    "partySize": null,
+    "partyLabel": "Flexible · 1–144 players",
+    "mode": "Support Notorious Monster",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Baldesion Arsenal",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 60 · 15 min support FATE",
+    "fate": "The Baldesion Arsenal: Expedition Support",
+    "spawnMob": "Manual support event",
+    "spawnConditions": [
+      "Players inside Baldesion Arsenal use Perception L to find the hidden portal; six teams then press the Astral Tier buttons to manually spawn this FATE.",
+      "The support group outside fights three Phuabo, five Phuabo, then Tristitia. Gold-rated EL 60 participants receive Aetherically Primed."
+    ],
+    "elementalNotes": [
+      "Tristitia: Wind · weak to Ice · resists Fire · match Wind defensively",
+      "All Phuabo and Tristitia are Wind; Feint L reduces their evasion."
+    ],
+    "bosses": [
+      "Tristitia"
+    ],
+    "summary": "Dispel Mighty Strikes and Shock Spikes, read Dualcast’s untelegraphed follow-up, and complete the support FATE to weaken Absolute Virtue.",
+    "general": [
+      "The three waves are three Phuabo, five Phuabo, then Tristitia. Dispel L is required for Mighty Strikes and Shock Spikes; Feint L helps against Wind evasion.",
+      "Spine Lash is a frontal cone and Tristitia’s version is untelegraphed. Move out of Aeroga IV, get inside Tornado II, and remember Dualcast follows the next spell with its opposite and no telegraph.",
+      "Meteor is heavy unavoidable damage and is likely lethal with Mighty Strikes. Completion removes Absolute Virtue’s True Virtue buff and opens 8 support portals."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate Spine Lash and Meteor, face frontal attacks away, and coordinate Dispel L for dangerous self-buffs."
+      ],
+      "healer": [
+        "Heal through Aeroga IV, Tornado II, and Meteor; prioritize tanks during Mighty Strikes and dispel called buffs."
+      ],
+      "dps": [
+        "Use Feint L when assigned, dispel Mighty Strikes and Shock Spikes, and react to Dualcast without waiting for a second cast bar."
+      ]
+    },
+    "tankFlags": [
+      "Dispel L",
+      "Positioning"
+    ],
+    "tags": [
+      "Dispel L",
+      "Dualcast",
+      "Baldesion Arsenal"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/The_Baldesion_Arsenal%3A_Expedition_Support",
+    "spawnRules": [
+      "Support players fight in Hydatos; players inside Baldesion Arsenal have separate resurrection restrictions.",
+      "Completion removes Absolute Virtue’s True Virtue buff and opens 8 support portals for reinforcements."
+    ],
+    "spawnLabel": "Format",
+    "elementalHint": "Use the raid leader’s Logos Action and magia assignments; switch attunement when the enemy’s current element changes.",
+    "challenge": true
+  },
+  {
+    "id": "baldesion-absolute-virtue",
+    "name": "Absolute Virtue",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 60,
+    "partySize": null,
+    "partyLabel": "Up to 56 players · HP scales from 24",
+    "mode": "High-end raid boss",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Baldesion Arsenal",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 60 · 25 min + extensions",
+    "fate": "Lance of Virtue Containment Unit",
+    "spawnMob": "Raid boss encounter",
+    "spawnConditions": [
+      "After Raiden, find the hidden portal and complete Expedition Support to remove True Virtue before pulling Absolute Virtue."
+    ],
+    "elementalNotes": [
+      "Absolute Virtue: Wind · weak to Ice · resists Fire · match Wind defensively",
+      "Aern’s Wynav adds: Lightning · weak to Earth · resists Water · match Lightning defensively"
+    ],
+    "bosses": [
+      "Absolute Virtue"
+    ],
+    "summary": "Complete Expedition Support first, then read Eidos Light/Dark colors and kill the Lightning wyvern adds.",
+    "general": [
+      "Expedition Support is mandatory: True Virtue makes Absolute Virtue impossible to defeat. Use Feint L for Wind evasion; Auroral Wind is a tankbuster and Meteor is raid-wide damage.",
+      "For Eidos, avoid same-color Hostile Aspect pools, stand in the opposite-color half for Impact Stream, and pop Turbulent Aether orbs inside an opposite-color circle.",
+      "Move away from Explosive Impulse proximity markers and read each clone’s color. Kill both Lightning Aern’s Wynav adds before Explosion; otherwise Meteor eventually enrages the raid."
+    ],
+    "roles": {
+      "tank": [
+        "Mitigate Auroral Wind, keep the boss centered for Medusa Javelin, and pick up both Aern’s Wynav adds."
+      ],
+      "healer": [
+        "Heal through Meteor and the Impact Stream sequences and keep tanks topped during Auroral Wind and add pressure."
+      ],
+      "dps": [
+        "Use Feint L when assigned, read every Light/Dark callout, and burn both Lightning wyverns before Explosion."
+      ]
+    },
+    "tankFlags": [
+      "Mitigation",
+      "Light / Dark"
+    ],
+    "tags": [
+      "Light / Dark",
+      "Add check",
+      "Baldesion Arsenal"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/The_Baldesion_Arsenal",
+    "spawnRules": [
+      "Requires EL 60, the completed Hydatos storyline, and Baldesion Arsenal unlocked at the Expedition Scholar.",
+      "Follow the raid leader’s Logos Action assignments. Standard raises are restricted inside; keep Spirit of the Remembered active. HP scales from 24 players, up to 56."
+    ],
+    "spawnLabel": "Format",
+    "fateLabel": "Location",
+    "elementalHint": "Use the raid leader’s Logos Action and magia assignments; switch attunement when the enemy’s current element changes.",
+    "challenge": true
+  },
+  {
+    "id": "baldesion-proto-ozma",
+    "name": "Proto Ozma",
+    "expansion": "SB",
+    "type": "field",
+    "level": 70,
+    "elementalLevel": 60,
+    "partySize": null,
+    "partyLabel": "Up to 56 players · HP scales from 24",
+    "mode": "High-end raid boss",
+    "roulette": "Field Operation · opt-in",
+    "patch": "4.55",
+    "region": "Baldesion Arsenal",
+    "regionSync": "Lv. 70 · iLvl 300 · EL 60 · 25 min + extensions",
+    "fate": "Proto Ozma Containment Unit",
+    "spawnMob": "Raid boss encounter",
+    "spawnConditions": [
+      "After Absolute Virtue, cross the Loft; stun or sleep Arsenal Strixes before they dispel Spirit of the Remembered."
+    ],
+    "elementalNotes": [
+      "Proto Ozma: Lightning · weak to Earth · resists Water · match Lightning defensively",
+      "Arsenal Urolith adds: Lightning · weak to Earth · resists Water · match Lightning defensively"
+    ],
+    "bosses": [
+      "Proto Ozma"
+    ],
+    "summary": "Assign three platforms, watch Ozmashades before Ozma itself, and react to each Sphere, Star, Pyramid, and Cube form.",
+    "general": [
+      "Use three platforms and three main tanks. Ozmashades execute their form mechanics first, then Ozma; follow the raid’s calls rather than reacting to only one transformation.",
+      "Sphere Black Hole requires at least one player on every one of the 6 panels and everyone on a panel. Star Mourning Star moves away; Pyramid Execration uses the side walkways and Feint L; Cube Flare Star moves close while avoiding tank line cleaves.",
+      "Position for Shooting Star knockback and stop all actions when Acceleration Bomb reaches zero. Place meteors as called, kill Arsenal Uroliths, and keep main tanks out of Magic Vulnerability Up stacks."
+    ],
+    "roles": {
+      "tank": [
+        "Hold one platform each, mitigate heavy auto-attacks, move line cleaves and orbs as assigned, and avoid Magic Vulnerability Up stacks."
+      ],
+      "healer": [
+        "Keep all three tanks topped, cleanse Pyramid Bleed when safe, and coordinate platform healing through stacked AoEs and Meteor."
+      ],
+      "dps": [
+        "Read Ozmashade then Ozma forms, occupy Black Hole panels, place meteors as called, kill Uroliths, and stop moving for Acceleration Bomb."
+      ]
+    },
+    "tankFlags": [
+      "Positioning",
+      "Platform assignments"
+    ],
+    "tags": [
+      "Form shifts",
+      "Platform mechanics",
+      "Baldesion Arsenal"
+    ],
+    "source": "https://ffxiv.consolegameswiki.com/wiki/The_Baldesion_Arsenal",
+    "spawnRules": [
+      "Requires EL 60, the completed Hydatos storyline, and Baldesion Arsenal unlocked at the Expedition Scholar.",
+      "Follow the raid leader’s Logos Action assignments. Standard raises are restricted inside; keep Spirit of the Remembered active. HP scales from 24 players, up to 56."
+    ],
+    "spawnLabel": "Format",
+    "fateLabel": "Location",
+    "elementalHint": "Use the raid leader’s Logos Action and magia assignments; switch attunement when the enemy’s current element changes.",
+    "challenge": true
   }
 ];
 

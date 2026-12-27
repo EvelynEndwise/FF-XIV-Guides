@@ -18,7 +18,7 @@ const DUTY_TYPES = {
 };
 
 const FIELD_OPERATION_REGIONS = {
-  SB: ["Anemos", "Pagos", "Pyros"],
+  SB: ["Anemos", "Pagos", "Pyros", "Hydatos", "Baldesion Arsenal"],
   SHB: ["Bozja", "Zadnor"]
 };
 
@@ -73,8 +73,10 @@ function getSearchText(duty) {
     Object.values(duty.roles).flat().join(" "),
     duty.tags.join(" "),
     (duty.tankFlags || []).join(" "),
+    (duty.spawnRules || []).join(" "),
     (duty.spawnConditions || []).join(" "),
-    (duty.elementalNotes || []).join(" ")
+    (duty.elementalNotes || []).join(" "),
+    duty.elementalHint || ""
   ].join(" ");
 }
 
@@ -185,24 +187,27 @@ function renderFieldSections(duty) {
   const conditions = duty.spawnConditions.length
     ? duty.spawnConditions
     : ["No additional weather or time condition."];
+  const spawnRules = duty.spawnRules || [
+    "Defeat enough of the spawn mob near the FATE; each requisite kill has a low spawn chance.",
+    "The NM has a 2 real-life hour, instance-specific cooldown. Its health scales with party size; sync if you are more than three elemental levels above it."
+  ];
+  const spawnLabel = duty.spawnLabel || "Spawn mob";
+  const fateLabel = duty.fateLabel || "FATE";
+  const elementalHint = duty.elementalHint || "Use the listed weakness offensively and match the NM’s own element defensively.";
 
   return `
     <section class="guide-section field-note-section" aria-labelledby="spawn-title">
       <h3 id="spawn-title">Spawn conditions</h3>
       <dl class="field-facts">
-        <div><dt>Spawn mob</dt><dd>${escapeHtml(duty.spawnMob)}</dd></div>
-        <div><dt>FATE</dt><dd>${escapeHtml(duty.fate)}</dd></div>
+        <div><dt>${escapeHtml(spawnLabel)}</dt><dd>${escapeHtml(duty.spawnMob)}</dd></div>
+        <div><dt>${escapeHtml(fateLabel)}</dt><dd>${escapeHtml(duty.fate)}</dd></div>
       </dl>
-      <ul class="guide-list">
-        <li>Defeat enough of the spawn mob near the FATE; each requisite kill has a low spawn chance.</li>
-        <li>The NM has a 2 real-life hour, instance-specific cooldown. Its health scales with party size; sync if you are more than three elemental levels above it.</li>
-        ${renderListItems(conditions)}
-      </ul>
+      <ul class="guide-list">${renderListItems([...spawnRules, ...conditions])}</ul>
     </section>
     <section class="guide-section field-note-section" aria-labelledby="elemental-title">
       <h3 id="elemental-title">Elemental attunement</h3>
       <ul class="guide-list">${renderListItems(duty.elementalNotes)}</ul>
-      <p class="field-hint">Use the listed weakness offensively and match the NM’s own element defensively.</p>
+      <p class="field-hint">${escapeHtml(elementalHint)}</p>
     </section>
   `;
 }

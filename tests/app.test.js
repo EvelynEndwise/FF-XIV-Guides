@@ -99,6 +99,17 @@ const PYROS_IDS = [
   "pyros-ying-yang", "pyros-skoll", "pyros-penthesilea"
 ];
 
+const HYDATOS_IDS = [
+  "hydatos-khalamari", "hydatos-stegodon", "hydatos-molech", "hydatos-piasa",
+  "hydatos-frostmane", "hydatos-daphne", "hydatos-king-goldemar", "hydatos-leuke",
+  "hydatos-barong", "hydatos-ceto", "hydatos-ovni", "hydatos-provenance-watcher"
+];
+
+const BALDESION_IDS = [
+  "baldesion-art-owain", "baldesion-raiden", "baldesion-tristitia",
+  "baldesion-absolute-virtue", "baldesion-proto-ozma"
+];
+
 const SB_RELEASE_GROUPS = [
   [
     "the-sirensong-sea", "shisui-of-the-violet-tides", "the-pool-of-tribute", "bardams-mettle",
@@ -120,6 +131,8 @@ const SB_RELEASE_GROUPS = [
   ],
   PYROS_IDS,
   ["the-ghimlyt-dark", "the-wreath-of-snakes", "the-orbonne-monastery"],
+  HYDATOS_IDS,
+  BALDESION_IDS,
   ["kugane-ohashi"]
 ];
 
@@ -134,12 +147,13 @@ function countTypes(entries) {
   ]));
 }
 
-test("the catalog contains 194 entries with the approved ARR, HW, and SB totals", () => {
-  assert.equal(duties.length, 194);
+test("the catalog contains 211 entries with the approved ARR, HW, and SB totals", () => {
+  assert.equal(duties.length, 211);
   assert.equal(arrDuties.length, 60);
   assert.equal(hwDuties.length, 40);
   assert.equal(sbStandardDuties.length, 39);
-  assert.equal(fieldDuties.length, 55);
+  assert.equal(sbDuties.length, 111);
+  assert.equal(fieldDuties.length, 72);
   assert.deepEqual(countTypes(arrDuties), { dungeon: 31, trial: 13, raid: 13, alliance: 3 });
   assert.deepEqual(countTypes(hwDuties), { dungeon: 18, trial: 7, raid: 12, alliance: 3 });
   assert.deepEqual(countTypes(sbStandardDuties), { dungeon: 15, trial: 9, raid: 12, alliance: 3 });
@@ -152,6 +166,8 @@ test("the catalog contains 194 entries with the approved ARR, HW, and SB totals"
   assert.equal(fieldDuties.filter((duty) => duty.region === "Anemos").length, 20);
   assert.equal(fieldDuties.filter((duty) => duty.region === "Pagos").length, 18);
   assert.equal(fieldDuties.filter((duty) => duty.region === "Pyros").length, 17);
+  assert.equal(fieldDuties.filter((duty) => duty.region === "Hydatos").length, 12);
+  assert.equal(fieldDuties.filter((duty) => duty.region === "Baldesion Arsenal").length, 5);
 });
 
 test("ARR catalog IDs exactly match the approved scope", () => {
@@ -209,7 +225,7 @@ test("HW catalog IDs exactly match the approved scope", () => {
   }
 });
 
-test("SB standard duties and Field Operation NMs exactly match the approved scope", () => {
+test("SB standard duties and Field Operation encounters exactly match the approved scope", () => {
   const expected = {
     dungeon: [
       "the-sirensong-sea", "shisui-of-the-violet-tides", "bardams-mettle", "doma-castle",
@@ -232,7 +248,10 @@ test("SB standard duties and Field Operation NMs exactly match the approved scop
   for (const [type, ids] of Object.entries(expected)) {
     assert.deepEqual(idsByType(sbStandardDuties, type), [...ids].sort(), `Unexpected SB ${type} catalog`);
   }
-  for (const [region, ids] of [["Anemos", ANEMOS_IDS], ["Pagos", PAGOS_IDS], ["Pyros", PYROS_IDS]]) {
+  for (const [region, ids] of [
+    ["Anemos", ANEMOS_IDS], ["Pagos", PAGOS_IDS], ["Pyros", PYROS_IDS],
+    ["Hydatos", HYDATOS_IDS], ["Baldesion Arsenal", BALDESION_IDS]
+  ]) {
     assert.deepEqual(
       fieldDuties.filter((duty) => duty.region === region).map((duty) => duty.id).sort(),
       [...ids].sort(),
@@ -275,8 +294,8 @@ test("HW follows main-story leveling order and patch 3.0 through 3.5 release ord
 
 test("SB follows main-story order, patches 4.0 through 4.56, and region release order", () => {
   const expectedOrder = SB_RELEASE_GROUPS.flat();
-  assert.equal(expectedOrder.length, 94);
-  assert.equal(new Set(expectedOrder).size, 94);
+  assert.equal(expectedOrder.length, 111);
+  assert.equal(new Set(expectedOrder).size, 111);
   assert.deepEqual(sbDuties.map((duty) => duty.id), expectedOrder);
   assert.deepEqual(duties.map((duty) => duty.id), [
     ...ARR_RELEASE_GROUPS.flat(),
@@ -321,12 +340,22 @@ test("every duty has unique metadata, sources, and complete role guidance", () =
       assert.ok(duty.patch, `${duty.id} is missing its patch`);
     }
     if (duty.type === "field") {
-      assert.ok(["Anemos", "Pagos", "Pyros"].includes(duty.region));
-      assert.ok(duty.elementalLevel >= 1 && duty.elementalLevel <= 50);
+      assert.ok(["Anemos", "Pagos", "Pyros", "Hydatos", "Baldesion Arsenal"].includes(duty.region));
+      assert.ok(duty.elementalLevel >= 1 && duty.elementalLevel <= 60);
       assert.ok(duty.fate && duty.spawnMob && duty.regionSync);
       assert.ok(Array.isArray(duty.spawnConditions));
       assert.ok(duty.elementalNotes.length > 0);
-      assert.equal(duty.partyLabel, "Flexible · 1–144 players");
+      if (duty.region === "Baldesion Arsenal" && duty.id !== "baldesion-tristitia") {
+        assert.equal(duty.partyLabel, "Up to 56 players · HP scales from 24");
+        assert.equal(duty.mode, "High-end raid boss");
+        assert.ok(duty.challenge);
+      } else {
+        assert.equal(duty.partyLabel, "Flexible · 1–144 players");
+      }
+      if (duty.spawnRules) {
+        assert.ok(Array.isArray(duty.spawnRules));
+        assert.ok(duty.spawnRules.length > 0);
+      }
       assert.equal(duty.roulette, "Field Operation · opt-in");
     }
   }
@@ -347,9 +376,11 @@ test("party sizes, raid modes, and excluded content match the agreed scope", () 
   assert.ok(sbStandardDuties.filter((duty) => duty.type === "raid").every((duty) => (
     duty.mode === "Normal" && duty.roulette === "Normal Raids" && !duty.challenge
   )));
-  assert.ok(fieldDuties.every((duty) => duty.partySize === null && duty.partyLabel === "Flexible · 1–144 players"));
+  assert.ok(fieldDuties.every((duty) => duty.partySize === null));
+  assert.ok(fieldDuties.filter((duty) => duty.region !== "Baldesion Arsenal" || duty.id === "baldesion-tristitia")
+    .every((duty) => duty.partyLabel === "Flexible · 1–144 players"));
   const fieldText = fieldDuties.map((duty) => [duty.name, duty.fate, duty.region].join(" ").toLowerCase()).join(" ");
-  assert.doesNotMatch(fieldText, /hydatos|elemental conflict|down the rabbit hole|curiouser and curiouser|we're all mad here|uncommon nonsense/);
+  assert.doesNotMatch(fieldText, /elemental conflict|down the rabbit hole|curiouser and curiouser|we're all mad here|uncommon nonsense/);
 });
 
 test("default filters return the complete ARR catalog", () => {
@@ -382,16 +413,18 @@ test("duty type filters return the correct categories in each expansion", () => 
   }
 });
 
-test("Field Operation is opt-in and region filters return 20, 18, and 17 encounters", () => {
-  assert.equal(filterDuties(duties, { expansion: "SB", type: "field" }).length, 55);
-  assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "all" }).length, 55);
+test("Field Operation is opt-in and region filters return the exact encounter totals", () => {
+  assert.equal(filterDuties(duties, { expansion: "SB", type: "field" }).length, 72);
+  assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "all" }).length, 72);
   assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Anemos" }).length, 20);
   assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Pagos" }).length, 18);
   assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Pyros" }).length, 17);
+  assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Hydatos" }).length, 12);
+  assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Baldesion Arsenal" }).length, 5);
   assert.equal(filterDuties(duties, { expansion: "ARR", type: "field" }).length, 0);
   assert.equal(filterDuties(duties, { expansion: "HW", type: "field" }).length, 0);
   assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Bozja" }).length, 0);
-  assert.equal(filterDuties(duties, { expansion: "all", type: "field" }).length, 55);
+  assert.equal(filterDuties(duties, { expansion: "all", type: "field" }).length, 72);
 });
 
 test("search alone cannot reveal field encounters but explicit field search includes NM metadata", () => {
@@ -411,12 +444,27 @@ test("search alone cannot reveal field encounters but explicit field search incl
     ["anemos-pazuzu"]
   );
   assert.ok(filterDuties(duties, { expansion: "SB", type: "field", query: "weak to Water" }).length > 0);
+  for (const query of ["Provenance Watcher", "Umbral Turbulence", "Acceleration Bomb"]) {
+    assert.equal(filterDuties(duties, { expansion: "SB", query }).length, 0);
+  }
+  assert.deepEqual(
+    filterDuties(duties, { expansion: "SB", type: "field", query: "Provenance Watcher" }).map((duty) => duty.id),
+    ["hydatos-provenance-watcher"]
+  );
+  assert.deepEqual(
+    filterDuties(duties, { expansion: "SB", type: "field", query: "Umbral Turbulence" }).map((duty) => duty.id),
+    ["hydatos-ovni"]
+  );
+  assert.deepEqual(
+    filterDuties(duties, { expansion: "SB", type: "field", query: "Acceleration Bomb" }).map((duty) => duty.id),
+    ["baldesion-proto-ozma"]
+  );
 });
 
 test("Field Operation region choices are expansion-specific", () => {
   assert.deepEqual(getFieldOperationRegions("ARR"), []);
   assert.deepEqual(getFieldOperationRegions("HW"), []);
-  assert.deepEqual(getFieldOperationRegions("SB"), ["Anemos", "Pagos", "Pyros"]);
+  assert.deepEqual(getFieldOperationRegions("SB"), ["Anemos", "Pagos", "Pyros", "Hydatos", "Baldesion Arsenal"]);
   assert.deepEqual(getFieldOperationRegions("SHB"), ["Bozja", "Zadnor"]);
   assert.deepEqual(getFieldOperationRegions("EW"), []);
   assert.deepEqual(getFieldOperationRegions("DT"), []);
@@ -438,6 +486,21 @@ test("spawn notes distinguish spawn-mob conditions from NM weather and time requ
   assert.match(byId("pyros-penthesilea").spawnConditions.join(" "), /Penthesilea itself spawns only during Heat Waves/);
 });
 
+test("Hydatos and Baldesion Arsenal preserve timed, level-restricted, and raid-progress spawns", () => {
+  const byId = (id) => duties.find((duty) => duty.id === id);
+  assert.equal(byId("hydatos-khalamari").elementalLevel, 50);
+  assert.equal(byId("hydatos-khalamari").spawnMob, "Level 55 Xzomit");
+  assert.equal(byId("hydatos-provenance-watcher").spawnMob, "Level 65 Crystal Claw");
+  assert.match(byId("hydatos-king-goldemar").spawnConditions.join(" "), /Only level 61 Hydatos Wraiths count/);
+  assert.match(byId("hydatos-king-goldemar").spawnConditions.join(" "), /only at Night/);
+  assert.match(byId("hydatos-ovni").spawnRules.join(" "), /No spawn-mob kills or standard 2-hour NM cooldown/);
+  assert.match(byId("hydatos-ovni").spawnConditions.join(" "), /Umbral Turbulence/);
+  assert.match(byId("hydatos-ovni").spawnRules.join(" "), /Requires at least 8 players/);
+  assert.match(byId("baldesion-tristitia").spawnConditions.join(" "), /six teams then press the Astral Tier buttons/);
+  assert.match(byId("baldesion-absolute-virtue").spawnConditions.join(" "), /complete Expedition Support/);
+  assert.match(byId("baldesion-proto-ozma").spawnRules.join(" "), /Standard raises are restricted/);
+});
+
 test("elemental notes use the NM element and preserve multi-boss and transformation differences", () => {
   const byId = (id) => duties.find((duty) => duty.id === id);
   assert.match(byId("pyros-lamebrix-strikebocks").elementalNotes[0], /^Lamebrix Strikebocks: Earth · weak to Water · resists Lightning/);
@@ -452,6 +515,16 @@ test("elemental notes use the NM element and preserve multi-boss and transformat
   }
   assert.match(byId("pyros-weeping-willow-lumber-jack").elementalNotes.join(" "), /The Weeping Willow: Earth/);
   assert.match(byId("pyros-weeping-willow-lumber-jack").elementalNotes.join(" "), /Lumber Jack: Earth/);
+  assert.equal(byId("hydatos-provenance-watcher").elementalNotes.length, 2);
+  assert.match(byId("hydatos-provenance-watcher").elementalNotes[0], /Initial form: Fire/);
+  assert.match(byId("hydatos-provenance-watcher").elementalNotes[1], /After Reforge: Ice/);
+  assert.match(byId("baldesion-art-owain").elementalNotes.join(" "), /Art: Earth/);
+  assert.match(byId("baldesion-art-owain").elementalNotes.join(" "), /Owain · Fire form: Fire/);
+  assert.match(byId("baldesion-art-owain").elementalNotes.join(" "), /Owain · Ice form: Ice/);
+  assert.match(byId("baldesion-raiden").elementalNotes[0], /Raiden: Lightning/);
+  assert.match(byId("baldesion-absolute-virtue").elementalNotes.join(" "), /Absolute Virtue: Wind/);
+  assert.match(byId("baldesion-absolute-virtue").elementalNotes.join(" "), /Aern’s Wynav adds: Lightning/);
+  assert.match(byId("baldesion-proto-ozma").elementalNotes[0], /Proto Ozma: Lightning/);
   for (const duty of fieldDuties) {
     assert.match(duty.elementalNotes[0], /weak to/);
     assert.match(duty.elementalNotes[0], /resists/);
@@ -467,7 +540,7 @@ test("role selection changes guidance without hiding duties", () => {
     assert.equal(getPreview(result[0], role), result[0].roles[role][0]);
     assert.equal(filterDuties(duties, { expansion: "HW", role }).length, 40);
     assert.equal(filterDuties(duties, { expansion: "SB", role }).length, 39);
-    assert.equal(filterDuties(duties, { expansion: "SB", type: "field", role }).length, 55);
+    assert.equal(filterDuties(duties, { expansion: "SB", type: "field", role }).length, 72);
   }
   assert.deepEqual(getVisibleRoles("all"), ["tank", "healer", "dps"]);
   assert.equal(getPreview(duties[0], "all"), duties[0].summary);
@@ -548,12 +621,14 @@ test("classic browser scripts assemble and filter the combined catalog", () => {
     const filename = `${script}.js`;
     vm.runInContext(fs.readFileSync(path.join(projectRoot, filename), "utf8"), context, { filename });
   }
-  assert.equal(vm.runInContext("DUTIES.length", context), 194);
+  assert.equal(vm.runInContext("DUTIES.length", context), 211);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "ARR" }).length', context), 60);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "HW" }).length', context), 40);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB" }).length', context), 39);
-  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB", type: "field" }).length', context), 55);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB", type: "field" }).length', context), 72);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB", type: "field", region: "Pagos" }).length', context), 18);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB", type: "field", region: "Hydatos" }).length', context), 12);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB", type: "field", region: "Baldesion Arsenal" }).length', context), 5);
 });
 
 test("card and detail templates render selection, roles, and expansion-appropriate raid alerts", () => {
@@ -607,15 +682,51 @@ test("field cards and details render spawn, attunement, flexible party, and esca
   const escaped = renderFieldSections({
     spawnMob: '<img src=x onerror="alert(1)">',
     fate: "FATE & <script>alert(1)</script>",
+    spawnRules: ["<i>unsafe rule</i>"],
     spawnConditions: ["<b>unsafe</b>"],
-    elementalNotes: ["Wind <script>alert(1)</script>"]
+    spawnLabel: "<span>Format</span>",
+    fateLabel: "<span>Location</span>",
+    elementalNotes: ["Wind <script>alert(1)</script>"],
+    elementalHint: "<em>unsafe hint</em>"
   });
   assert.doesNotMatch(escaped, /<img src=x/);
   assert.doesNotMatch(escaped, /<script>alert\(1\)<\/script>/);
-  assert.doesNotMatch(escaped, /<b>unsafe<\/b>/);
+  assert.doesNotMatch(escaped, /<b>unsafe<\/b>|<i>unsafe rule<\/i>|<span>Format|<em>unsafe hint/);
   assert.match(escaped, /&lt;img src=x onerror=&quot;alert\(1\)&quot;&gt;/);
   assert.match(escaped, /FATE &amp; &lt;script&gt;/);
   assert.match(escaped, /&lt;b&gt;unsafe&lt;\/b&gt;/);
+  assert.match(escaped, /&lt;i&gt;unsafe rule&lt;\/i&gt;/);
+  assert.match(escaped, /&lt;span&gt;Format&lt;\/span&gt;/);
+  assert.match(escaped, /&lt;em&gt;unsafe hint&lt;\/em&gt;/);
+});
+
+test("timed and raid field guides use custom access rules, labels, and elemental notes", () => {
+  const state = { ...createDefaultState(), expansion: "SB", type: "field", role: "tank" };
+  const ovni = renderDetail(duties.find((duty) => duty.id === "hydatos-ovni"), state);
+  assert.match(ovni, /<dt>Format<\/dt>/);
+  assert.match(ovni, /Timed overworld event/);
+  assert.match(ovni, /Umbral Turbulence/);
+  assert.match(ovni, /No spawn-mob kills or standard 2-hour NM cooldown/);
+  assert.doesNotMatch(ovni, /Defeat enough of the spawn mob|2 real-life hour/);
+
+  const provenance = renderDetail(duties.find((duty) => duty.id === "hydatos-provenance-watcher"), state);
+  assert.match(provenance, /Initial form: Fire/);
+  assert.match(provenance, /After Reforge: Ice/);
+  assert.match(provenance, /Level 65 Crystal Claw/);
+
+  const art = renderDetail(duties.find((duty) => duty.id === "baldesion-art-owain"), state);
+  assert.match(art, /<dt>Location<\/dt>/);
+  assert.match(art, /West and east Basement containment units/);
+  assert.match(art, /Up to 56 players · HP scales from 24/);
+  assert.match(art, /Standard raises are restricted/);
+  assert.match(art, /Owain · Ice form: Ice/);
+  assert.match(art, /raid leader’s Logos Action and magia assignments/);
+  assert.doesNotMatch(art, /Defeat enough of the spawn mob|2 real-life hour/);
+
+  const support = renderDetail(duties.find((duty) => duty.id === "baldesion-tristitia"), state);
+  assert.match(support, /15 min support FATE/);
+  assert.match(support, /Flexible · 1–144 players/);
+  assert.match(support, /six teams then press the Astral Tier buttons/);
 });
 
 test("the no-boss jumping maze uses a format label instead of a boss label", () => {
