@@ -30,7 +30,7 @@ const ROLE_LABELS = {
 };
 
 const DEFAULT_STATE = Object.freeze({
-  expansion: "ARR",
+  expansion: "all",
   type: "all",
   role: "all",
   region: "all",
@@ -347,7 +347,8 @@ function initApp() {
 
   function renderToolbar(filtered) {
     elements.resultCount.textContent = `${filtered.length} ${state.type === "field" ? "field encounters" : "duties"} shown`;
-    const active = [`Expansion: ${state.expansion}`];
+    const expansionLabel = state.expansion === "all" ? "All expansions" : state.expansion;
+    const active = [`Expansion: ${expansionLabel}`];
     if (state.type !== "all") {
       active.push(DUTY_TYPES[state.type]);
     }
@@ -375,7 +376,7 @@ function initApp() {
       : `
         <div class="empty-state">
           <h3>No duties match</h3>
-          <p>Try a different search or expansion. Later expansions do not have prototype entries yet.</p>
+          <p>Try a different search or filter combination.</p>
           <button class="button button-primary" type="button" data-action="reset">Reset filters</button>
         </div>
       `;

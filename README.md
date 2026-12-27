@@ -7,6 +7,7 @@ A quick-reference companion for Final Fantasy XIV duties, covering every expansi
 The current prototype is a dependency-free static web app with:
 
 - Expansion, duty-type, role, and conditional Field Operation region filters
+- Reset returns to **All expansions**, all duty types and roles, and a cleared search; Field Operation encounters remain opt-in
 - Case-insensitive search across duties, bosses, mechanics, spawn conditions, Lost Actions, and elemental notes
 - Selectable duty cards and a master-detail guide view
 - Tank, Healer, and DPS guidance with tankbuster and mitigation alerts
