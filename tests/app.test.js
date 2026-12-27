@@ -694,11 +694,12 @@ test("party sizes, raid modes, and excluded content match the agreed scope", () 
   assert.doesNotMatch(fieldText, /elemental conflict|down the rabbit hole|curiouser and curiouser|we're all mad here|uncommon nonsense/);
 });
 
-test("default filters return the complete ARR catalog", () => {
-  assert.deepEqual(createDefaultState(), { expansion: "ARR", type: "all", role: "all", region: "all", query: "" });
+test("default filters return every standard duty across all expansions", () => {
+  assert.deepEqual(createDefaultState(), { expansion: "all", type: "all", role: "all", region: "all", query: "" });
   const result = filterDuties(duties, createDefaultState());
-  assert.equal(result.length, 60);
-  assert.ok(result.every((duty) => duty.expansion === "ARR"));
+  assert.equal(result.length, 246);
+  assert.equal(new Set(result.map((duty) => duty.expansion)).size, 6);
+  assert.ok(result.every((duty) => duty.type !== "field"));
 });
 
 test("expansion filters return ordinary duties without field entries", () => {
@@ -891,7 +892,7 @@ test("elemental notes use the NM element and preserve multi-boss and transformat
 test("role selection changes guidance without hiding duties", () => {
   for (const role of ["tank", "healer", "dps"]) {
     const result = filterDuties(duties, { role });
-    assert.equal(result.length, 60);
+    assert.equal(result.length, 246);
     assert.deepEqual(getVisibleRoles(role), [role]);
     assert.equal(getPreview(result[0], role), result[0].roles[role][0]);
     assert.equal(filterDuties(duties, { expansion: "HW", role }).length, 40);
@@ -909,7 +910,7 @@ test("role selection changes guidance without hiding duties", () => {
 test("search is case-insensitive and matches bosses, mechanics, formats, and floor tags", () => {
   assert.deepEqual(filterDuties(duties, { expansion: "ARR", query: "tItAn" }).map((duty) => duty.id), ["navel-hard"]);
   assert.deepEqual(filterDuties(duties, { query: "granite gaol" }).map((duty) => duty.id), ["navel-hard"]);
-  assert.deepEqual(filterDuties(duties, { query: "aerial blast" }).map((duty) => duty.id), ["howling-eye-hard"]);
+  assert.deepEqual(filterDuties(duties, { query: "aerial blast" }).map((duty) => duty.id), ["howling-eye-hard", "the-royal-menagerie"]);
   assert.deepEqual(filterDuties(duties, { query: "null-gravity" }).map((duty) => duty.id), ["syrcus-tower"]);
   assert.deepEqual(filterDuties(duties, { query: "open fetters" }).map((duty) => duty.id), ["world-of-darkness"]);
   assert.deepEqual(filterDuties(duties, { expansion: "HW", query: "full metal faust" }).map((duty) => duty.id), ["alexander-eyes-of-the-creator"]);
@@ -918,7 +919,7 @@ test("search is case-insensitive and matches bosses, mechanics, formats, and flo
   assert.deepEqual(filterDuties(duties, { expansion: "EW", query: "polyominoid sigma" }).map((duty) => duty.id), ["abyssos-the-sixth-circle"]);
   assert.deepEqual(filterDuties(duties, { expansion: "EW", query: "tipped scales" }).map((duty) => duty.id), ["aglaia"]);
   assert.deepEqual(filterDuties(duties, { expansion: "DT", query: "grooviness" }).map((duty) => duty.id), ["aac-cruiserweight-m1"]);
-  assert.deepEqual(filterDuties(duties, { expansion: "DT", query: "celestial trail" }).map((duty) => duty.id), ["windurst-the-third-walk"]);
+  assert.deepEqual(filterDuties(duties, { ...createDefaultState(), query: "celestial trail" }).map((duty) => duty.id), ["windurst-the-third-walk"]);
   assert.ok(filterDuties(duties, { query: "tank swap" }).length >= 3);
 });
 
@@ -965,6 +966,7 @@ test("the page includes all interactive controls and local assets", () => {
   }
   assert.match(html, /href="styles\.css"/);
   assert.match(html, /role="tablist"/);
+  assert.match(html, /<option value="all">All expansions<\/option>/);
   assert.match(html, /Prototype · ARR \+ HW \+ SB \+ SHB \+ EW \+ DT/);
   assert.match(html, /<option value="HW">Heavensward \(HW\)<\/option>/);
   assert.match(html, /<option value="SB">Stormblood \(SB\)<\/option>/);
@@ -993,6 +995,8 @@ test("classic browser scripts assemble and filter the combined catalog", () => {
     vm.runInContext(fs.readFileSync(path.join(projectRoot, filename), "utf8"), context, { filename });
   }
   assert.equal(vm.runInContext("DUTIES.length", context), 351);
+  assert.equal(vm.runInContext("createDefaultState().expansion", context), "all");
+  assert.equal(vm.runInContext("filterDuties(DUTIES, createDefaultState()).length", context), 246);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "ARR" }).length', context), 60);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "HW" }).length', context), 40);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB" }).length', context), 39);
