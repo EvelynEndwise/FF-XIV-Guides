@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A quick-reference prototype for Final Fantasy XIV duty mechanics, starting with A Realm Reborn.">
+    <title>Eorzea Duty Deck — ARR Quick Reference</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to duty guide</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Eorzea Duty Deck home">
+        <span class="brand-mark" aria-hidden="true">ED</span>
+        <span>
+          <strong>Eorzea Duty Deck</strong>
+          <small>Quick mechanics, right when you need them</small>
+        </span>
+      </a>
+      <span class="prototype-badge">Prototype · ARR</span>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Final Fantasy XIV duty companion</p>
+        <h1 id="page-title">Walk into any duty prepared.</h1>
+        <p class="hero-copy">Filter the duty, choose your role, and get the mechanics that matter—without reading a full guide mid-roulette.</p>
+      </section>
+
+      <section class="filter-panel" aria-labelledby="filters-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Find your duty</p>
+            <h2 id="filters-title">Filters</h2>
+          </div>
+          <button class="button button-secondary" id="reset-filters" type="button">Reset filters</button>
+        </div>
+        <form id="filters">
+          <div class="field">
+            <label for="expansion">Expansion</label>
+            <select id="expansion" name="expansion">
+              <option value="ARR">A Realm Reborn (ARR)</option>
+              <option value="HW">Heavensward (HW) — no entries yet</option>
+              <option value="SB">Stormblood (SB) — no entries yet</option>
+              <option value="SHB">Shadowbringers (ShB) — no entries yet</option>
+              <option value="EW">Endwalker (EW) — no entries yet</option>
+              <option value="DT">Dawntrail (DT) — no entries yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="duty-type">Duty type</label>
+            <select id="duty-type" name="type">
+              <option value="all">All duty types</option>
+              <option value="dungeon">Dungeons</option>
+              <option value="trial">Trials</option>
+              <option value="raid">8-player raids</option>
+              <option value="alliance">Alliance raids</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="role">Role</label>
+            <select id="role" name="role">
+              <option value="all">All roles</option>
+              <option value="tank">Tank</option>
+              <option value="healer">Healer</option>
+              <option value="dps">DPS</option>
+            </select>
+          </div>
+          <div class="field field-search">
+            <label for="search">Search</label>
+            <input id="search" name="query" type="search" placeholder="Duty, boss, or mechanic…" autocomplete="off">
+          </div>
+        </form>
+      </section>
+
+      <div class="results-toolbar">
+        <p id="result-count" aria-live="polite"></p>
+        <p id="active-filters"></p>
+      </div>
+
+      <div class="content-layout">
+        <section class="results-panel" aria-labelledby="results-title">
+          <h2 id="results-title" class="visually-hidden">Duty results</h2>
+          <div id="results" class="results-list"></div>
+        </section>
+
+        <aside class="detail-panel" aria-label="Selected duty guide">
+          <div class="detail-tabs" role="tablist" aria-label="Role guidance">
+            <button id="tab-all" type="button" role="tab" data-role="all" aria-selected="true" aria-controls="detail-content">All roles</button>
+            <button id="tab-tank" type="button" role="tab" data-role="tank" aria-selected="false" aria-controls="detail-content" tabindex="-1">Tank</button>
+            <button id="tab-healer" type="button" role="tab" data-role="healer" aria-selected="false" aria-controls="detail-content" tabindex="-1">Healer</button>
+            <button id="tab-dps" type="button" role="tab" data-role="dps" aria-selected="false" aria-controls="detail-content" tabindex="-1">DPS</button>
+          </div>
+          <div id="detail-content" role="tabpanel" aria-labelledby="tab-all" tabindex="0"></div>
+        </aside>
+      </div>
+
+      <noscript>
+        <p class="empty-state">JavaScript is required to filter duties and display role guidance.</p>
+      </noscript>
+    </main>
+
+    <footer>
+      <p>Mechanics assume level sync; unsynced runs may skip or trivialize older encounters.</p>
+      <p>Fan-made prototype. Final Fantasy XIV is a trademark of Square Enix Co., Ltd.</p>
+    </footer>
+  </body>
+</html>
