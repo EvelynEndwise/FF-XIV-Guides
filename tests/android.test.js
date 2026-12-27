@@ -49,6 +49,7 @@ test("the Android workflow builds and uploads a sideloadable test APK", () => {
   const wrapper = readProjectFile("android", "gradle", "wrapper", "gradle-wrapper.properties");
   assert.match(workflow, /\.\/gradlew --no-daemon assembleDebug/);
   assert.match(workflow, /actions\/upload-artifact@v4/);
+  assert.match(workflow, /packages: "platform-tools platforms;android-35 build-tools;35\.0\.0"/);
   assert.match(workflow, /name: ffxiv-guides-debug-apk/);
   assert.match(workflow, /path: android\/app\/build\/outputs\/apk\/debug\/app-debug\.apk/);
   assert.match(appGradle, /applicationId "app\.ffxiv\.dutyreference"/);
