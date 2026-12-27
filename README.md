@@ -12,6 +12,7 @@ The current prototype is a dependency-free static web app with:
 - Selectable duty cards and a master-detail guide view
 - Tank, Healer, and DPS guidance with tankbuster and mitigation alerts
 - Responsive desktop and mobile layouts with an XIV-style charcoal, gold, and red interface
+- Optional native Android test APK with bundled offline assets and no internet permission
 - Main-story leveling order followed by patch release order through ARR 2.5, HW 3.5, SB 4.56, SHB 5.55, EW 6.55, and DT 7.5
 
 The catalog contains 351 entries: 246 ordinary duties and 105 opt-in Field Operation encounters.
@@ -44,6 +45,23 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Then visit `http://127.0.0.1:8000`.
+
+## Android test app
+
+The `android/` project wraps the same static app in a native Android WebView. Every build copies the current HTML, CSS, and root JavaScript files into the APK, so there is no second catalog to maintain. The app requests no internet permission and works offline; mechanics source links open in the phone's browser.
+
+### Build and install with Android Studio
+
+1. Install Android Studio, then open the repository's `android/` folder as a project.
+2. Let Android Studio install the requested Android SDK. Run the `app` configuration on an Android 6.0 (API 23) or newer phone or emulator.
+3. To create a file for sideloading, choose **Build → Generate App Bundles or APKs → Build APK(s)**. The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+4. Copy the APK to the phone, open it, and approve **Install unknown apps** for the Files app or browser used to open it. The same APK file can be sent directly to a friend; no app-store listing is involved.
+
+### Download the CI test APK
+
+Open **Actions → Android**, select a successful run, and download the `ffxiv-guides-debug-apk` artifact. Extract the ZIP, then install the APK as above. The artifact is retained for 14 days; downloading it to your own device lets you keep and share the APK after that.
+
+Debug APKs are intended for testing. Debug signatures can differ between build machines, so Android may reject an update with a signature conflict. If that happens, uninstall the existing test app before installing the new APK; this app currently stores no user data. Configure persistent release signing before broader or public distribution.
 
 ## Checks
 
@@ -78,7 +96,8 @@ node --check catalog-order.js
 node --check data.js
 node --check app.js
 node --check tests/app.test.js
-node --test tests/app.test.js
+node --check tests/android.test.js
+node --test tests/*.test.js
 ```
 
 GitHub Actions runs these checks on pull requests targeting `main` and on pushes to `main`.
@@ -117,4 +136,7 @@ GitHub Actions runs these checks on pull requests targeting `main` and on pushes
 - `data.js` — starter duties and catalog assembly
 - `app.js` — filtering, search, rendering, and interactions
 - `tests/app.test.js` — data, behavior, and interface smoke tests
-- `.github/workflows/test.yml` — automated CI checks
+- `tests/android.test.js` — Android packaging and offline behavior smoke tests
+- `android/` — native Android wrapper and Gradle build
+- `.github/workflows/test.yml` — automated web checks
+- `.github/workflows/android.yml` — debug APK build and test artifact

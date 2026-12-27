@@ -1,0 +1,42 @@
+plugins {
+    id "com.android.application"
+}
+
+def webAssetsDir = layout.buildDirectory.dir("generated/webAssets")
+
+tasks.register("syncWebAssets", Sync) {
+    from(rootDir.parent) {
+        include "index.html"
+        include "styles.css"
+        include "*.js"
+    }
+    into(webAssetsDir)
+}
+
+android {
+    namespace "app.ffxiv.dutyreference"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "app.ffxiv.dutyreference"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "0.1.0"
+    }
+
+    sourceSets {
+        main {
+            assets.srcDir(webAssetsDir)
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(tasks.named("syncWebAssets"))
+}

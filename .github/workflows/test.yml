@@ -52,5 +52,6 @@ jobs:
           node --check data.js
           node --check app.js
           node --check tests/app.test.js
+          node --check tests/android.test.js
       - name: Run tests
-        run: node --test tests/app.test.js
+        run: node --test tests/*.test.js
