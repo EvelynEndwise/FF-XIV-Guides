@@ -46,6 +46,7 @@ test("the Android app is offline and delegates external links to the browser", (
 test("the Android workflow builds and uploads a sideloadable test APK", () => {
   const workflow = readProjectFile(".github", "workflows", "android.yml");
   const appGradle = readProjectFile("android", "app", "build.gradle");
+  const settings = readProjectFile("android", "settings.gradle");
   const wrapper = readProjectFile("android", "gradle", "wrapper", "gradle-wrapper.properties");
   assert.match(workflow, /\.\/gradlew --no-daemon assembleDebug/);
   assert.match(workflow, /actions\/upload-artifact@v4/);
@@ -54,6 +55,7 @@ test("the Android workflow builds and uploads a sideloadable test APK", () => {
   assert.match(workflow, /path: android\/app\/build\/outputs\/apk\/debug\/app-debug\.apk/);
   assert.match(appGradle, /applicationId "app\.ffxiv\.dutyreference"/);
   assert.match(appGradle, /minSdk 23/);
+  assert.match(settings, /dependencyResolutionManagement\s*\{\s*repositories\s*\{\s*google\(\)\s*mavenCentral\(\)\s*\}\s*\}/);
   assert.match(wrapper, /gradle-8\.9-bin\.zip/);
   assert.ok(fs.statSync(path.join(projectRoot, "android", "gradle", "wrapper", "gradle-wrapper.jar")).size > 0);
 });
