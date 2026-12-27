@@ -24,7 +24,11 @@ const arrDuties = duties.filter((duty) => duty.expansion === "ARR");
 const hwDuties = duties.filter((duty) => duty.expansion === "HW");
 const sbDuties = duties.filter((duty) => duty.expansion === "SB");
 const sbStandardDuties = sbDuties.filter((duty) => duty.type !== "field");
+const shbDuties = duties.filter((duty) => duty.expansion === "SHB");
+const shbStandardDuties = shbDuties.filter((duty) => duty.type !== "field");
 const fieldDuties = duties.filter((duty) => duty.type === "field");
+const sbFieldDuties = fieldDuties.filter((duty) => duty.expansion === "SB");
+const shbFieldDuties = fieldDuties.filter((duty) => duty.expansion === "SHB");
 
 const ARR_RELEASE_GROUPS = [
   [
@@ -136,6 +140,50 @@ const SB_RELEASE_GROUPS = [
   ["kugane-ohashi"]
 ];
 
+const BOZJA_CE_IDS = [
+  "bozja-the-baying-of-the-hounds", "bozja-the-shadow-of-deaths-hand", "bozja-kill-it-with-fire",
+  "bozja-vigil-for-the-lost", "bozja-aces-high", "bozja-the-fires-of-war", "bozja-patriot-games",
+  "bozja-the-final-furlong", "bozja-the-hunt-for-red-choctober", "bozja-beast-of-man",
+  "bozja-trampled-under-hoof", "bozja-where-strode-the-behemoth", "bozja-metal-fox-chaos",
+  "bozja-and-the-flames-went-higher", "bozja-rise-of-the-robots"
+];
+
+const ZADNOR_CE_IDS = [
+  "zadnor-with-diremite-and-main", "zadnor-from-beyond-the-grave", "zadnor-on-serpents-wings",
+  "zadnor-a-familiar-face", "zadnor-the-broken-blade", "zadnor-there-would-be-blood",
+  "zadnor-time-to-burn", "zadnor-here-comes-the-cavalry", "zadnor-never-cry-wolf",
+  "zadnor-head-of-the-snake", "zadnor-lean-mean-magitek-machines", "zadnor-looks-to-die-for",
+  "zadnor-worn-to-a-shadow", "zadnor-feeling-the-burn", "zadnor-taking-the-lyons-share"
+];
+
+const BOZJA_IDS = [...BOZJA_CE_IDS, "bozja-castrum-lacus-litore", "bozja-delubrum-reginae"];
+const ZADNOR_IDS = [...ZADNOR_CE_IDS, "zadnor-the-dalriada"];
+
+const SHB_RELEASE_GROUPS = [
+  [
+    "holminster-switch", "dohn-mheg", "the-dancing-plague", "the-qitana-ravel", "malikahs-well",
+    "mt-gulg", "the-crown-of-the-immaculate", "amaurot", "the-dying-gasp", "the-twinning",
+    "akadaemia-anyder"
+  ],
+  ["edens-gate-resurrection", "edens-gate-descent", "edens-gate-inundation", "edens-gate-sepulture"],
+  ["the-grand-cosmos", "the-copied-factory"],
+  [
+    "anamnesis-anyder", "cinder-drift", "edens-verse-fulmination", "edens-verse-furor",
+    "edens-verse-iconoclasm", "edens-verse-refulgence"
+  ],
+  ["the-heroes-gauntlet", "the-seat-of-sacrifice", "the-puppets-bunker"],
+  BOZJA_CE_IDS,
+  ["bozja-castrum-lacus-litore"],
+  [
+    "matoyas-relict", "castrum-marinum", "edens-promise-umbra", "edens-promise-litany",
+    "edens-promise-anamorphosis", "edens-promise-eternity"
+  ],
+  ["bozja-delubrum-reginae"],
+  ["paglthan", "the-cloud-deck", "the-tower-at-paradigms-breach"],
+  ZADNOR_CE_IDS,
+  ["zadnor-the-dalriada"]
+];
+
 function idsByType(entries, type) {
   return entries.filter((duty) => duty.type === type).map((duty) => duty.id).sort();
 }
@@ -147,27 +195,36 @@ function countTypes(entries) {
   ]));
 }
 
-test("the catalog contains 211 entries with the approved ARR, HW, and SB totals", () => {
-  assert.equal(duties.length, 211);
+test("the catalog contains 279 entries with the approved ARR, HW, SB, and SHB totals", () => {
+  assert.equal(duties.length, 279);
   assert.equal(arrDuties.length, 60);
   assert.equal(hwDuties.length, 40);
   assert.equal(sbStandardDuties.length, 39);
   assert.equal(sbDuties.length, 111);
-  assert.equal(fieldDuties.length, 72);
+  assert.equal(shbStandardDuties.length, 35);
+  assert.equal(shbDuties.length, 68);
+  assert.equal(fieldDuties.length, 105);
+  assert.equal(sbFieldDuties.length, 72);
+  assert.equal(shbFieldDuties.length, 33);
   assert.deepEqual(countTypes(arrDuties), { dungeon: 31, trial: 13, raid: 13, alliance: 3 });
   assert.deepEqual(countTypes(hwDuties), { dungeon: 18, trial: 7, raid: 12, alliance: 3 });
   assert.deepEqual(countTypes(sbStandardDuties), { dungeon: 15, trial: 9, raid: 12, alliance: 3 });
+  assert.deepEqual(countTypes(shbStandardDuties), { dungeon: 13, trial: 7, raid: 12, alliance: 3 });
   assert.equal(arrDuties.filter((duty) => duty.level < 50).length, 12);
   assert.equal(arrDuties.filter((duty) => duty.level === 50).length, 48);
   assert.equal(hwDuties.filter((duty) => duty.level < 60).length, 7);
   assert.equal(hwDuties.filter((duty) => duty.level === 60).length, 33);
   assert.equal(sbStandardDuties.filter((duty) => duty.level < 70).length, 7);
   assert.equal(sbStandardDuties.filter((duty) => duty.level === 70).length, 32);
+  assert.equal(shbStandardDuties.filter((duty) => duty.level < 80).length, 7);
+  assert.equal(shbStandardDuties.filter((duty) => duty.level === 80).length, 28);
   assert.equal(fieldDuties.filter((duty) => duty.region === "Anemos").length, 20);
   assert.equal(fieldDuties.filter((duty) => duty.region === "Pagos").length, 18);
   assert.equal(fieldDuties.filter((duty) => duty.region === "Pyros").length, 17);
   assert.equal(fieldDuties.filter((duty) => duty.region === "Hydatos").length, 12);
   assert.equal(fieldDuties.filter((duty) => duty.region === "Baldesion Arsenal").length, 5);
+  assert.equal(fieldDuties.filter((duty) => duty.region === "Bozja").length, 17);
+  assert.equal(fieldDuties.filter((duty) => duty.region === "Zadnor").length, 16);
 });
 
 test("ARR catalog IDs exactly match the approved scope", () => {
@@ -263,6 +320,41 @@ test("SB standard duties and Field Operation encounters exactly match the approv
   assert.equal(fieldDuties.filter((duty) => duty.id === "pyros-weeping-willow-lumber-jack").length, 1);
 });
 
+test("SHB standard duties and Field Operation encounters exactly match the approved scope", () => {
+  const expected = {
+    dungeon: [
+      "holminster-switch", "dohn-mheg", "the-qitana-ravel", "malikahs-well", "mt-gulg",
+      "amaurot", "the-twinning", "akadaemia-anyder", "the-grand-cosmos", "anamnesis-anyder",
+      "the-heroes-gauntlet", "matoyas-relict", "paglthan"
+    ],
+    trial: [
+      "the-dancing-plague", "the-crown-of-the-immaculate", "the-dying-gasp", "cinder-drift",
+      "the-seat-of-sacrifice", "castrum-marinum", "the-cloud-deck"
+    ],
+    raid: [
+      "edens-gate-resurrection", "edens-gate-descent", "edens-gate-inundation", "edens-gate-sepulture",
+      "edens-verse-fulmination", "edens-verse-furor", "edens-verse-iconoclasm", "edens-verse-refulgence",
+      "edens-promise-umbra", "edens-promise-litany", "edens-promise-anamorphosis", "edens-promise-eternity"
+    ],
+    alliance: ["the-copied-factory", "the-puppets-bunker", "the-tower-at-paradigms-breach"]
+  };
+
+  for (const [type, ids] of Object.entries(expected)) {
+    assert.deepEqual(idsByType(shbStandardDuties, type), [...ids].sort(), `Unexpected SHB ${type} catalog`);
+  }
+  assert.deepEqual(
+    shbFieldDuties.filter((duty) => duty.region === "Bozja").map((duty) => duty.id),
+    BOZJA_IDS
+  );
+  assert.deepEqual(
+    shbFieldDuties.filter((duty) => duty.region === "Zadnor").map((duty) => duty.id),
+    ZADNOR_IDS
+  );
+  assert.equal(shbFieldDuties.filter((duty) => duty.mode === "Solo duel").length, 6);
+  assert.equal(shbFieldDuties.filter((duty) => duty.mode === "Normal large-scale raid").length, 3);
+  assert.ok(shbFieldDuties.every((duty) => duty.elementalNotes.length === 0 && duty.fieldNotes.length > 0));
+});
+
 test("ARR follows leveling order and patch 2.0 through 2.5 release order", () => {
   const expectedOrder = ARR_RELEASE_GROUPS.flat();
   assert.equal(expectedOrder.length, 60);
@@ -297,7 +389,7 @@ test("SB follows main-story order, patches 4.0 through 4.56, and region release 
   assert.equal(expectedOrder.length, 111);
   assert.equal(new Set(expectedOrder).size, 111);
   assert.deepEqual(sbDuties.map((duty) => duty.id), expectedOrder);
-  assert.deepEqual(duties.map((duty) => duty.id), [
+  assert.deepEqual(duties.slice(0, 211).map((duty) => duty.id), [
     ...ARR_RELEASE_GROUPS.flat(),
     ...HW_RELEASE_GROUPS.flat(),
     ...expectedOrder
@@ -315,6 +407,30 @@ test("SB follows main-story order, patches 4.0 through 4.56, and region release 
   );
 });
 
+test("SHB follows main-story order, patches 5.0 through 5.55, and region release order", () => {
+  const expectedOrder = SHB_RELEASE_GROUPS.flat();
+  assert.equal(expectedOrder.length, 68);
+  assert.equal(new Set(expectedOrder).size, 68);
+  assert.deepEqual(shbDuties.map((duty) => duty.id), expectedOrder);
+  assert.deepEqual(duties.map((duty) => duty.id), [
+    ...ARR_RELEASE_GROUPS.flat(),
+    ...HW_RELEASE_GROUPS.flat(),
+    ...SB_RELEASE_GROUPS.flat(),
+    ...expectedOrder
+  ]);
+  for (let index = 1; index < shbDuties.length; index += 1) {
+    assert.ok(shbDuties[index].level >= shbDuties[index - 1].level, `SHB level order breaks at ${shbDuties[index].id}`);
+  }
+  assert.deepEqual(
+    shbStandardDuties.filter((duty) => duty.type === "alliance").map((duty) => duty.id),
+    ["the-copied-factory", "the-puppets-bunker", "the-tower-at-paradigms-breach"]
+  );
+  assert.deepEqual(
+    shbStandardDuties.filter((duty) => duty.type === "raid").map((duty) => duty.patch),
+    ["5.01", "5.01", "5.01", "5.01", "5.2", "5.2", "5.2", "5.2", "5.4", "5.4", "5.4", "5.4"]
+  );
+});
+
 test("every duty has unique metadata, sources, and complete role guidance", () => {
   const ids = new Set();
   for (const duty of duties) {
@@ -322,8 +438,8 @@ test("every duty has unique metadata, sources, and complete role guidance", () =
     assert.ok(!ids.has(duty.id), `Duplicate duty id: ${duty.id}`);
     ids.add(duty.id);
     assert.ok(duty.name);
-    assert.ok(["ARR", "HW", "SB"].includes(duty.expansion));
-    assert.ok(duty.level >= 15 && duty.level <= 70);
+    assert.ok(["ARR", "HW", "SB", "SHB"].includes(duty.expansion));
+    assert.ok(duty.level >= 15 && duty.level <= 80);
     assert.ok(duty.mode);
     assert.ok(duty.roulette);
     assert.ok(duty.bosses.length > 0 || duty.format, `${duty.id} needs a boss or format`);
@@ -336,27 +452,36 @@ test("every duty has unique metadata, sources, and complete role guidance", () =
       assert.ok(duty.roles[role].length > 0, `${duty.id} has empty ${role} guidance`);
     }
     assert.ok(Array.isArray(duty.tankFlags));
-    if (duty.expansion === "SB") {
+    if (["SB", "SHB"].includes(duty.expansion)) {
       assert.ok(duty.patch, `${duty.id} is missing its patch`);
     }
     if (duty.type === "field") {
-      assert.ok(["Anemos", "Pagos", "Pyros", "Hydatos", "Baldesion Arsenal"].includes(duty.region));
-      assert.ok(duty.elementalLevel >= 1 && duty.elementalLevel <= 60);
       assert.ok(duty.fate && duty.spawnMob && duty.regionSync);
       assert.ok(Array.isArray(duty.spawnConditions));
-      assert.ok(duty.elementalNotes.length > 0);
-      if (duty.region === "Baldesion Arsenal" && duty.id !== "baldesion-tristitia") {
-        assert.equal(duty.partyLabel, "Up to 56 players · HP scales from 24");
-        assert.equal(duty.mode, "High-end raid boss");
-        assert.ok(duty.challenge);
-      } else {
-        assert.equal(duty.partyLabel, "Flexible · 1–144 players");
-      }
       if (duty.spawnRules) {
-        assert.ok(Array.isArray(duty.spawnRules));
-        assert.ok(duty.spawnRules.length > 0);
+        assert.ok(Array.isArray(duty.spawnRules) && duty.spawnRules.length > 0);
       }
       assert.equal(duty.roulette, "Field Operation · opt-in");
+      if (duty.expansion === "SB") {
+        assert.ok(["Anemos", "Pagos", "Pyros", "Hydatos", "Baldesion Arsenal"].includes(duty.region));
+        assert.ok(duty.elementalLevel >= 1 && duty.elementalLevel <= 60);
+        assert.ok(duty.elementalNotes.length > 0);
+        if (duty.region === "Baldesion Arsenal" && duty.id !== "baldesion-tristitia") {
+          assert.equal(duty.partyLabel, "Up to 56 players · HP scales from 24");
+          assert.equal(duty.mode, "High-end raid boss");
+          assert.ok(duty.challenge);
+        } else {
+          assert.equal(duty.partyLabel, "Flexible · 1–144 players");
+        }
+      } else {
+        assert.ok(["Bozja", "Zadnor"].includes(duty.region));
+        assert.ok(Array.isArray(duty.spawnRules) && duty.spawnRules.length > 0);
+        assert.equal(duty.elementalLevel, undefined);
+        assert.equal(duty.elementalNotes.length, 0);
+        assert.ok(duty.fieldNotes.length > 0);
+        assert.equal(duty.fieldNotesTitle, "Lost Actions & engagement rules");
+        assert.match(duty.partyLabel, /^(Flexible|Solo duel)/);
+      }
     }
   }
   assert.equal(ids.size, duties.length);
@@ -376,8 +501,11 @@ test("party sizes, raid modes, and excluded content match the agreed scope", () 
   assert.ok(sbStandardDuties.filter((duty) => duty.type === "raid").every((duty) => (
     duty.mode === "Normal" && duty.roulette === "Normal Raids" && !duty.challenge
   )));
+  assert.ok(shbStandardDuties.filter((duty) => duty.type === "raid").every((duty) => (
+    duty.mode === "Normal" && duty.roulette === "Normal Raids" && !duty.challenge
+  )));
   assert.ok(fieldDuties.every((duty) => duty.partySize === null));
-  assert.ok(fieldDuties.filter((duty) => duty.region !== "Baldesion Arsenal" || duty.id === "baldesion-tristitia")
+  assert.ok(sbFieldDuties.filter((duty) => duty.region !== "Baldesion Arsenal" || duty.id === "baldesion-tristitia")
     .every((duty) => duty.partyLabel === "Flexible · 1–144 players"));
   const fieldText = fieldDuties.map((duty) => [duty.name, duty.fate, duty.region].join(" ").toLowerCase()).join(" ");
   assert.doesNotMatch(fieldText, /elemental conflict|down the rabbit hole|curiouser and curiouser|we're all mad here|uncommon nonsense/);
@@ -394,8 +522,9 @@ test("expansion filters return ordinary duties and future empty states without f
   assert.equal(filterDuties(duties, { expansion: "ARR" }).length, 60);
   assert.equal(filterDuties(duties, { expansion: "HW" }).length, 40);
   assert.equal(filterDuties(duties, { expansion: "SB" }).length, 39);
+  assert.equal(filterDuties(duties, { expansion: "SHB" }).length, 35);
   assert.equal(filterDuties(duties, { expansion: "DT" }).length, 0);
-  assert.equal(filterDuties(duties, { expansion: "all" }).length, 139);
+  assert.equal(filterDuties(duties, { expansion: "all" }).length, 174);
   assert.ok(filterDuties(duties, { expansion: "all" }).every((duty) => duty.type !== "field"));
 });
 
@@ -403,7 +532,8 @@ test("duty type filters return the correct categories in each expansion", () => 
   for (const [expansion, expected] of [
     ["ARR", { dungeon: 31, trial: 13, raid: 13, alliance: 3 }],
     ["HW", { dungeon: 18, trial: 7, raid: 12, alliance: 3 }],
-    ["SB", { dungeon: 15, trial: 9, raid: 12, alliance: 3 }]
+    ["SB", { dungeon: 15, trial: 9, raid: 12, alliance: 3 }],
+    ["SHB", { dungeon: 13, trial: 7, raid: 12, alliance: 3 }]
   ]) {
     for (const [type, count] of Object.entries(expected)) {
       const result = filterDuties(duties, { expansion, type });
@@ -421,10 +551,14 @@ test("Field Operation is opt-in and region filters return the exact encounter to
   assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Pyros" }).length, 17);
   assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Hydatos" }).length, 12);
   assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Baldesion Arsenal" }).length, 5);
+  assert.equal(filterDuties(duties, { expansion: "SHB", type: "field" }).length, 33);
+  assert.equal(filterDuties(duties, { expansion: "SHB", type: "field", region: "Bozja" }).length, 17);
+  assert.equal(filterDuties(duties, { expansion: "SHB", type: "field", region: "Zadnor" }).length, 16);
   assert.equal(filterDuties(duties, { expansion: "ARR", type: "field" }).length, 0);
   assert.equal(filterDuties(duties, { expansion: "HW", type: "field" }).length, 0);
   assert.equal(filterDuties(duties, { expansion: "SB", type: "field", region: "Bozja" }).length, 0);
-  assert.equal(filterDuties(duties, { expansion: "all", type: "field" }).length, 72);
+  assert.equal(filterDuties(duties, { expansion: "SHB", type: "field", region: "Anemos" }).length, 0);
+  assert.equal(filterDuties(duties, { expansion: "all", type: "field" }).length, 105);
 });
 
 test("search alone cannot reveal field encounters but explicit field search includes NM metadata", () => {
@@ -459,6 +593,23 @@ test("search alone cannot reveal field encounters but explicit field search incl
     filterDuties(duties, { expansion: "SB", type: "field", query: "Acceleration Bomb" }).map((duty) => duty.id),
     ["baldesion-proto-ozma"]
   );
+});
+
+test("SHB field search remains opt-in and includes CE, zone, and Lost Action metadata", () => {
+  assert.equal(filterDuties(duties, { expansion: "SHB", query: "Canis Dirus" }).length, 0);
+  assert.equal(filterDuties(duties, { expansion: "SHB", query: "Lost Dispel" }).length, 0);
+  assert.deepEqual(
+    filterDuties(duties, { expansion: "SHB", type: "field", query: "Canis Dirus" }).map((duty) => duty.id),
+    ["bozja-the-baying-of-the-hounds"]
+  );
+  assert.deepEqual(
+    filterDuties(duties, { expansion: "SHB", type: "field", query: "Lost Dispel" }).map((duty) => duty.id),
+    ["bozja-beast-of-man", "zadnor-taking-the-lyons-share"]
+  );
+  const westernPlateau = filterDuties(duties, { expansion: "SHB", type: "field", query: "Western Plateau" });
+  assert.equal(westernPlateau.length, 5);
+  assert.ok(westernPlateau.every((duty) => duty.region === "Zadnor" && duty.zone === "Zone 2"));
+  assert.equal(filterDuties(duties, { expansion: "SB", query: "Canis Dirus" }).length, 0);
 });
 
 test("Field Operation region choices are expansion-specific", () => {
@@ -501,6 +652,23 @@ test("Hydatos and Baldesion Arsenal preserve timed, level-restricted, and raid-p
   assert.match(byId("baldesion-proto-ozma").spawnRules.join(" "), /Standard raises are restricted/);
 });
 
+test("Bozja and Zadnor preserve CE chains, duel qualification, and large-scale access rules", () => {
+  const byId = (id) => duties.find((duty) => duty.id === id);
+  assert.equal(byId("bozja-kill-it-with-fire").fate, "All Pets Are Off");
+  assert.match(byId("bozja-kill-it-with-fire").spawnRules.join(" "), /60-minute cooldown/);
+  assert.match(byId("bozja-kill-it-with-fire").spawnRules.join(" "), /only one chain can be active/);
+  assert.match(byId("bozja-aces-high").spawnRules.join(" "), /without dying or gaining Vulnerability Up/);
+  assert.equal(byId("bozja-aces-high").partyLabel, "Solo duel · 1 player");
+  assert.match(byId("bozja-castrum-lacus-litore").spawnRules.join(" "), /5 minutes and each skirmish by 1 minute/);
+  assert.match(byId("bozja-castrum-lacus-litore").spawnRules.join(" "), /Resistance Rank 10/);
+  assert.match(byId("bozja-delubrum-reginae").spawnRules.join(" "), /party of 1–8 or a full 24-player alliance/);
+  assert.match(byId("bozja-delubrum-reginae").spawnRules.join(" "), /second Twice-come Ruin stack becomes Doom/);
+  assert.match(byId("zadnor-the-dalriada").spawnRules.join(" "), /Resistance Rank 25/);
+  assert.match(byId("zadnor-the-dalriada").spawnRules.join(" "), /5 minutes and each skirmish by 1 minute/);
+  assert.equal(byId("zadnor-on-serpents-wings").mode, "Critical Engagement · waves");
+  assert.equal(byId("zadnor-the-broken-blade").mode, "Solo duel");
+});
+
 test("elemental notes use the NM element and preserve multi-boss and transformation differences", () => {
   const byId = (id) => duties.find((duty) => duty.id === id);
   assert.match(byId("pyros-lamebrix-strikebocks").elementalNotes[0], /^Lamebrix Strikebocks: Earth · weak to Water · resists Lightning/);
@@ -525,7 +693,7 @@ test("elemental notes use the NM element and preserve multi-boss and transformat
   assert.match(byId("baldesion-absolute-virtue").elementalNotes.join(" "), /Absolute Virtue: Wind/);
   assert.match(byId("baldesion-absolute-virtue").elementalNotes.join(" "), /Aern’s Wynav adds: Lightning/);
   assert.match(byId("baldesion-proto-ozma").elementalNotes[0], /Proto Ozma: Lightning/);
-  for (const duty of fieldDuties) {
+  for (const duty of sbFieldDuties) {
     assert.match(duty.elementalNotes[0], /weak to/);
     assert.match(duty.elementalNotes[0], /resists/);
     assert.match(duty.elementalNotes[0], /match .* defensively/);
@@ -541,6 +709,8 @@ test("role selection changes guidance without hiding duties", () => {
     assert.equal(filterDuties(duties, { expansion: "HW", role }).length, 40);
     assert.equal(filterDuties(duties, { expansion: "SB", role }).length, 39);
     assert.equal(filterDuties(duties, { expansion: "SB", type: "field", role }).length, 72);
+    assert.equal(filterDuties(duties, { expansion: "SHB", role }).length, 35);
+    assert.equal(filterDuties(duties, { expansion: "SHB", type: "field", role }).length, 33);
   }
   assert.deepEqual(getVisibleRoles("all"), ["tank", "healer", "dps"]);
   assert.equal(getPreview(duties[0], "all"), duties[0].summary);
@@ -593,15 +763,17 @@ test("the page includes all interactive controls and local assets", () => {
   for (const script of [
     "arr-dungeons", "arr-trials", "arr-raids", "arr-alliance", "hw-dungeons", "hw-trials",
     "hw-raids", "hw-alliance", "sb-dungeons", "sb-trials", "sb-raids", "sb-alliance",
-    "sb-field-operations", "catalog-order", "data", "app"
+    "sb-field-operations", "shb-dungeons", "shb-trials", "shb-raids", "shb-alliance",
+    "shb-field-operations", "catalog-order", "data", "app"
   ]) {
     assert.match(html, new RegExp(`src="${script}\\.js"`));
   }
   assert.match(html, /href="styles\.css"/);
   assert.match(html, /role="tablist"/);
-  assert.match(html, /Prototype · ARR \+ HW \+ SB/);
+  assert.match(html, /Prototype · ARR \+ HW \+ SB \+ SHB/);
   assert.match(html, /<option value="HW">Heavensward \(HW\)<\/option>/);
   assert.match(html, /<option value="SB">Stormblood \(SB\)<\/option>/);
+  assert.match(html, /<option value="SHB">Shadowbringers \(ShB\)<\/option>/);
   assert.match(html, /<option value="field" id="field-operation-option" hidden disabled>Field Operation<\/option>/);
   assert.match(html, /<div class="field" id="region-field" hidden>/);
   assert.doesNotMatch(html, /Eorzea Duty Deck|Walk into any duty prepared|Find your duty|hero-copy|Heavensward \(HW\) — no entries yet|Stormblood \(SB\) — no entries yet/);
@@ -616,12 +788,13 @@ test("classic browser scripts assemble and filter the combined catalog", () => {
   for (const script of [
     "arr-dungeons", "arr-trials", "arr-raids", "arr-alliance", "hw-dungeons", "hw-trials",
     "hw-raids", "hw-alliance", "sb-dungeons", "sb-trials", "sb-raids", "sb-alliance",
-    "sb-field-operations", "catalog-order", "data", "app"
+    "sb-field-operations", "shb-dungeons", "shb-trials", "shb-raids", "shb-alliance",
+    "shb-field-operations", "catalog-order", "data", "app"
   ]) {
     const filename = `${script}.js`;
     vm.runInContext(fs.readFileSync(path.join(projectRoot, filename), "utf8"), context, { filename });
   }
-  assert.equal(vm.runInContext("DUTIES.length", context), 211);
+  assert.equal(vm.runInContext("DUTIES.length", context), 279);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "ARR" }).length', context), 60);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "HW" }).length', context), 40);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB" }).length', context), 39);
@@ -629,6 +802,10 @@ test("classic browser scripts assemble and filter the combined catalog", () => {
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB", type: "field", region: "Pagos" }).length', context), 18);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB", type: "field", region: "Hydatos" }).length', context), 12);
   assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SB", type: "field", region: "Baldesion Arsenal" }).length', context), 5);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SHB" }).length', context), 35);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SHB", type: "field" }).length', context), 33);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SHB", type: "field", region: "Bozja" }).length', context), 17);
+  assert.equal(vm.runInContext('filterDuties(DUTIES, { expansion: "SHB", type: "field", region: "Zadnor" }).length', context), 16);
 });
 
 test("card and detail templates render selection, roles, and expansion-appropriate raid alerts", () => {
@@ -764,6 +941,38 @@ test("timed and raid field guides use custom access rules, labels, and elemental
   assert.match(support, /15 min support FATE/);
   assert.match(support, /Flexible · 1–144 players/);
   assert.match(support, /six teams then press the Astral Tier buttons/);
+});
+
+test("SHB field guides render Lost Actions and custom access rules without Eureka sections", () => {
+  const state = { ...createDefaultState(), expansion: "SHB", type: "field", role: "tank" };
+  const aces = renderDetail(duties.find((duty) => duty.id === "bozja-aces-high"), state);
+  assert.match(aces, /Lost Actions &amp; engagement rules/);
+  assert.match(aces, /Lost Spellforge/);
+  assert.match(aces, /Qualifying CE/);
+  assert.match(aces, /Vigil for the Lost/);
+  assert.match(aces, /Solo duel · 1 player/);
+  assert.doesNotMatch(aces, /Elemental attunement|No additional weather|2 real-life hour|Defeat enough of the spawn mob/);
+
+  const castrum = renderDetail(duties.find((duty) => duty.id === "bozja-castrum-lacus-litore"), state);
+  assert.match(castrum, /Resistance Rank 10/);
+  assert.match(castrum, /5 minutes and each skirmish by 1 minute/);
+  assert.match(castrum, /Lost Death/);
+  assert.doesNotMatch(castrum, /Elemental attunement|No additional weather/);
+
+  const customEscaped = renderFieldSections({
+    spawnMob: "Mob",
+    fate: "CE",
+    spawnRules: ["Rule"],
+    spawnConditions: [],
+    elementalNotes: [],
+    fieldNotesTitle: "Lost Actions & <script>alert(1)</script>",
+    fieldNotes: ["Lost Dispel <img src=x onerror=alert(1)>"],
+    fieldHint: "Hint <em>unsafe</em>"
+  });
+  assert.doesNotMatch(customEscaped, /<script>alert|<img src=x|<em>unsafe/);
+  assert.match(customEscaped, /Lost Actions &amp; &lt;script&gt;/);
+  assert.match(customEscaped, /&lt;img src=x onerror=alert\(1\)&gt;/);
+  assert.match(customEscaped, /Hint &lt;em&gt;unsafe&lt;\/em&gt;/);
 });
 
 test("the no-boss jumping maze uses a format label instead of a boss label", () => {

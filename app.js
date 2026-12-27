@@ -63,6 +63,7 @@ function getSearchText(duty) {
     duty.patch,
     duty.region,
     duty.regionSync,
+    duty.zone,
     duty.fate,
     duty.spawnMob,
     duty.partyLabel,
@@ -76,7 +77,10 @@ function getSearchText(duty) {
     (duty.spawnRules || []).join(" "),
     (duty.spawnConditions || []).join(" "),
     (duty.elementalNotes || []).join(" "),
-    duty.elementalHint || ""
+    (duty.fieldNotes || []).join(" "),
+    duty.elementalHint || "",
+    duty.fieldNotesTitle || "",
+    duty.fieldHint || ""
   ].join(" ");
 }
 
@@ -193,16 +197,25 @@ function renderRoleSection(duty, role) {
 }
 
 function renderFieldSections(duty) {
+  const hasCustomFieldNotes = Array.isArray(duty.fieldNotes);
   const conditions = duty.spawnConditions.length
     ? duty.spawnConditions
-    : ["No additional weather or time condition."];
+    : hasCustomFieldNotes ? [] : ["No additional weather or time condition."];
   const spawnRules = duty.spawnRules || [
     "Defeat enough of the spawn mob near the FATE; each requisite kill has a low spawn chance.",
     "The NM has a 2 real-life hour, instance-specific cooldown. Its health scales with party size; sync if you are more than three elemental levels above it."
   ];
   const spawnLabel = duty.spawnLabel || "Spawn mob";
   const fateLabel = duty.fateLabel || "FATE";
-  const elementalHint = duty.elementalHint || "Use the listed weakness offensively and match the NM’s own element defensively.";
+  const fieldNotes = hasCustomFieldNotes ? duty.fieldNotes : duty.elementalNotes;
+  const fieldNotesTitle = duty.fieldNotesTitle || "Elemental attunement";
+  const fieldHint = duty.fieldHint || duty.elementalHint || "Use the listed weakness offensively and match the NM’s own element defensively.";
+  const notesSection = fieldNotes.length ? `
+    <section class="guide-section field-note-section" aria-labelledby="elemental-title">
+      <h3 id="elemental-title">${escapeHtml(fieldNotesTitle)}</h3>
+      <ul class="guide-list">${renderListItems(fieldNotes)}</ul>
+      <p class="field-hint">${escapeHtml(fieldHint)}</p>
+    </section>` : "";
 
   return `
     <section class="guide-section field-note-section" aria-labelledby="spawn-title">
@@ -213,11 +226,7 @@ function renderFieldSections(duty) {
       </dl>
       <ul class="guide-list">${renderListItems([...spawnRules, ...conditions])}</ul>
     </section>
-    <section class="guide-section field-note-section" aria-labelledby="elemental-title">
-      <h3 id="elemental-title">Elemental attunement</h3>
-      <ul class="guide-list">${renderListItems(duty.elementalNotes)}</ul>
-      <p class="field-hint">${escapeHtml(elementalHint)}</p>
-    </section>
+    ${notesSection}
   `;
 }
 

@@ -11,6 +11,11 @@ const sbTrials = typeof SB_TRIALS !== "undefined" ? SB_TRIALS : require("./sb-tr
 const sbRaids = typeof SB_RAIDS !== "undefined" ? SB_RAIDS : require("./sb-raids.js");
 const sbAlliance = typeof SB_ALLIANCE !== "undefined" ? SB_ALLIANCE : require("./sb-alliance.js");
 const sbFieldOperations = typeof SB_FIELD_OPERATIONS !== "undefined" ? SB_FIELD_OPERATIONS : require("./sb-field-operations.js");
+const shbDungeons = typeof SHB_DUNGEONS !== "undefined" ? SHB_DUNGEONS : require("./shb-dungeons.js");
+const shbTrials = typeof SHB_TRIALS !== "undefined" ? SHB_TRIALS : require("./shb-trials.js");
+const shbRaids = typeof SHB_RAIDS !== "undefined" ? SHB_RAIDS : require("./shb-raids.js");
+const shbAlliance = typeof SHB_ALLIANCE !== "undefined" ? SHB_ALLIANCE : require("./shb-alliance.js");
+const shbFieldOperations = typeof SHB_FIELD_OPERATIONS !== "undefined" ? SHB_FIELD_OPERATIONS : require("./shb-field-operations.js");
 const catalogOrder = typeof CATALOG_ORDER !== "undefined" ? CATALOG_ORDER : require("./catalog-order.js");
 const catalogRank = new Map(catalogOrder.map((id, index) => [id, index]));
 
@@ -361,7 +366,12 @@ const DUTIES = [
   ...sbTrials,
   ...sbRaids,
   ...sbAlliance,
-  ...sbFieldOperations
+  ...sbFieldOperations,
+  ...shbDungeons,
+  ...shbTrials,
+  ...shbRaids,
+  ...shbAlliance,
+  ...shbFieldOperations
 ].sort((first, second) => {
   const firstRank = catalogRank.get(first.id);
   const secondRank = catalogRank.get(second.id);

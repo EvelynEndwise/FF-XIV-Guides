@@ -1,33 +1,39 @@
 # FFXIV Guides
 
-A quick-reference companion for Final Fantasy XIV duties, currently covering A Realm Reborn, Heavensward, and Stormblood.
+A quick-reference companion for Final Fantasy XIV duties, currently covering A Realm Reborn, Heavensward, Stormblood, and Shadowbringers.
 
 ## Duty Reference
 
 The current prototype is a dependency-free static web app with:
 
 - Expansion, duty-type, role, and conditional Field Operation region filters
-- Case-insensitive search across duties, bosses, mechanics, spawn conditions, and elemental notes
+- Case-insensitive search across duties, bosses, mechanics, spawn conditions, Lost Actions, and elemental notes
 - Selectable duty cards and a master-detail guide view
 - Tank, Healer, and DPS guidance with tankbuster and mitigation alerts
 - Responsive desktop and mobile layouts with an XIV-style charcoal, gold, and red interface
-- Main-story leveling order followed by patch release order through ARR 2.5, HW 3.5, and SB 4.56
+- Main-story leveling order followed by patch release order through ARR 2.5, HW 3.5, SB 4.56, and SHB 5.55
 - Empty states for expansions that do not have entries yet
 
-The catalog contains 211 entries: 139 ordinary duties and 72 opt-in Field Operation encounters.
+The catalog contains 279 entries: 174 ordinary duties and 105 opt-in Field Operation encounters.
 
 - **60 ARR duties:** 31 dungeons, 13 non-Extreme eight-player trials, 13 Coils Challenge raids, and all three Crystal Tower alliance raids.
 - **40 HW duties:** 18 dungeons, 7 non-Extreme eight-player trials, 12 Alexander Normal raids, and all three Shadow of Mhach alliance raids.
 - **39 standard SB duties:** 15 dungeons, 9 non-Extreme trials, 12 Omega Normal raids, and all three alliance raids.
+- **35 standard SHB duties:** 13 dungeons, 7 normal eight-player trials, 12 Eden Normal raids, and all three NieR alliance raids.
 - **72 SB Field Operation guides:** 20 Anemos, 18 Pagos, 17 Pyros, 12 Hydatos, and 5 Baldesion Arsenal entries. Mindertaur and Eldertaur have separate cards because their elemental attunements differ. Baldesion Arsenal covers its four boss encounters plus the Tristitia support fight.
+- **33 SHB Field Operation guides:** 17 Bozja and 16 Zadnor entries. Each region has 12 group Critical Engagements and three solo duels. Bozja also includes Normal Castrum Lacus Litore and Normal Delubrum Reginae; Zadnor also includes Normal The Dalriada.
 
-Field Operation entries are hidden from the ordinary scroll list and from search unless **Field Operation** is explicitly selected as the duty type. Selecting Stormblood reveals that duty type and then offers Anemos, Pagos, Pyros, Hydatos, and Baldesion Arsenal. Overworld NM guides include their spawn mob, FATE, weather/time requirements, instance cooldown, flexible party label, and offensive/defensive elemental attunement. Ovni instead documents its timed Umbral Turbulence spawn and Baldesion Arsenal entry requirements. Baldesion Arsenal cards cover raid progression, Logos Action and resurrection restrictions, party scaling, and boss-specific attunement. Region choices are expansion-driven: the existing Shadowbringers mapping is Bozja and Zadnor, not the Stormblood regions.
+Field Operation entries are hidden from the ordinary scroll list and from search unless **Field Operation** is explicitly selected as the duty type. Selecting Stormblood reveals Anemos, Pagos, Pyros, Hydatos, and Baldesion Arsenal. Selecting Shadowbringers instead reveals only Bozja and Zadnor.
+
+Eureka guides include their spawn mob, FATE, weather/time requirements, instance cooldown, flexible party label, and offensive/defensive elemental attunement. Bozja and Zadnor guides instead document trigger mobs, prerequisite CE chains, the 60-minute cooldown and one-active-chain rule, duel qualification, Resistance Rank requirements, and Lost Actions. They do not use Eureka’s elemental-attunement system. Prerequisite skirmishes are explained in the relevant CE guide rather than added as separate cards.
 
 Standard content covers leveling and level-cap roulette PvE while retaining the Coils Challenge and Normal raid guides. Extreme, Savage, and Unreal variants, Extreme-comparable high-end trials, four-player ARR trials, Guildhests, removed duties, Palace of the Dead, Diadem, and Chaotic content are excluded. Eureka is excluded except for the explicitly requested Anemos, Pagos, Pyros, and Hydatos NM guides and the high-end Baldesion Arsenal encounter guides; general Eureka progression and Elemental Conflict bunny FATEs are not included.
 
 ## Run locally
 
-Download a fresh ZIP for each update and extract all files into a new folder. Open `index.html` in desktop Firefox; keep the HTML, CSS, and JavaScript files together. To try Field Operation, select **Stormblood**, then **Field Operation**, and optionally **Anemos**, **Pagos**, **Pyros**, **Hydatos**, or **Baldesion Arsenal**.
+Download a fresh ZIP for each update and extract all files into a new folder. Open `index.html` in desktop Firefox; keep the HTML, CSS, and JavaScript files together.
+
+To try Shadowbringers, select **Shadowbringers**. Its ordinary list contains 35 duties. To try Field Operations, then select **Field Operation**, and optionally **Bozja** or **Zadnor**. These encounters do not appear in the ordinary list or in search unless Field Operation is explicitly selected.
 
 You can also serve the directory on loopback:
 
@@ -53,6 +59,11 @@ node --check sb-trials.js
 node --check sb-raids.js
 node --check sb-alliance.js
 node --check sb-field-operations.js
+node --check shb-dungeons.js
+node --check shb-trials.js
+node --check shb-raids.js
+node --check shb-alliance.js
+node --check shb-field-operations.js
 node --check catalog-order.js
 node --check data.js
 node --check app.js
@@ -79,6 +90,11 @@ GitHub Actions runs these checks on pull requests targeting `main` and on pushes
 - `sb-raids.js` — Omega Normal raid guides
 - `sb-alliance.js` — Stormblood alliance raid guides
 - `sb-field-operations.js` — opt-in Anemos, Pagos, Pyros, Hydatos, and Baldesion Arsenal guides
+- `shb-dungeons.js` — Shadowbringers dungeon guides
+- `shb-trials.js` — Shadowbringers normal trial guides
+- `shb-raids.js` — Eden Normal raid guides
+- `shb-alliance.js` — NieR alliance raid guides
+- `shb-field-operations.js` — opt-in Bozja and Zadnor CE, duel, and Normal large-scale raid guides
 - `catalog-order.js` — leveling and patch-release ordering for the full catalog
 - `data.js` — starter duties and catalog assembly
 - `app.js` — filtering, search, rendering, and interactions

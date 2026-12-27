@@ -242,7 +242,87 @@ const SB_CATALOG_ORDER = [
   "kugane-ohashi"
 ];
 
-const CATALOG_ORDER = [...ARR_CATALOG_ORDER, ...HW_CATALOG_ORDER, ...SB_CATALOG_ORDER];
+const SHB_CATALOG_ORDER = [
+  "holminster-switch",
+  "dohn-mheg",
+  "the-dancing-plague",
+  "the-qitana-ravel",
+  "malikahs-well",
+  "mt-gulg",
+  "the-crown-of-the-immaculate",
+  "amaurot",
+  "the-dying-gasp",
+  "the-twinning",
+  "akadaemia-anyder",
+
+  "edens-gate-resurrection",
+  "edens-gate-descent",
+  "edens-gate-inundation",
+  "edens-gate-sepulture",
+
+  "the-grand-cosmos",
+  "the-copied-factory",
+
+  "anamnesis-anyder",
+  "cinder-drift",
+  "edens-verse-fulmination",
+  "edens-verse-furor",
+  "edens-verse-iconoclasm",
+  "edens-verse-refulgence",
+
+  "the-heroes-gauntlet",
+  "the-seat-of-sacrifice",
+  "the-puppets-bunker",
+
+  "bozja-the-baying-of-the-hounds",
+  "bozja-the-shadow-of-deaths-hand",
+  "bozja-kill-it-with-fire",
+  "bozja-vigil-for-the-lost",
+  "bozja-aces-high",
+  "bozja-the-fires-of-war",
+  "bozja-patriot-games",
+  "bozja-the-final-furlong",
+  "bozja-the-hunt-for-red-choctober",
+  "bozja-beast-of-man",
+  "bozja-trampled-under-hoof",
+  "bozja-where-strode-the-behemoth",
+  "bozja-metal-fox-chaos",
+  "bozja-and-the-flames-went-higher",
+  "bozja-rise-of-the-robots",
+  "bozja-castrum-lacus-litore",
+
+  "matoyas-relict",
+  "castrum-marinum",
+  "edens-promise-umbra",
+  "edens-promise-litany",
+  "edens-promise-anamorphosis",
+  "edens-promise-eternity",
+
+  "bozja-delubrum-reginae",
+
+  "paglthan",
+  "the-cloud-deck",
+  "the-tower-at-paradigms-breach",
+
+  "zadnor-with-diremite-and-main",
+  "zadnor-from-beyond-the-grave",
+  "zadnor-on-serpents-wings",
+  "zadnor-a-familiar-face",
+  "zadnor-the-broken-blade",
+  "zadnor-there-would-be-blood",
+  "zadnor-time-to-burn",
+  "zadnor-here-comes-the-cavalry",
+  "zadnor-never-cry-wolf",
+  "zadnor-head-of-the-snake",
+  "zadnor-lean-mean-magitek-machines",
+  "zadnor-looks-to-die-for",
+  "zadnor-worn-to-a-shadow",
+  "zadnor-feeling-the-burn",
+  "zadnor-taking-the-lyons-share",
+  "zadnor-the-dalriada"
+];
+
+const CATALOG_ORDER = [...ARR_CATALOG_ORDER, ...HW_CATALOG_ORDER, ...SB_CATALOG_ORDER, ...SHB_CATALOG_ORDER];
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = CATALOG_ORDER;

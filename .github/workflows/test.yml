@@ -35,6 +35,11 @@ jobs:
           node --check sb-raids.js
           node --check sb-alliance.js
           node --check sb-field-operations.js
+          node --check shb-dungeons.js
+          node --check shb-trials.js
+          node --check shb-raids.js
+          node --check shb-alliance.js
+          node --check shb-field-operations.js
           node --check catalog-order.js
           node --check data.js
           node --check app.js
