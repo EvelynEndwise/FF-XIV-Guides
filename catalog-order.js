@@ -67,6 +67,57 @@ const ARR_CATALOG_ORDER = [
   "battle-in-the-big-keep"
 ];
 
+const HW_CATALOG_ORDER = [
+  "dusk-vigil",
+  "thok-ast-thok-hard",
+  "sohm-al",
+  "aery",
+  "vault",
+  "limitless-blue-hard",
+  "great-gubal-library",
+
+  "aetherochemical-research-facility",
+  "neverreap",
+  "fractal-continuum",
+  "singularity-reactor",
+  "alexander-fist-of-the-father",
+  "alexander-cuff-of-the-father",
+  "alexander-arm-of-the-father",
+  "alexander-burden-of-the-father",
+
+  "saint-mociannes-arboretum",
+  "pharos-sirius-hard",
+  "void-ark",
+
+  "antitower",
+  "lost-city-amdapor-hard",
+  "containment-bay-s1t7",
+  "alexander-fist-of-the-son",
+  "alexander-cuff-of-the-son",
+  "alexander-arm-of-the-son",
+  "alexander-burden-of-the-son",
+
+  "sohr-khai",
+  "hullbreaker-isle-hard",
+  "final-steps-of-faith",
+  "weeping-city-of-mhach",
+
+  "xelphatol",
+  "great-gubal-library-hard",
+  "containment-bay-p1t6",
+  "alexander-eyes-of-the-creator",
+  "alexander-breath-of-the-creator",
+  "alexander-heart-of-the-creator",
+  "alexander-soul-of-the-creator",
+
+  "baelsars-wall",
+  "sohm-al-hard",
+  "containment-bay-z1t9",
+  "dun-scaith"
+];
+
+const CATALOG_ORDER = [...ARR_CATALOG_ORDER, ...HW_CATALOG_ORDER];
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = ARR_CATALOG_ORDER;
+  module.exports = CATALOG_ORDER;
 }

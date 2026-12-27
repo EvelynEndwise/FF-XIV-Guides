@@ -3,13 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A quick-reference prototype for Final Fantasy XIV duty mechanics in A Realm Reborn.">
-    <title>ARR Duty Reference</title>
+    <meta name="description" content="A quick-reference prototype for Final Fantasy XIV duty mechanics in A Realm Reborn and Heavensward.">
+    <title>FFXIV Duty Reference</title>
     <link rel="stylesheet" href="styles.css">
     <script src="arr-dungeons.js" defer></script>
     <script src="arr-trials.js" defer></script>
     <script src="arr-raids.js" defer></script>
     <script src="arr-alliance.js" defer></script>
+    <script src="hw-dungeons.js" defer></script>
+    <script src="hw-trials.js" defer></script>
+    <script src="hw-raids.js" defer></script>
+    <script src="hw-alliance.js" defer></script>
     <script src="catalog-order.js" defer></script>
     <script src="data.js" defer></script>
     <script src="app.js" defer></script>
@@ -17,11 +21,11 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to duty guide</a>
     <header class="site-header">
-      <span class="prototype-badge">Prototype · ARR</span>
+      <span class="prototype-badge">Prototype · ARR + HW</span>
     </header>
 
     <main id="main-content">
-      <h1 class="visually-hidden">ARR duty quick reference</h1>
+      <h1 class="visually-hidden">FFXIV duty quick reference</h1>
       <section class="filter-panel" aria-labelledby="filters-title">
         <div class="section-heading">
           <div>
@@ -34,7 +38,7 @@
             <label for="expansion">Expansion</label>
             <select id="expansion" name="expansion">
               <option value="ARR">A Realm Reborn (ARR)</option>
-              <option value="HW">Heavensward (HW) — no entries yet</option>
+              <option value="HW">Heavensward (HW)</option>
               <option value="SB">Stormblood (SB) — no entries yet</option>
               <option value="SHB">Shadowbringers (ShB) — no entries yet</option>
               <option value="EW">Endwalker (EW) — no entries yet</option>

@@ -159,7 +159,7 @@ function renderDetail(duty, state) {
     return `
       <div class="detail-empty">
         <h3>No duty selected</h3>
-        <p>Adjust the filters or reset them to see the ARR quick-reference guides.</p>
+        <p>Adjust the filters or reset them to see the duty quick-reference guides.</p>
       </div>
     `;
   }
