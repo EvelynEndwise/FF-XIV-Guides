@@ -13,7 +13,7 @@ The current prototype is a dependency-free static web app with:
 - Responsive desktop and mobile layouts
 - Empty states for expansions that do not have entries yet
 
-The starter dataset contains ten ARR duties: three dungeons, three eight-player Hard trials, three challenge raids, and one alliance raid. Four-player trials and Eureka, PotD, and Chaotic content are excluded.
+The catalog contains 58 ARR duties: 31 dungeons across leveling and level 50, 13 non-Extreme eight-player trials, 13 Coils Challenge raids, and one alliance raid. It covers sub-50 and level-50 roulette PvE while retaining the Coils Challenge guides. Extreme and Savage variants, Extreme-comparable high-end trials, four-player trials, Guildhests, removed duties, and Eureka, PotD, and Chaotic content are excluded.
 
 ## Run locally
 
@@ -28,6 +28,9 @@ Then visit `http://127.0.0.1:8000`.
 ## Checks
 
 ```sh
+node --check arr-dungeons.js
+node --check arr-trials.js
+node --check arr-raids.js
 node --check data.js
 node --check app.js
 node --check tests/app.test.js
@@ -40,7 +43,10 @@ GitHub Actions runs these checks on pull requests targeting `main` and on pushes
 
 - `index.html` — accessible page structure and filter controls
 - `styles.css` — responsive visual design
-- `data.js` — duty metadata and role-specific mechanics
+- `arr-dungeons.js` — additional ARR dungeon guides
+- `arr-trials.js` — additional ARR trial guides
+- `arr-raids.js` — additional Coils Challenge guides
+- `data.js` — starter duties and catalog assembly
 - `app.js` — filtering, search, rendering, and interactions
 - `tests/app.test.js` — data, behavior, and interface smoke tests
 - `.github/workflows/test.yml` — automated CI checks

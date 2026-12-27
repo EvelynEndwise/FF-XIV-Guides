@@ -17,13 +17,45 @@ const {
 
 const projectRoot = path.join(__dirname, "..");
 
-test("the starter set contains ten ARR duties across all requested categories", () => {
-  assert.equal(duties.length, 10);
+test("the catalog contains 58 ARR duties across all requested categories", () => {
+  assert.equal(duties.length, 58);
   assert.ok(duties.every((duty) => duty.expansion === "ARR"));
-  assert.equal(duties.filter((duty) => duty.type === "dungeon").length, 3);
-  assert.equal(duties.filter((duty) => duty.type === "trial").length, 3);
-  assert.equal(duties.filter((duty) => duty.type === "raid").length, 3);
+  assert.equal(duties.filter((duty) => duty.type === "dungeon").length, 31);
+  assert.equal(duties.filter((duty) => duty.type === "trial").length, 13);
+  assert.equal(duties.filter((duty) => duty.type === "raid").length, 13);
   assert.equal(duties.filter((duty) => duty.type === "alliance").length, 1);
+  assert.equal(duties.filter((duty) => duty.level < 50).length, 12);
+  assert.equal(duties.filter((duty) => duty.level === 50).length, 46);
+});
+
+test("catalog IDs exactly match the approved ARR scope", () => {
+  const expected = {
+    dungeon: [
+      "sastasha-hard", "stone-vigil-hard", "castrum-meridianum", "sastasha", "tam-tara-deepcroft",
+      "copperbell-mines", "halatali", "thousand-maws-toto-rak", "haukke-manor", "brayfloxs-longstop",
+      "sunken-temple-qarn", "cutters-cry", "stone-vigil", "dzemael-darkhold", "aurum-vale", "praetorium",
+      "wanderers-palace", "amdapor-keep", "pharos-sirius", "copperbell-mines-hard", "haukke-manor-hard",
+      "lost-city-amdapor", "halatali-hard", "brayfloxs-longstop-hard", "hullbreaker-isle",
+      "tam-tara-deepcroft-hard", "snowcloak", "sunken-temple-qarn-hard", "keeper-of-the-lake",
+      "wanderers-palace-hard", "amdapor-keep-hard"
+    ],
+    trial: [
+      "bowl-of-embers-hard", "navel-hard", "howling-eye-hard", "thornmarch-hard", "relic-reborn-chimera",
+      "relic-reborn-hydra", "whorleater-hard", "battle-on-the-big-bridge", "striking-tree-hard",
+      "akh-afah-amphitheatre-hard", "dragons-neck", "chrysalis", "battle-in-the-big-keep"
+    ],
+    raid: [
+      "binding-coil-turn-1", "binding-coil-turn-5", "final-coil-turn-4", "binding-coil-turn-2",
+      "binding-coil-turn-3", "binding-coil-turn-4", "second-coil-turn-1", "second-coil-turn-2",
+      "second-coil-turn-3", "second-coil-turn-4", "final-coil-turn-1", "final-coil-turn-2", "final-coil-turn-3"
+    ],
+    alliance: ["labyrinth-of-the-ancients"]
+  };
+
+  for (const [type, ids] of Object.entries(expected)) {
+    const actual = duties.filter((duty) => duty.type === type).map((duty) => duty.id).sort();
+    assert.deepEqual(actual, ids.sort(), `Unexpected ${type} catalog`);
+  }
 });
 
 test("every duty has unique metadata, sources, and complete role guidance", () => {
@@ -33,10 +65,10 @@ test("every duty has unique metadata, sources, and complete role guidance", () =
     assert.ok(!ids.has(duty.id), `Duplicate duty id: ${duty.id}`);
     ids.add(duty.id);
     assert.ok(duty.name);
-    assert.equal(duty.level, 50);
+    assert.ok(duty.level >= 15 && duty.level <= 50);
     assert.ok(duty.mode);
     assert.ok(duty.roulette);
-    assert.ok(duty.bosses.length > 0);
+    assert.ok(duty.bosses.length > 0 || duty.format, `${duty.id} needs a boss or format`);
     assert.ok(duty.summary);
     assert.ok(duty.general.length > 0);
     assert.ok(duty.tags.length > 0);
@@ -53,11 +85,11 @@ test("every duty has unique metadata, sources, and complete role guidance", () =
 test("trial entries are eight-player duties and excluded content is absent", () => {
   assert.ok(duties.filter((duty) => duty.type === "trial").every((duty) => duty.partySize === 8));
   const names = duties.map((duty) => duty.name.toLowerCase()).join(" ");
-  assert.doesNotMatch(names, /eureka|potd|chaotic|extreme|unreal/);
+  assert.doesNotMatch(names, /eureka|potd|chaotic|extreme|unreal|savage|minstrel|urth|guildhest/);
   assert.ok(duties.filter((duty) => duty.type === "raid").every((duty) => duty.challenge));
 });
 
-test("default filters return the complete ARR starter set", () => {
+test("default filters return the complete ARR catalog", () => {
   assert.deepEqual(createDefaultState(), { expansion: "ARR", type: "all", role: "all", query: "" });
   assert.equal(filterDuties(duties, createDefaultState()).length, duties.length);
 });
@@ -69,7 +101,7 @@ test("expansion filters support future empty states", () => {
 });
 
 test("duty type filters return the correct categories", () => {
-  for (const [type, count] of Object.entries({ dungeon: 3, trial: 3, raid: 3, alliance: 1 })) {
+  for (const [type, count] of Object.entries({ dungeon: 31, trial: 13, raid: 13, alliance: 1 })) {
     const result = filterDuties(duties, { type });
     assert.equal(result.length, count);
     assert.ok(result.every((duty) => duty.type === type));
@@ -116,6 +148,9 @@ test("the page includes all interactive controls and local assets", () => {
   for (const id of ["filters", "expansion", "duty-type", "role", "search", "reset-filters", "results", "result-count", "detail-content"]) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
+  assert.match(html, /src="arr-dungeons\.js"/);
+  assert.match(html, /src="arr-trials\.js"/);
+  assert.match(html, /src="arr-raids\.js"/);
   assert.match(html, /src="data\.js"/);
   assert.match(html, /src="app\.js"/);
   assert.match(html, /href="styles\.css"/);
@@ -146,4 +181,15 @@ test("card and detail templates render selection, roles, and challenge alerts", 
   assert.match(allRoles, /Healer guidance/);
   assert.match(allRoles, /DPS guidance/);
   assert.match(renderDetail(null, tankState), /No duty selected/);
+});
+
+test("the no-boss jumping maze uses a format label instead of a boss label", () => {
+  const maze = duties.find((duty) => duty.id === "binding-coil-turn-3");
+  const card = renderCard(maze, createDefaultState(), maze.id);
+  const detail = renderDetail(maze, createDefaultState());
+  assert.match(card, /Format:/);
+  assert.match(card, /Jumping pad maze · no boss/);
+  assert.match(detail, /<dt>Format<\/dt>/);
+  assert.match(detail, /Jumping pad maze · no boss/);
+  assert.equal(filterDuties(duties, { query: "jumping pad maze" }).some((duty) => duty.id === maze.id), true);
 });

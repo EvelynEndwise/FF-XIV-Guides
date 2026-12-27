@@ -50,6 +50,7 @@ function getSearchText(duty) {
     duty.mode,
     duty.roulette,
     duty.bosses.join(" "),
+    duty.format || "",
     duty.summary,
     duty.general.join(" "),
     Object.values(duty.roles).flat().join(" "),
@@ -88,6 +89,17 @@ function getPartyLabel(duty) {
   return `${duty.partySize} players`;
 }
 
+function getEncounterLabel(duty) {
+  if (duty.bosses.length === 0) {
+    return "Format";
+  }
+  return duty.bosses.length > 1 ? "Bosses" : "Boss";
+}
+
+function getEncounterName(duty) {
+  return duty.bosses.length > 0 ? duty.bosses.join(", ") : duty.format || "No boss";
+}
+
 function escapeHtml(value) {
   const entities = {
     "&": "&amp;",
@@ -120,7 +132,7 @@ function renderCard(duty, state, selectedId) {
         <span>${escapeHtml(getPartyLabel(duty))}</span>
         <span>${escapeHtml(duty.roulette)}</span>
       </span>
-      <span class="card-bosses"><span>${duty.bosses.length > 1 ? "Bosses" : "Boss"}:</span><strong>${escapeHtml(duty.bosses.join(", "))}</strong></span>
+      <span class="card-bosses"><span>${getEncounterLabel(duty)}:</span><strong>${escapeHtml(getEncounterName(duty))}</strong></span>
       <span class="card-preview"><span class="preview-label">${escapeHtml(previewLabel)}</span>${escapeHtml(getPreview(duty, state.role))}</span>
       <span class="tag-list">${tags}</span>
       <span class="card-action"><span>${selected ? "Selected" : "View guide"}</span><span aria-hidden="true">→</span></span>
@@ -168,7 +180,7 @@ function renderDetail(duty, state) {
         <dl class="detail-meta">
           <div><dt>Party</dt><dd>${escapeHtml(getPartyLabel(duty))}</dd></div>
           <div><dt>Roulette</dt><dd>${escapeHtml(duty.roulette)}</dd></div>
-          <div><dt>${duty.bosses.length > 1 ? "Bosses" : "Boss"}</dt><dd>${escapeHtml(duty.bosses.join(", "))}</dd></div>
+          <div><dt>${getEncounterLabel(duty)}</dt><dd>${escapeHtml(getEncounterName(duty))}</dd></div>
           <div><dt>Expansion</dt><dd>${escapeHtml(EXPANSIONS[duty.expansion])}</dd></div>
         </dl>
       </header>

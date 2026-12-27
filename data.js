@@ -1,3 +1,7 @@
+const additionalDungeons = typeof ARR_DUNGEONS !== "undefined" ? ARR_DUNGEONS : require("./arr-dungeons.js");
+const additionalTrials = typeof ARR_TRIALS !== "undefined" ? ARR_TRIALS : require("./arr-trials.js");
+const additionalRaids = typeof ARR_RAIDS !== "undefined" ? ARR_RAIDS : require("./arr-raids.js");
+
 const DUTIES = [
   {
     id: "sastasha-hard",
@@ -329,7 +333,10 @@ const DUTIES = [
     tankFlags: ["Tank swap", "Add tanking"],
     tags: ["Alliance coordination", "Tank swap", "Positioning"],
     source: "https://ffxiv.consolegameswiki.com/wiki/The_Labyrinth_of_the_Ancients"
-  }
+  },
+  ...additionalDungeons,
+  ...additionalTrials,
+  ...additionalRaids
 ];
 
 if (typeof module !== "undefined" && module.exports) {
