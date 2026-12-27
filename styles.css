@@ -363,7 +363,6 @@ footer {
 .card-topline,
 .card-meta,
 .card-bosses,
-.card-action,
 .detail-badges,
 .detail-meta,
 .role-heading,
@@ -419,16 +418,37 @@ footer {
 }
 
 .card-bosses {
+  align-items: flex-start;
   margin-bottom: 12px;
 }
 
 .card-bosses > span {
   color: var(--faint);
+  line-height: 1.35;
 }
 
 .card-bosses strong {
   color: #e5e1d8;
   font-weight: 600;
+}
+
+.boss-list {
+  display: grid;
+  gap: 2px;
+}
+
+.boss-list-item {
+  display: block;
+  line-height: 1.35;
+}
+
+.boss-list-item::before {
+  content: "• ";
+  color: var(--faint);
+}
+
+.detail-meta .boss-list {
+  margin-top: 4px;
 }
 
 .card-preview {
@@ -470,16 +490,6 @@ footer {
   border-color: #8d7644;
   background: #383122;
   color: var(--accent-strong);
-}
-
-.card-action {
-  justify-content: space-between;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid #514b40;
-  color: var(--accent-strong);
-  font-size: 0.74rem;
-  font-weight: 650;
 }
 
 .detail-panel {

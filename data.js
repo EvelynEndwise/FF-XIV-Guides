@@ -28,7 +28,8 @@ const DUTIES = [
     summary: "Cleanse Slime before Tail Screw, burst Captain Madison after his charge, and prioritize the Kraken's Arms.",
     general: [
       "Karlabos: avoid overlapping Aqua Balls and remove Slime before Tail Screw.",
-      "Captain Madison: burst him after his charge. Kraken: prioritize Arms over Tentacles."
+      "Captain Madison: burst him after his charge.",
+      "Kraken: prioritize Arms over Tentacles."
     ],
     roles: {
       tank: [
@@ -58,7 +59,8 @@ const DUTIES = [
     bosses: ["Gorynich", "Cuca Fera", "Giruveganaus"],
     summary: "Manage Gorynich's adds, operate the cannons safely during Cuca Fera, and watch Giruveganaus' attack tells.",
     general: [
-      "Gorynich: kill adds away from the boss. Cuca Fera: stop firing during Diamondback, rotate cannon stuns for Hard Stomp, and protect the NPCs.",
+      "Gorynich: kill adds away from the boss.",
+      "Cuca Fera: stop firing during Diamondback, rotate cannon stuns for Hard Stomp, and protect the NPCs.",
       "Giruveganaus: use the flank safe zone and watch his attack tells."
     ],
     roles: {
@@ -326,7 +328,8 @@ const DUTIES = [
     summary: "Coordinate three parties through separate bosses, then regroup on assigned platforms for Ancient Flare.",
     general: [
       "The three parties take separate paths. Thanatos: buffed players attack the boss while others kill adds; protect the Magic Pots.",
-      "King Behemoth: drop comets outside its targeting ring and hide behind them for Ecliptic Meteor. Phlegethon: preassign A, B, and C platforms and return to them for Ancient Flare."
+      "King Behemoth: drop comets outside its targeting ring and hide behind them for Ecliptic Meteor.",
+      "Phlegethon: preassign A, B, and C platforms and return to them for Ancient Flare."
     ],
     roles: {
       tank: [

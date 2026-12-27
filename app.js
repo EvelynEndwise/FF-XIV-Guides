@@ -129,6 +129,16 @@ function getEncounterName(duty) {
   return duty.bosses.length > 0 ? duty.bosses.join(", ") : duty.format || "No boss";
 }
 
+function renderEncounterName(duty) {
+  if (duty.bosses.length < 2) {
+    return escapeHtml(getEncounterName(duty));
+  }
+  const bosses = duty.bosses
+    .map((boss) => `<span class="boss-list-item">${escapeHtml(boss)}</span>`)
+    .join("");
+  return `<span class="boss-list">${bosses}</span>`;
+}
+
 function escapeHtml(value) {
   const entities = {
     "&": "&amp;",
@@ -161,10 +171,9 @@ function renderCard(duty, state, selectedId) {
         <span>${escapeHtml(getPartyLabel(duty))}</span>
         <span>${escapeHtml(duty.roulette)}</span>
       </span>
-      <span class="card-bosses"><span>${getEncounterLabel(duty)}:</span><strong>${escapeHtml(getEncounterName(duty))}</strong></span>
+      <span class="card-bosses"><span>${getEncounterLabel(duty)}:</span><strong>${renderEncounterName(duty)}</strong></span>
       <span class="card-preview"><span class="preview-label">${escapeHtml(previewLabel)}</span>${escapeHtml(getPreview(duty, state.role))}</span>
       <span class="tag-list">${tags}</span>
-      <span class="card-action"><span>${selected ? "Selected" : "View guide"}</span><span aria-hidden="true">→</span></span>
     </button>
   `;
 }
@@ -243,7 +252,7 @@ function renderDetail(duty, state) {
         <dl class="detail-meta">
           <div><dt>Party</dt><dd>${escapeHtml(getPartyLabel(duty))}</dd></div>
           <div><dt>${isField ? "Activity" : "Roulette"}</dt><dd>${escapeHtml(duty.roulette)}</dd></div>
-          <div><dt>${getEncounterLabel(duty)}</dt><dd>${escapeHtml(getEncounterName(duty))}</dd></div>
+          <div><dt>${getEncounterLabel(duty)}</dt><dd>${renderEncounterName(duty)}</dd></div>
           <div><dt>Expansion</dt><dd>${escapeHtml(EXPANSIONS[duty.expansion])}</dd></div>
           ${isField ? `<div><dt>Region</dt><dd>${escapeHtml(duty.region)}</dd></div>
           <div><dt>Region sync</dt><dd>${escapeHtml(duty.regionSync)}</dd></div>` : ""}

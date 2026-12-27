@@ -17,7 +17,8 @@ const SB_DUNGEONS = [
     "summary": "Stay close to Lugat, break the Governor’s tethers, and read Lorelei’s forced-movement calls around her tears.",
     "general": [
       "Lugat: stack for Hydroball and return to the center after Overflow and Sea Swallows All so the following directional AoE can be dodged.",
-      "The Governor: avoid shadow pools, break Enter Night’s tether by running away, and clear Shadowsplit adds. Lorelei: position for Morbid Advance or Retreat before crossing Virgin Tears."
+      "The Governor: avoid shadow pools, break Enter Night’s tether by running away, and clear Shadowsplit adds.",
+      "Lorelei: position for Morbid Advance or Retreat before crossing Virgin Tears."
     ],
     "roles": {
       "tank": [

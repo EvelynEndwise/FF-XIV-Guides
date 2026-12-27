@@ -660,6 +660,43 @@ test("card and detail templates render selection, roles, and expansion-appropria
   assert.match(renderDetail(null, tankState), /No duty selected/);
 });
 
+test("duty cards omit the footer and render every multi-boss name on a separate line", () => {
+  for (const duty of duties) {
+    const card = renderCard(duty, createDefaultState(), duty.id);
+    assert.doesNotMatch(card, /card-action|View guide|→/, duty.id);
+    const bossLines = (card.match(/class="boss-list-item"/g) || []).length;
+    assert.equal(bossLines, duty.bosses.length > 1 ? duty.bosses.length : 0, duty.id);
+  }
+
+  const sirensong = duties.find((duty) => duty.id === "the-sirensong-sea");
+  const detail = renderDetail(sirensong, createDefaultState());
+  assert.match(detail, /<span class="boss-list"><span class="boss-list-item">Lugat<\/span><span class="boss-list-item">The Governor<\/span><span class="boss-list-item">Lorelei<\/span><\/span>/);
+  assert.doesNotMatch(detail, /Lugat, The Governor, Lorelei/);
+
+  const singleBoss = duties.find((duty) => duty.id === "navel-hard");
+  assert.doesNotMatch(renderCard(singleBoss, createDefaultState(), singleBoss.id), /boss-list/);
+  const css = fs.readFileSync(path.join(projectRoot, "styles.css"), "utf8");
+  assert.match(css, /\.boss-list-item::before/);
+  assert.doesNotMatch(css, /\.card-action/);
+});
+
+test("general guidance keeps labeled bosses in separate mechanics bullets", () => {
+  const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  for (const duty of duties) {
+    for (const text of duty.general) {
+      const labels = duty.bosses.filter((boss) => (
+        boss.length > 2 && new RegExp(`(?:^|\\s)${escapeRegExp(boss)}:`, "i").test(text)
+      ));
+      assert.ok(labels.length <= 1, `${duty.id} combines ${labels.join(" and ")} in one bullet`);
+    }
+  }
+
+  const sirensong = duties.find((duty) => duty.id === "the-sirensong-sea");
+  assert.equal(sirensong.general.length, 3);
+  assert.ok(sirensong.general.some((text) => text.startsWith("The Governor:") && !text.includes("Lorelei:")));
+  assert.ok(sirensong.general.some((text) => text.startsWith("Lorelei:")));
+});
+
 test("field cards and details render spawn, attunement, flexible party, and escaped metadata", () => {
   const pazuzu = duties.find((duty) => duty.id === "anemos-pazuzu");
   const state = { ...createDefaultState(), expansion: "SB", type: "field", region: "Anemos", role: "tank" };

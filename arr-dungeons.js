@@ -83,7 +83,8 @@ const ARR_DUNGEONS = [
     bosses: ["Firemane", "Thunderclap Guivre", "Tangata"],
     summary: "Use the slopes during Thunderclap's electrified water and kill Tangata's fire wisps to disable his shield.",
     general: [
-      "Firemane: move into the first cone set to avoid the second. Thunderclap Guivre: retreat to the dirt slopes when the water electrifies.",
+      "Firemane: move into the first cone set to avoid the second.",
+      "Thunderclap Guivre: retreat to the dirt slopes when the water electrifies.",
       "Tangata: kill fire wisps to remove Burning Ward; for Plain Pound, stand outside the first circle then move in."
     ],
     roles: {
@@ -179,7 +180,8 @@ const ARR_DUNGEONS = [
     bosses: ["Teratotaur", "Temple Guardian", "Adjudicator"],
     summary: "Kill Final Sting bees, cleanse Doom on glowing plates, destroy the Guardian's Soulstone, and burst Mythril Verges.",
     general: [
-      "Teratotaur: kill Dung Wespes quickly and step on the orange plate to remove Doom. Temple Guardian: destroy its Golem Soulstone.",
+      "Teratotaur: kill Dung Wespes quickly and step on the orange plate to remove Doom.",
+      "Temple Guardian: destroy its Golem Soulstone.",
       "Adjudicator: kill Mythril Verges before they gain too much Haste and free chained players before Verge Pulse hits."
     ],
     roles: {
@@ -203,7 +205,8 @@ const ARR_DUNGEONS = [
     bosses: ["Myrmidon Princess", "Giant Tunnel Worm", "Chimera"],
     summary: "Spread when the worm submerges and read the Chimera's eyes: violet means move in, blue means move out.",
     general: [
-      "Myrmidon Princess: kill her adds, especially the tethered Marshal. Giant Tunnel Worm: spread when submerged and cleanse Sludge.",
+      "Myrmidon Princess: kill her adds, especially the tethered Marshal.",
+      "Giant Tunnel Worm: spread when submerged and cleanse Sludge.",
       "Chimera: face it away; violet eyes mean move into melee for Dragon's Voice, while blue eyes mean move out for Ram's Voice."
     ],
     roles: {
@@ -227,7 +230,8 @@ const ARR_DUNGEONS = [
     bosses: ["Chudo-Yudo", "Koshchei", "Isgebind"],
     summary: "Stay behind the dragons, read Koshchei's typhoon lanes, and avoid Isgebind's glowing ice strips.",
     general: [
-      "Chudo-Yudo: non-tanks stay behind him. Koshchei: move into the empty typhoon lane, then behind the first pair for the second.",
+      "Chudo-Yudo: non-tanks stay behind him.",
+      "Koshchei: move into the empty typhoon lane, then behind the first pair for the second.",
       "Isgebind: avoid blue Cauterize strips, spread for Sheets of Ice, and move out of the center for Touchdown."
     ],
     roles: {
@@ -251,7 +255,8 @@ const ARR_DUNGEONS = [
     bosses: ["All-seeing Eye", "Taulurd", "Batraal"],
     summary: "Read Void Matter's safe zones and kill Batraal's crystals while aiming Desolation away from the party.",
     general: [
-      "All-seeing Eye: dodge to the center after the wall AoEs, then out before the final center blast. Taulurd: spread from Deepvoid Slave Firewater.",
+      "All-seeing Eye: dodge to the center after the wall AoEs, then out before the final center blast.",
+      "Taulurd: spread from Deepvoid Slave Firewater.",
       "Batraal: kill linked crystals to remove invulnerability; targeted players must not aim Desolation at the party."
     ],
     roles: {
@@ -419,7 +424,8 @@ const ARR_DUNGEONS = [
     bosses: ["Manor Jester", "Ash", "Halicarnassus"],
     summary: "Race Halicarnassus' add waves before absorption to limit Blood Rain, and avoid burning her too quickly before Amandine spawns.",
     general: [
-      "Manor Jester: cleanse Slow and avoid ice patches. Ash: avoid spirit cutters and swords, kill adds, and cleanse Paralysis.",
+      "Manor Jester: cleanse Slow and avoid ice patches.",
+      "Ash: avoid spirit cutters and swords, kill adds, and cleanse Paralysis.",
       "Halicarnassus: bring each add wave to zero before absorption; manage boss HP so Lady Amandine spawns and can be defeated safely."
     ],
     roles: {
@@ -467,7 +473,8 @@ const ARR_DUNGEONS = [
     bosses: ["Pyracmon", "Catoblepas", "Silent Moss and allies", "Mumuepo and Narasimha"],
     summary: "Use Manawall against Pyracmon, activate every orb for Demonic Eye, and free chained players with Thal's Scepter.",
     general: [
-      "Pyracmon: activate the Mammet lever for Manawall before 1000 Tonze Swing. Catoblepas: each player activates an orb for Demonic Eye.",
+      "Pyracmon: activate the Mammet lever for Manawall before 1000 Tonze Swing.",
+      "Catoblepas: each player activates an orb for Demonic Eye.",
       "Final fights: kill the enemy healer and Mumuepo first; use Thal's Scepter to free chained players before Thal's Fury finishes."
     ],
     roles: {
@@ -515,7 +522,8 @@ const ARR_DUNGEONS = [
     bosses: ["Sasquatch", "Sjoorm", "Kraken"],
     summary: "Protect Sasquatch's bananas, enter Sjoorm's bubbles only for Whirlpool, and move Kraken's tornado markers between platforms.",
     general: [
-      "Sasquatch: use a banana to stop Chest Thump and kill monkeys before they eat it. Sjoorm: enter bubbles only when Whirlpool is cast.",
+      "Sasquatch: use a banana to stop Chest Thump and kill monkeys before they eat it.",
+      "Sjoorm: enter bubbles only when Whirlpool is cast.",
       "Kraken: kill arms and tentacles; World's End targets move to another platform's far edge, drop the tornado, then return."
     ],
     roles: {
@@ -540,7 +548,8 @@ const ARR_DUNGEONS = [
     summary: "Do not attack Liavinne's zombie horde, protect Paiyo Reiyo from orbs, and stop Avere's adds reaching the center.",
     general: [
       "Liavinne: do not attack the zombies; the marked player runs into the horde so the boss's AoE kills them.",
-      "Spare Body: intercept orbs before they reach Paiyo Reiyo. Avere Bravearm: kill crawling zombies before they reach the center and light runes."
+      "Spare Body: intercept orbs before they reach Paiyo Reiyo.",
+      "Avere Bravearm: kill crawling zombies before they reach the center and light runes."
     ],
     roles: {
       tank: ["Hold each boss's attention and keep them at the edges away from the NPC or center; mitigate linear attacks and Red Wedding."],
@@ -563,7 +572,8 @@ const ARR_DUNGEONS = [
     bosses: ["Wandil", "Yeti", "Fenrir"],
     summary: "Prevent Frozen stacks, dodge Yeti's snowballs, and hide behind the blue icicle that survives Fenrir's Lunar Cry.",
     general: [
-      "Wandil: keep moving to avoid Frozen stacks and kill Frost Bombs. Yeti: dodge enlarged snowballs and move out then in for Spin.",
+      "Wandil: keep moving to avoid Frozen stacks and kill Frost Bombs.",
+      "Yeti: dodge enlarged snowballs and move out then in for Spin.",
       "Fenrir: after the first Lunar Cry, hide behind the icicle that remains blue and move away when it explodes."
     ],
     roles: {
@@ -659,7 +669,8 @@ const ARR_DUNGEONS = [
     bosses: ["Anchag", "Boogyman", "Ferdiad"],
     summary: "Preserve Anchag's statues, reveal Boogyman with Irradiance, and kill Ferdiad's tethered adds before his AoE consumes the arena.",
     general: [
-      "Anchag: hide behind statues for red markers and keep his AoEs and rush attacks away from them. Boogyman: use Luminescence and Irradiance to reveal him.",
+      "Anchag: hide behind statues for red markers and keep his AoEs and rush attacks away from them.",
+      "Boogyman: use Luminescence and Irradiance to reveal him.",
       "Ferdiad: kill tethered adds to stop the growing AoE and destroy Suppuration adds to free trapped players."
     ],
     roles: {

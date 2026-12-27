@@ -137,7 +137,8 @@ const HW_RAIDS = [
     bosses: ["Blaster", "Brawler", "Swindler", "Vortexer"],
     summary: "Read Brawler's arms, take Swindler's opposite elevation, and freeze Vortexer's water sprite for cover.",
     general: [
-      "Blaster: avoid mines and spread marked clone impacts in a line before they charge. Brawler: a single laser is tank-soaked, while a double laser is shared with the group.",
+      "Blaster: avoid mines and spread marked clone impacts in a line before they charge.",
+      "Brawler: a single laser is tank-soaked, while a double laser is shared with the group.",
       "Swindler: stand at the elevation opposite your High or Low debuff and stack the number shown by Enumeration's orbs.",
       "Vortexer: use an ice ring to freeze the water sprite, then hide behind the resulting ice boulder for Ultra Flash. Swap tanks after the called vulnerability stacks."
     ],

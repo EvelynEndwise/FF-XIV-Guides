@@ -11,7 +11,8 @@ const HW_DUNGEONS = [
     bosses: ["Towering Oliphant", "Ser Yuhelmeric", "Opinicus"],
     summary: "Mitigate the Oliphant's physical hits, keep Ser Yuhelmeric away from his adds, and use rubble as cover against Opinicus.",
     general: [
-      "Towering Oliphant: share Rout in the marked line and avoid the frontal Wooly Inspiration. Ser Yuhelmeric: kill Frozen Knight and Chirurgeon adds before they buff him.",
+      "Towering Oliphant: share Rout in the marked line and avoid the frontal Wooly Inspiration.",
+      "Ser Yuhelmeric: kill Frozen Knight and Chirurgeon adds before they buff him.",
       "Opinicus: preserve the rubble piles. Hide behind them for Whirling Gaol and Winds of Winter, and move out of Alpine Draft and Freefall."
     ],
     roles: {
@@ -35,7 +36,8 @@ const HW_DUNGEONS = [
     bosses: ["Raskovnik", "Myath", "Tioman"],
     summary: "Stop hornets and blobs from empowering the bosses, then destroy both of Tioman's wings during her invulnerable phase.",
     general: [
-      "Raskovnik: kill Dravanian Hornets before they reach him. Myath: handle red stack and blue spread markers, and kill the green Chyme before The Last Song finishes.",
+      "Raskovnik: kill Dravanian Hornets before they reach him.",
+      "Myath: handle red stack and blue spread markers, and kill the green Chyme before The Last Song finishes.",
       "Tioman: avoid Chaos Blast and place Comet markers at the edge. At 50% HP, destroy both wings while spreading for Heavensfall."
     ],
     roles: {
@@ -60,7 +62,8 @@ const HW_DUNGEONS = [
     summary: "Transfer Rangda's Prey to pillars, read Gyascutus's fire patterns, and kill Nidhogg's dragon adds before Massacre.",
     general: [
       "Rangda: run to a tall pillar to transfer Prey and kill Leyak adds. Stay close when Electric Cachexis is cast.",
-      "Gyascutus: combine the safe spot for Proximity Pyre or Ashen Ouroboros with the rotating fume circles. Nidhogg: avoid Hot Tail, Hot Wing, and Cauterize lines.",
+      "Gyascutus: combine the safe spot for Proximity Pyre or Ashen Ouroboros with the rotating fume circles.",
+      "Nidhogg: avoid Hot Tail, Hot Wing, and Cauterize lines.",
       "Destroy the Sable Price prison quickly. During Massacre, kill every dragon add before Nidhogg's Rancor reaches 100%."
     ],
     roles: {
@@ -134,7 +137,8 @@ const HW_DUNGEONS = [
     bosses: ["Regula van Hydrus", "Harmachis", "Lahabrea & Igeyorhm", "Ascian Prime"],
     summary: "Destroy turrets, read Harmachis's forms, keep the Ascian pair balanced, and resolve Ascian Prime's star collisions in order.",
     general: [
-      "Regula van Hydrus: kill each wave of Magitek Turrets before they self-destruct. Harmachis: react to her form—look away from Petrifaction and stack for Machina markers.",
+      "Regula van Hydrus: kill each wave of Magitek Turrets before they self-destruct.",
+      "Harmachis: react to her form—look away from Petrifaction and stack for Machina markers.",
       "Lahabrea & Igeyorhm: keep both targets balanced, spread for Dark Fire II, and use Frozen Stars as donut safe spots.",
       "Ascian Prime: watch which star pair collides first during Dualstar. For Universal Manipulation, react to each debuff's required stack, spread, or chain break."
     ],
@@ -409,7 +413,8 @@ const HW_DUNGEONS = [
     bosses: ["Magitek Predator", "Armored Weapon", "The Griffin"],
     summary: "Stop all actions during Dynamic Sensory Jammer, free the restrained healer, and destroy the central sword during Lionshead.",
     general: [
-      "Magitek Predator: spread for Magitek Missile and prioritize adds. Armored Weapon: stop moving and acting during Dynamic Sensory Jammer.",
+      "Magitek Predator: spread for Magitek Missile and prioritize adds.",
+      "Armored Weapon: stop moving and acting during Dynamic Sensory Jammer.",
       "During Distress Beacon, burn the low-HP adds quickly. For The Griffin, look away from Flash Powder and avoid Sanguine Blade's cleave.",
       "When Lionshead ends, destroy the massive central sword and stand in its vacated space. Kill Restraint Collars to release the healer."
     ],
