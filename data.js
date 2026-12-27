@@ -16,6 +16,10 @@ const shbTrials = typeof SHB_TRIALS !== "undefined" ? SHB_TRIALS : require("./sh
 const shbRaids = typeof SHB_RAIDS !== "undefined" ? SHB_RAIDS : require("./shb-raids.js");
 const shbAlliance = typeof SHB_ALLIANCE !== "undefined" ? SHB_ALLIANCE : require("./shb-alliance.js");
 const shbFieldOperations = typeof SHB_FIELD_OPERATIONS !== "undefined" ? SHB_FIELD_OPERATIONS : require("./shb-field-operations.js");
+const ewDungeons = typeof EW_DUNGEONS !== "undefined" ? EW_DUNGEONS : require("./ew-dungeons.js");
+const ewTrials = typeof EW_TRIALS !== "undefined" ? EW_TRIALS : require("./ew-trials.js");
+const ewRaids = typeof EW_RAIDS !== "undefined" ? EW_RAIDS : require("./ew-raids.js");
+const ewAlliance = typeof EW_ALLIANCE !== "undefined" ? EW_ALLIANCE : require("./ew-alliance.js");
 const catalogOrder = typeof CATALOG_ORDER !== "undefined" ? CATALOG_ORDER : require("./catalog-order.js");
 const catalogRank = new Map(catalogOrder.map((id, index) => [id, index]));
 
@@ -371,7 +375,11 @@ const DUTIES = [
   ...shbTrials,
   ...shbRaids,
   ...shbAlliance,
-  ...shbFieldOperations
+  ...shbFieldOperations,
+  ...ewDungeons,
+  ...ewTrials,
+  ...ewRaids,
+  ...ewAlliance
 ].sort((first, second) => {
   const firstRank = catalogRank.get(first.id);
   const secondRank = catalogRank.get(second.id);

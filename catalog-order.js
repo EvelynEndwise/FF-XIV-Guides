@@ -322,7 +322,53 @@ const SHB_CATALOG_ORDER = [
   "zadnor-the-dalriada"
 ];
 
-const CATALOG_ORDER = [...ARR_CATALOG_ORDER, ...HW_CATALOG_ORDER, ...SB_CATALOG_ORDER, ...SHB_CATALOG_ORDER];
+const EW_CATALOG_ORDER = [
+  "tower-of-zot",
+  "tower-of-babil",
+  "the-dark-inside",
+  "vanaspati",
+  "ktisis-hyperboreia",
+  "the-aitiascope",
+  "the-mothercrystal",
+  "the-dead-ends",
+  "smileton",
+  "the-final-day",
+  "the-stigma-dreamscape",
+
+  "asphodelos-the-first-circle",
+  "asphodelos-the-second-circle",
+  "asphodelos-the-third-circle",
+  "asphodelos-the-fourth-circle",
+
+  "alzadaals-legacy",
+  "aglaia",
+
+  "the-fell-court-of-troia",
+  "storms-crown",
+  "abyssos-the-fifth-circle",
+  "abyssos-the-sixth-circle",
+  "abyssos-the-seventh-circle",
+  "abyssos-the-eighth-circle",
+
+  "lapis-manalis",
+  "mount-ordeals",
+  "euphrosyne",
+
+  "the-aetherfont",
+  "the-voidcast-dais",
+  "anabaseios-the-ninth-circle",
+  "anabaseios-the-tenth-circle",
+  "anabaseios-the-eleventh-circle",
+  "anabaseios-the-twelfth-circle",
+
+  "the-lunar-subterrane",
+  "the-abyssal-fracture",
+  "thaleia",
+
+  "the-gilded-araya"
+];
+
+const CATALOG_ORDER = [...ARR_CATALOG_ORDER, ...HW_CATALOG_ORDER, ...SB_CATALOG_ORDER, ...SHB_CATALOG_ORDER, ...EW_CATALOG_ORDER];
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = CATALOG_ORDER;

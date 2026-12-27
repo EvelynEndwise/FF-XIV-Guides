@@ -40,6 +40,10 @@ jobs:
           node --check shb-raids.js
           node --check shb-alliance.js
           node --check shb-field-operations.js
+          node --check ew-dungeons.js
+          node --check ew-trials.js
+          node --check ew-raids.js
+          node --check ew-alliance.js
           node --check catalog-order.js
           node --check data.js
           node --check app.js

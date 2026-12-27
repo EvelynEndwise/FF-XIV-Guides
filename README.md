@@ -1,6 +1,6 @@
 # FFXIV Guides
 
-A quick-reference companion for Final Fantasy XIV duties, currently covering A Realm Reborn, Heavensward, Stormblood, and Shadowbringers.
+A quick-reference companion for Final Fantasy XIV duties, currently covering A Realm Reborn through Endwalker.
 
 ## Duty Reference
 
@@ -11,15 +11,16 @@ The current prototype is a dependency-free static web app with:
 - Selectable duty cards and a master-detail guide view
 - Tank, Healer, and DPS guidance with tankbuster and mitigation alerts
 - Responsive desktop and mobile layouts with an XIV-style charcoal, gold, and red interface
-- Main-story leveling order followed by patch release order through ARR 2.5, HW 3.5, SB 4.56, and SHB 5.55
-- Empty states for expansions that do not have entries yet
+- Main-story leveling order followed by patch release order through ARR 2.5, HW 3.5, SB 4.56, SHB 5.55, and EW 6.55
+- An empty state for Dawntrail, which does not have entries yet
 
-The catalog contains 279 entries: 174 ordinary duties and 105 opt-in Field Operation encounters.
+The catalog contains 315 entries: 210 ordinary duties and 105 opt-in Field Operation encounters.
 
 - **60 ARR duties:** 31 dungeons, 13 non-Extreme eight-player trials, 13 Coils Challenge raids, and all three Crystal Tower alliance raids.
 - **40 HW duties:** 18 dungeons, 7 non-Extreme eight-player trials, 12 Alexander Normal raids, and all three Shadow of Mhach alliance raids.
 - **39 standard SB duties:** 15 dungeons, 9 non-Extreme trials, 12 Omega Normal raids, and all three alliance raids.
 - **35 standard SHB duties:** 13 dungeons, 7 normal eight-player trials, 12 Eden Normal raids, and all three NieR alliance raids.
+- **36 EW duties:** 13 dungeons, 8 normal eight-player trials, 12 Pandæmonium Normal raids, and the Aglaia, Euphrosyne, and Thaleia alliance raids. Endwalker has no additional Field Operation region in this app.
 - **72 SB Field Operation guides:** 20 Anemos, 18 Pagos, 17 Pyros, 12 Hydatos, and 5 Baldesion Arsenal entries. Mindertaur and Eldertaur have separate cards because their elemental attunements differ. Baldesion Arsenal covers its four boss encounters plus the Tristitia support fight.
 - **33 SHB Field Operation guides:** 17 Bozja and 16 Zadnor entries. Each region has 12 group Critical Engagements and three solo duels. Bozja also includes Normal Castrum Lacus Litore and Normal Delubrum Reginae; Zadnor also includes Normal The Dalriada.
 
@@ -33,7 +34,7 @@ Standard content covers leveling and level-cap roulette PvE while retaining the 
 
 Download a fresh ZIP for each update and extract all files into a new folder. Open `index.html` in desktop Firefox; keep the HTML, CSS, and JavaScript files together.
 
-To try Shadowbringers, select **Shadowbringers**. Its ordinary list contains 35 duties. To try Field Operations, then select **Field Operation**, and optionally **Bozja** or **Zadnor**. These encounters do not appear in the ordinary list or in search unless Field Operation is explicitly selected.
+To try Endwalker, select **Endwalker**. Its ordinary list contains 36 duties in main-story and patch-release order. To try Shadowbringers Field Operations, select **Shadowbringers**, then **Field Operation**, and optionally **Bozja** or **Zadnor**. These encounters do not appear in the ordinary list or in search unless Field Operation is explicitly selected.
 
 You can also serve the directory on loopback:
 
@@ -64,6 +65,10 @@ node --check shb-trials.js
 node --check shb-raids.js
 node --check shb-alliance.js
 node --check shb-field-operations.js
+node --check ew-dungeons.js
+node --check ew-trials.js
+node --check ew-raids.js
+node --check ew-alliance.js
 node --check catalog-order.js
 node --check data.js
 node --check app.js
@@ -95,6 +100,10 @@ GitHub Actions runs these checks on pull requests targeting `main` and on pushes
 - `shb-raids.js` — Eden Normal raid guides
 - `shb-alliance.js` — NieR alliance raid guides
 - `shb-field-operations.js` — opt-in Bozja and Zadnor CE, duel, and Normal large-scale raid guides
+- `ew-dungeons.js` — Endwalker dungeon guides
+- `ew-trials.js` — Endwalker normal trial guides
+- `ew-raids.js` — Pandæmonium Normal raid guides
+- `ew-alliance.js` — Aglaia, Euphrosyne, and Thaleia alliance raid guides
 - `catalog-order.js` — leveling and patch-release ordering for the full catalog
 - `data.js` — starter duties and catalog assembly
 - `app.js` — filtering, search, rendering, and interactions
