@@ -1,0 +1,72 @@
+const ARR_CATALOG_ORDER = [
+  "sastasha",
+  "tam-tara-deepcroft",
+  "copperbell-mines",
+  "halatali",
+  "thousand-maws-toto-rak",
+  "haukke-manor",
+  "brayfloxs-longstop",
+  "sunken-temple-qarn",
+  "cutters-cry",
+  "stone-vigil",
+  "dzemael-darkhold",
+  "aurum-vale",
+
+  "castrum-meridianum",
+  "praetorium",
+  "wanderers-palace",
+  "amdapor-keep",
+  "bowl-of-embers-hard",
+  "navel-hard",
+  "howling-eye-hard",
+  "binding-coil-turn-1",
+  "binding-coil-turn-2",
+  "binding-coil-turn-3",
+  "binding-coil-turn-4",
+  "binding-coil-turn-5",
+
+  "pharos-sirius",
+  "copperbell-mines-hard",
+  "haukke-manor-hard",
+  "labyrinth-of-the-ancients",
+  "thornmarch-hard",
+  "relic-reborn-chimera",
+  "relic-reborn-hydra",
+
+  "lost-city-amdapor",
+  "halatali-hard",
+  "brayfloxs-longstop-hard",
+  "whorleater-hard",
+  "battle-on-the-big-bridge",
+  "second-coil-turn-1",
+  "second-coil-turn-2",
+  "second-coil-turn-3",
+  "second-coil-turn-4",
+
+  "syrcus-tower",
+  "striking-tree-hard",
+  "hullbreaker-isle",
+  "tam-tara-deepcroft-hard",
+  "stone-vigil-hard",
+
+  "snowcloak",
+  "sastasha-hard",
+  "sunken-temple-qarn-hard",
+  "akh-afah-amphitheatre-hard",
+  "dragons-neck",
+  "final-coil-turn-1",
+  "final-coil-turn-2",
+  "final-coil-turn-3",
+  "final-coil-turn-4",
+
+  "world-of-darkness",
+  "keeper-of-the-lake",
+  "wanderers-palace-hard",
+  "amdapor-keep-hard",
+  "chrysalis",
+  "battle-in-the-big-keep"
+];
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = ARR_CATALOG_ORDER;
+}

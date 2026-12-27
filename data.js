@@ -1,6 +1,9 @@
 const additionalDungeons = typeof ARR_DUNGEONS !== "undefined" ? ARR_DUNGEONS : require("./arr-dungeons.js");
 const additionalTrials = typeof ARR_TRIALS !== "undefined" ? ARR_TRIALS : require("./arr-trials.js");
 const additionalRaids = typeof ARR_RAIDS !== "undefined" ? ARR_RAIDS : require("./arr-raids.js");
+const additionalAlliance = typeof ARR_ALLIANCE !== "undefined" ? ARR_ALLIANCE : require("./arr-alliance.js");
+const catalogOrder = typeof ARR_CATALOG_ORDER !== "undefined" ? ARR_CATALOG_ORDER : require("./catalog-order.js");
+const catalogRank = new Map(catalogOrder.map((id, index) => [id, index]));
 
 const DUTIES = [
   {
@@ -336,8 +339,16 @@ const DUTIES = [
   },
   ...additionalDungeons,
   ...additionalTrials,
-  ...additionalRaids
-];
+  ...additionalRaids,
+  ...additionalAlliance
+].sort((first, second) => {
+  const firstRank = catalogRank.get(first.id);
+  const secondRank = catalogRank.get(second.id);
+  if (firstRank === undefined || secondRank === undefined) {
+    throw new Error("Every duty must have an entry in catalog-order.js");
+  }
+  return firstRank - secondRank;
+});
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = DUTIES;

@@ -25,6 +25,8 @@ jobs:
           node --check arr-dungeons.js
           node --check arr-trials.js
           node --check arr-raids.js
+          node --check arr-alliance.js
+          node --check catalog-order.js
           node --check data.js
           node --check app.js
           node --check tests/app.test.js

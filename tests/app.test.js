@@ -17,15 +17,15 @@ const {
 
 const projectRoot = path.join(__dirname, "..");
 
-test("the catalog contains 58 ARR duties across all requested categories", () => {
-  assert.equal(duties.length, 58);
+test("the catalog contains 60 ARR duties across all requested categories", () => {
+  assert.equal(duties.length, 60);
   assert.ok(duties.every((duty) => duty.expansion === "ARR"));
   assert.equal(duties.filter((duty) => duty.type === "dungeon").length, 31);
   assert.equal(duties.filter((duty) => duty.type === "trial").length, 13);
   assert.equal(duties.filter((duty) => duty.type === "raid").length, 13);
-  assert.equal(duties.filter((duty) => duty.type === "alliance").length, 1);
+  assert.equal(duties.filter((duty) => duty.type === "alliance").length, 3);
   assert.equal(duties.filter((duty) => duty.level < 50).length, 12);
-  assert.equal(duties.filter((duty) => duty.level === 50).length, 46);
+  assert.equal(duties.filter((duty) => duty.level === 50).length, 48);
 });
 
 test("catalog IDs exactly match the approved ARR scope", () => {
@@ -49,13 +49,57 @@ test("catalog IDs exactly match the approved ARR scope", () => {
       "binding-coil-turn-3", "binding-coil-turn-4", "second-coil-turn-1", "second-coil-turn-2",
       "second-coil-turn-3", "second-coil-turn-4", "final-coil-turn-1", "final-coil-turn-2", "final-coil-turn-3"
     ],
-    alliance: ["labyrinth-of-the-ancients"]
+    alliance: ["labyrinth-of-the-ancients", "syrcus-tower", "world-of-darkness"]
   };
 
   for (const [type, ids] of Object.entries(expected)) {
     const actual = duties.filter((duty) => duty.type === type).map((duty) => duty.id).sort();
     assert.deepEqual(actual, ids.sort(), `Unexpected ${type} catalog`);
   }
+});
+
+test("the catalog follows leveling order and ARR patch 2.0 through 2.5 release order", () => {
+  const expectedGroups = [
+    [
+      "sastasha", "tam-tara-deepcroft", "copperbell-mines", "halatali", "thousand-maws-toto-rak",
+      "haukke-manor", "brayfloxs-longstop", "sunken-temple-qarn", "cutters-cry", "stone-vigil",
+      "dzemael-darkhold", "aurum-vale"
+    ],
+    [
+      "castrum-meridianum", "praetorium", "wanderers-palace", "amdapor-keep", "bowl-of-embers-hard",
+      "navel-hard", "howling-eye-hard", "binding-coil-turn-1", "binding-coil-turn-2",
+      "binding-coil-turn-3", "binding-coil-turn-4", "binding-coil-turn-5"
+    ],
+    [
+      "pharos-sirius", "copperbell-mines-hard", "haukke-manor-hard", "labyrinth-of-the-ancients",
+      "thornmarch-hard", "relic-reborn-chimera", "relic-reborn-hydra"
+    ],
+    [
+      "lost-city-amdapor", "halatali-hard", "brayfloxs-longstop-hard", "whorleater-hard",
+      "battle-on-the-big-bridge", "second-coil-turn-1", "second-coil-turn-2", "second-coil-turn-3",
+      "second-coil-turn-4"
+    ],
+    ["syrcus-tower", "striking-tree-hard", "hullbreaker-isle", "tam-tara-deepcroft-hard", "stone-vigil-hard"],
+    [
+      "snowcloak", "sastasha-hard", "sunken-temple-qarn-hard", "akh-afah-amphitheatre-hard",
+      "dragons-neck", "final-coil-turn-1", "final-coil-turn-2", "final-coil-turn-3", "final-coil-turn-4"
+    ],
+    [
+      "world-of-darkness", "keeper-of-the-lake", "wanderers-palace-hard", "amdapor-keep-hard",
+      "chrysalis", "battle-in-the-big-keep"
+    ]
+  ];
+  const expectedOrder = expectedGroups.flat();
+  assert.equal(expectedOrder.length, 60);
+  assert.equal(new Set(expectedOrder).size, 60);
+  assert.deepEqual(duties.map((duty) => duty.id), expectedOrder);
+  for (let index = 1; index < duties.length; index += 1) {
+    assert.ok(duties[index].level >= duties[index - 1].level, `Level order breaks at ${duties[index].id}`);
+  }
+  assert.deepEqual(
+    duties.filter((duty) => duty.type === "alliance").map((duty) => duty.id),
+    ["labyrinth-of-the-ancients", "syrcus-tower", "world-of-darkness"]
+  );
 });
 
 test("every duty has unique metadata, sources, and complete role guidance", () => {
@@ -101,7 +145,7 @@ test("expansion filters support future empty states", () => {
 });
 
 test("duty type filters return the correct categories", () => {
-  for (const [type, count] of Object.entries({ dungeon: 31, trial: 13, raid: 13, alliance: 1 })) {
+  for (const [type, count] of Object.entries({ dungeon: 31, trial: 13, raid: 13, alliance: 3 })) {
     const result = filterDuties(duties, { type });
     assert.equal(result.length, count);
     assert.ok(result.every((duty) => duty.type === type));
@@ -123,6 +167,8 @@ test("search is case-insensitive and matches bosses and mechanics", () => {
   assert.deepEqual(filterDuties(duties, { query: "tItAn" }).map((duty) => duty.id), ["navel-hard"]);
   assert.deepEqual(filterDuties(duties, { query: "granite gaol" }).map((duty) => duty.id), ["navel-hard"]);
   assert.deepEqual(filterDuties(duties, { query: "aerial blast" }).map((duty) => duty.id), ["howling-eye-hard"]);
+  assert.deepEqual(filterDuties(duties, { query: "null-gravity" }).map((duty) => duty.id), ["syrcus-tower"]);
+  assert.deepEqual(filterDuties(duties, { query: "open fetters" }).map((duty) => duty.id), ["world-of-darkness"]);
   assert.ok(filterDuties(duties, { query: "tank swap" }).length >= 3);
 });
 
@@ -151,10 +197,14 @@ test("the page includes all interactive controls and local assets", () => {
   assert.match(html, /src="arr-dungeons\.js"/);
   assert.match(html, /src="arr-trials\.js"/);
   assert.match(html, /src="arr-raids\.js"/);
+  assert.match(html, /src="arr-alliance\.js"/);
+  assert.match(html, /src="catalog-order\.js"/);
   assert.match(html, /src="data\.js"/);
   assert.match(html, /src="app\.js"/);
   assert.match(html, /href="styles\.css"/);
   assert.match(html, /role="tablist"/);
+  assert.match(html, /Prototype · ARR/);
+  assert.doesNotMatch(html, /Eorzea Duty Deck|Walk into any duty prepared|Find your duty|hero-copy/);
   const css = fs.readFileSync(path.join(projectRoot, "styles.css"), "utf8");
   assert.match(css, /@media \(max-width: 860px\)/);
   assert.match(css, /@media \(max-width: 600px\)/);
@@ -163,7 +213,8 @@ test("the page includes all interactive controls and local assets", () => {
 
 test("card and detail templates render selection, roles, and challenge alerts", () => {
   const tankState = { ...createDefaultState(), role: "tank" };
-  const card = renderCard(duties[0], tankState, duties[0].id);
+  const sastashaHard = duties.find((duty) => duty.id === "sastasha-hard");
+  const card = renderCard(sastashaHard, tankState, sastashaHard.id);
   assert.match(card, /aria-pressed="true"/);
   assert.match(card, /Tank focus/);
   assert.match(card, /Sastasha \(Hard\)/);
@@ -176,7 +227,7 @@ test("card and detail templates render selection, roles, and challenge alerts", 
   assert.doesNotMatch(detail, /Healer guidance/);
   assert.doesNotMatch(detail, /DPS guidance/);
 
-  const allRoles = renderDetail(duties[0], createDefaultState());
+  const allRoles = renderDetail(sastashaHard, createDefaultState());
   assert.match(allRoles, /Tank guidance/);
   assert.match(allRoles, /Healer guidance/);
   assert.match(allRoles, /DPS guidance/);
